@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nyar7ath0tep.online/sitemap.xml
+Sitemap: https://nyar7ath0tep.pp.ua/sitemap.xml
