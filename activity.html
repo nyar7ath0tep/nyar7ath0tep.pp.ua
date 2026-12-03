@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg">
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
-<script defer src="./assets/js/site-content.js" data-site-section="activity"></script>
+
 <style>
 /* Only the public "Головне" page. */
 .page-activity{--feed-ink:#f0edf6;--feed-muted:#beaecb;--feed-line:rgba(193,163,236,.22);--feed-accent:#c9acf1}
@@ -40,6 +40,12 @@
 .page-activity #activity-example,.page-activity .filters[hidden],.page-activity:not([data-feed-imported]) .filters,.page-activity #activity-status:empty,.page-activity #activity-list:empty{display:none!important}
 @supports selector(:has(*)){.page-activity:has(.managed-content .activity-card):not([data-feed-imported]) #activity-status{display:none!important}}
 @media(max-width:480px){.page-activity .activity-card:not(#activity-example){border-radius:11px;padding:1rem}.page-activity .page-head{margin-bottom:1rem}}
+.page-activity .activity-card:has(> .activity-photo){isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(15rem,41vw,23rem);background:#15131c}
+.page-activity .activity-card:has(> .activity-photo) > .activity-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:0;border-radius:0}
+.page-activity .activity-card:has(> .activity-photo)::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(9,7,13,.16),rgba(9,7,13,.64) 40%,rgba(9,7,13,.96) 100%)}
+.page-activity .activity-card:has(> .activity-photo) > h2,.page-activity .activity-card:has(> .activity-photo) > p:not(.kicker){color:#fff;text-shadow:0 1px 9px #0b0810}
+.page-activity .activity-card:has(> .activity-photo) > a{align-self:flex-start;color:#eadbff;text-shadow:0 1px 7px #0b0810}
+@media(max-width:480px){.page-activity .activity-card:has(> .activity-photo){min-height:15rem}}
 </style>
 </head>
 <body><div class="site-shell">
@@ -49,6 +55,34 @@
    <p id="activity-status" class="muted" role="status" aria-live="polite"></p>
    <section id="activity-list" aria-label="Стрічка публікацій"></section>
    <article class="panel activity-card" id="activity-example"><p class="kicker">Приклад оформлення · не опублікований допис</p><h2>Ніч змінює масштаб міста</h2><p>Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.</p><img class="activity-photo" loading="lazy" src="./assets/images/editorial-street.webp" alt="Темна вулиця після дощу"></article></div></main>
+<script>(async ()=>{
+ const main=document.querySelector('main.page-activity'); const root=main?.querySelector('.content-width');
+ const header=root?.querySelector('.page-head'); if(!header)return;
+ const mk=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s)n.textContent=s;return n};
+ const href=(raw)=>{try{if(!raw)return '';const u=new URL(raw,location.origin+'/');return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+ const formatter=new Intl.DateTimeFormat('uk-UA',{dateStyle:'medium',timeZone:'Europe/Kyiv'});
+ let mode='combined', items=[];
+ try{const response=await fetch('/api/site-content/activity',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});if(response.ok){const data=await response.json();if(Array.isArray(data.items)){mode=data.mode;items=data.items;}}}catch{}
+ if(mode!=='automatic'&&items.length){
+  const list=mk('section','managed-content');list.setAttribute('aria-label','Записи автора');
+  for(const item of items){
+   if(!item||typeof item.title!=='string')continue;
+   const card=mk('article','panel activity-card');const body=typeof item.body==='string'?item.body:'';
+   const image=href(item.image_url);if(image){const img=mk('img','activity-photo');img.alt='';img.referrerPolicy='no-referrer';img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});img.src=image;card.append(img);}
+   const demo=item.title.startsWith('ДЕМО · ');
+   const meta=mk('p','activity-meta kicker',demo?'ДЕМО':item.pinned?'Закріплено':'Запис автора');
+   const ms=Date.parse(item.published_at);if(Number.isFinite(ms)){const time=mk('time','',formatter.format(ms));time.dateTime=new Date(ms).toISOString();meta.append(' · ',time);}
+   card.append(meta,mk('h2','',demo?item.title.slice('ДЕМО · '.length):item.title));
+   for(const line of body.split(/\r?\n/))if(line.trim())card.append(mk('p','activity-body',line));
+   const link=href(item.link);if(link){const a=mk('a','activity-link','Відкрити ↗');a.href=link;card.append(a);}
+   list.append(card);
+  }
+  if(list.children.length)header.after(list);
+ }
+ if(mode==='manual'){for(const s of ['.filters','#activity-status','#activity-list','#activity-example']){const n=root.querySelector(s);if(n)n.hidden=true;}}
+ else{const script=mk('script');script.src='/assets/js/activity.js';document.head.append(script);}
+})();
+</script>
 <script>(()=>{const main=document.querySelector('main.page-activity');const list=document.querySelector('#activity-list');if(!main||!list)return;const observe=()=>{if(list.querySelector('article')){main.dataset.feedImported='true';watch.disconnect();}};const watch=new MutationObserver(observe);watch.observe(list,{childList:true});observe();})();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
