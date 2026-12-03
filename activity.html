@@ -17,13 +17,38 @@
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
 <script defer src="./assets/js/site-content.js" data-site-section="activity"></script>
+<style>
+/* Only the public "Головне" page. */
+.page-activity{--feed-ink:#f0edf6;--feed-muted:#beaecb;--feed-line:rgba(193,163,236,.22);--feed-accent:#c9acf1}
+.page-activity .content-width{width:min(100%,50rem);margin-inline:auto}
+.page-activity .page-head{padding-bottom:clamp(1.2rem,3vw,2.25rem);margin-bottom:clamp(1rem,3vw,2rem);border-bottom:1px solid var(--feed-line)}
+.page-activity .page-head h1{margin-block:.3em .35em}
+.page-activity .page-head > p:not(.kicker){max-width:50ch;color:var(--feed-muted);line-height:1.65}
+.page-activity .managed-content,.page-activity #activity-list{display:grid;gap:clamp(.8rem,2vw,1.15rem);min-width:0}
+.page-activity .managed-content:not(:empty)+.filters{margin-top:1.4rem}
+.page-activity .activity-card:not(#activity-example){min-width:0;position:relative;margin:0;padding:clamp(1rem,3vw,1.7rem);border:1px solid var(--feed-line);border-radius:14px;background:linear-gradient(133deg,#1b1727 0%,#11101a 72%);overflow-wrap:anywhere}
+.page-activity .activity-card:not(#activity-example) h2{font-size:clamp(1.23rem,3.5vw,1.65rem);line-height:1.25;margin:0 0 .55em;color:var(--feed-ink);text-wrap:balance}
+.page-activity .activity-card:not(#activity-example) p:not(.kicker){max-width:67ch;margin:0 0 .65em;line-height:1.65;color:var(--feed-muted)}
+.page-activity .activity-card p:last-child,.page-activity .activity-card :last-child{margin-bottom:0}
+.page-activity .activity-meta,.page-activity .activity-card .kicker{font-size:.72rem;color:var(--feed-accent);margin:0 0 .7rem}
+.page-activity .activity-card a{display:inline-block;margin-top:.25rem;color:var(--feed-accent);text-underline-offset:.23em}
+.page-activity .activity-photo{display:block;width:100%;height:auto;max-height:24rem;object-fit:contain;border-radius:9px;margin:.8rem 0}
+.page-activity .filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.page-activity .filters button{min-height:42px;border-radius:30px}
+.page-activity .filters button[aria-pressed=true]{border-color:var(--feed-accent);color:var(--feed-ink);background:#2c223d}
+.page-activity a:focus-visible,.page-activity button:focus-visible{outline:2px solid var(--feed-accent);outline-offset:3px}
+.page-activity #activity-example,.page-activity .filters[hidden],.page-activity:not([data-feed-imported]) .filters,.page-activity #activity-status:empty,.page-activity #activity-list:empty{display:none!important}
+@supports selector(:has(*)){.page-activity:has(.managed-content .activity-card):not([data-feed-imported]) #activity-status{display:none!important}}
+@media(max-width:480px){.page-activity .activity-card:not(#activity-example){border-radius:11px;padding:1rem}.page-activity .page-head{margin-bottom:1rem}}
+</style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html" aria-current="page">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="filters" role="group" aria-label="Джерело публікацій" hidden>
+<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="filters" role="group" aria-label="Джерело імпортованих публікацій" hidden>
    <button type="button" data-source="" aria-pressed="true">Усі</button><button type="button" data-source="facebook" aria-pressed="false">Facebook</button><button type="button" data-source="medium" aria-pressed="false">Medium</button><button type="button" data-source="substack" aria-pressed="false">Substack</button></div>
    <p id="activity-status" class="muted" role="status" aria-live="polite"></p>
    <section id="activity-list" aria-label="Стрічка публікацій"></section>
-   <article class="panel activity-card" id="activity-example"><p class="kicker">Приклад оформлення · не опублікований допис</p><h2>Ніч змінює масштаб міста</h2><p>Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.</p><img class="activity-photo" src="./assets/images/editorial-street.webp" alt="Темна вулиця після дощу"></article></div></main>
+   <article class="panel activity-card" id="activity-example"><p class="kicker">Приклад оформлення · не опублікований допис</p><h2>Ніч змінює масштаб міста</h2><p>Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.</p><img class="activity-photo" loading="lazy" src="./assets/images/editorial-street.webp" alt="Темна вулиця після дощу"></article></div></main>
+<script>(()=>{const main=document.querySelector('main.page-activity');const list=document.querySelector('#activity-list');if(!main||!list)return;const observe=()=>{if(list.querySelector('article')){main.dataset.feedImported='true';watch.disconnect();}};const watch=new MutationObserver(observe);watch.observe(list,{childList:true});observe();})();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
