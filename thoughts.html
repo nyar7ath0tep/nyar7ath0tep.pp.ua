@@ -17,6 +17,45 @@
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
 <script defer src="./assets/js/published-thoughts.js"></script>
+<style>
+/* Public journal only: keep the site header and existing content nodes. */
+.page-thoughts{--journal-fg:#f4eff8;--journal-text:#cec3d8;--journal-accent:#d2b4f5;--journal-line:rgba(205,171,247,.24);--journal-panel:#181421}
+.page-thoughts .content-width{display:grid;grid-template-columns:minmax(0,1fr) minmax(13.75rem,.62fr);gap:clamp(.8rem,2.5vw,1.45rem);width:min(100%,59rem);margin-inline:auto}
+.page-thoughts .page-head{grid-column:1/-1;margin:0;padding-bottom:clamp(1.2rem,3vw,2.25rem);border-bottom:1px solid var(--journal-line)}
+.page-thoughts .page-head h1{margin-block:.28em .4em}
+.page-thoughts .page-head > p:not(.kicker){color:var(--journal-text);line-height:1.65;max-width:60ch}
+.page-thoughts .feature{grid-area:2 / 1;min-width:0;margin:0;padding:clamp(1.1rem,3vw,1.8rem);border:1px solid var(--journal-line);border-radius:16px;background:linear-gradient(145deg,#1c1629,#12101a);overflow:hidden}
+.page-thoughts .feature img{display:block;width:100%;height:clamp(10rem,22vw,18rem);object-fit:cover;object-position:center;border-radius:10px;filter:saturate(.72);margin:0 0 1.1rem}
+.page-thoughts .feature h2{max-width:25ch;margin:.2em 0 .55em;color:var(--journal-fg);font-family:Georgia,serif;font-size:clamp(1.65rem,4.2vw,2.6rem);line-height:1.07;text-wrap:balance}
+.page-thoughts .feature p:not(.kicker),.page-thoughts .essay > p,.page-thoughts #published-thoughts article p{color:var(--journal-text);line-height:1.72;max-width:66ch}
+.page-thoughts .feature > p:last-child{margin-bottom:0}
+.page-thoughts .feature .kicker,.page-thoughts time{color:var(--journal-accent)}
+.page-thoughts .essay{grid-column:1;min-width:0;margin:0;padding:0 1rem;border:1px solid var(--journal-line);border-radius:11px;background:#15121c}
+.page-thoughts .essay summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;list-style:none;cursor:pointer}
+.page-thoughts .essay summary::-webkit-details-marker{display:none}
+.page-thoughts .essay summary .expand{color:var(--journal-accent)}
+.page-thoughts .essay[open] summary .expand{transform:rotate(45deg)}
+.page-thoughts .essay[open] summary{border-bottom:1px solid var(--journal-line)}
+.page-thoughts #published-thoughts{grid-area:2 / 2;align-self:start;min-width:0;margin:0;padding:1rem 1.15rem;border:1px solid var(--journal-line);border-radius:13px;background:var(--journal-panel);overflow-wrap:anywhere}
+.page-thoughts #published-thoughts[hidden]{display:none}
+.page-thoughts #published-thoughts h2{margin:.1rem 0 .7rem;color:var(--journal-fg);font-size:1.18rem}
+.page-thoughts #published-thoughts article+article{border-top:1px solid var(--journal-line);margin-top:.9rem;padding-top:.9rem}
+.page-thoughts .blog-links{grid-column:2;grid-row:3 / span 2;align-self:start;min-width:0;border:1px solid var(--journal-line);border-radius:13px;padding:1rem 1.15rem;margin:0;background:#13111a}
+.page-thoughts .blog-links h2{margin:0 0 .75rem;font-size:1rem}
+.page-thoughts .blog-links ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.page-thoughts .blog-links li{margin:0}
+.page-thoughts .blog-links a{display:inline-flex;align-items:center;min-height:42px;padding:.3rem .65rem;border:1px solid var(--journal-line);border-radius:20px;text-decoration:none}
+.page-thoughts a{color:var(--journal-accent);text-underline-offset:.23em}
+.page-thoughts :is(a,summary):focus-visible{outline:2px solid var(--journal-accent);outline-offset:4px}
+@supports selector(:has(*)){
+ .page-thoughts .content-width:not(:has(#published-thoughts:not([hidden]))) .feature{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .page-thoughts .content-width{display:flex;flex-direction:column}
+ .page-thoughts .feature img{min-height:10rem}
+ .page-thoughts .essay summary{min-height:48px}
+}
+</style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html" aria-current="page">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
