@@ -6,7 +6,7 @@
  let mode='append', entries=[];
  const el=(name,cls,text)=>{const n=document.createElement(name);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const safe=(raw,email=false)=>{try{const u=new URL(raw);return(u.protocol==='https:'&&!u.username&&!u.password)||(email&&u.protocol==='mailto:')?u.href:null;}catch{return null;}};
- const list=entries=>entries.map(p=>({title:String(p.title||''),body:String(p.body||''),slot:String(p.slot||''),link:safe(p.link,section==='contacts'),pinned:Number(p.pinned)===1}));
+ const list=entries=>entries.map(p=>({id:String(p.id||''),title:String(p.title||''),body:String(p.body||''),slot:String(p.slot||''),link:safe(p.link,section==='contacts'),pinned:Number(p.pinned)===1}));
  const run=(file)=>{const script=el('script');script.src=new URL(file,active.src).href;document.head.append(script);};
  const socialFetch=section==='home'?fetch('/api/site-content/home-socials',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)}).catch(()=>null):null;
  try{const r=await fetch('/api/site-content/'+encodeURIComponent(section),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});if(r.ok){const data=await r.json();if(Array.isArray(data.items)){entries=list(data.items);mode=data.mode||mode;}}}catch{}
@@ -68,6 +68,49 @@
    if(mode==='replace')slides.replaceChildren(...figures);else slides.prepend(...figures);
   }
   run('quotes.js');return;
+ }
+ // The original HTML is a fallback when the API is offline, not a second copy.
+ if(mode==='replace' && ['persona','ideas','practice'].includes(section)){
+  const known=new Map();
+  const prefix='migr-'+section+'-';
+  const sourceIds={"migr-persona-card0":"1dfe2756-2f50-5dad-ac18-28975d65e339","migr-persona-card1":"e4d8c01e-0976-5cd6-aee3-bbbc03fc6b46","migr-persona-card2":"5470670f-33b5-542d-934b-08403b0ddb29","migr-ideas-intro":"53637bf7-d92f-540e-a56d-b6aed086d312","migr-ideas-card0":"40e916c0-79e6-5947-bb17-8fe8b4eb4140","migr-ideas-card1":"0971c01b-dc05-5a3a-8dc4-3a8c01486934","migr-ideas-card2":"8d52e9c1-f50a-5131-8feb-3676219a33be","migr-ideas-card3":"9f6ead2a-e920-5385-a2bc-c69ec751b51a","migr-ideas-card4":"9f503247-6e35-5dbb-99f3-0235c6a80f33","migr-ideas-card5":"58faf3ed-2117-5d79-9102-0f56cff79f57","migr-ideas-card6":"e732df8d-3d01-5444-b525-11fa2d88d377","migr-ideas-card7":"b294f5b2-8980-562e-948b-390508b5d0d8","migr-practice-intro":"be2e07df-e137-5338-9970-151e0fa20683","migr-practice-card0":"983b9cfa-909d-52ec-937b-b9055a76eb0c","migr-practice-card1":"26bdabf7-8d99-52bb-bf0b-e3c4dc7c4333","migr-practice-card2":"b8e4cf5d-bf9f-5a09-8cd8-7726a702ad4b","migr-practice-cta":"dc536e84-4a03-5464-8026-2acd65002298"};
+  const put=(id,n,render)=>{if(n)known.set(sourceIds[prefix+id],{n,render});};
+  function write(n,s){if(n)n.textContent=s;}
+  function paragraphs(node,lines){if(!node)return;const p=node.querySelector(':scope > p:not(.kicker)');if(!p)return;write(p,lines.join('\n'));p.hidden=!lines.length;}
+  function link(a,p){if(!a)return;a.hidden=!p.link;if(p.link&&!a.href.endsWith(p.link)&&a.href!==p.link)a.href=p.link;}
+  if(section==='persona')Array.from(root.querySelectorAll(':scope > section')).forEach((n,i)=>{
+   put('card'+i,n,p=>{write(n.querySelector('h2'),p.title);const a=n.querySelector('a'), lines=p.body.split(/\r?\n/);
+    if(i===0){const inner=n.querySelector(':scope > div');write(inner.querySelector('.kicker'),lines.shift()||'');paragraphs(inner,lines);}
+    else paragraphs(n,lines);
+    link(a,p);
+   });
+  });
+  if(section==='ideas')Array.from(root.querySelectorAll('details[id^=idea-]')).forEach((n,i)=>{
+   put('card'+i,n,p=>{const lines=p.body.split(/\r?\n/);write(n.querySelector('summary strong'),p.title);write(n.querySelector('summary small'),lines.shift()||'');paragraphs(n,lines);
+    if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.append(a);}
+   });
+  });
+  if(section==='practice'){
+   Array.from(root.querySelectorAll(':scope > .service')).forEach((n,i)=>{
+    put('card'+i,n,p=>{write(n.querySelector('h2'),p.title);paragraphs(n.querySelector(':scope > div'),[p.body]);if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.querySelector(':scope > div').append(a);}});
+   });
+   const a=root.querySelector(':scope > p > a.button');put('cta',a?.parentElement,p=>{write(a,p.title);link(a,p);});
+  }
+  put('intro',root.querySelector('.page-head > p:not(.kicker)'),function(p){write(this.n,p.body);});
+  // Ignore an unexpected API shape rather than hide the originals.
+  if(entries.every(p=>p.id)){
+   const byId=new Map(entries.map(p=>[p.id,p]));
+   for(const [id,card] of known){
+    const p=byId.get(id);const box=card.n.parentElement?.tagName==='LI'?card.n.parentElement:card.n;
+    box.hidden=!p;if(!p)box.style.setProperty("display","none","important");if(p)card.render(p);
+   }
+   const more=entries.filter(p=>!known.has(p.id));
+   if(more.length){
+    const add=el('section','managed-content');add.setAttribute('aria-label','Додаткові матеріали');
+    add.append(...more.map(p=>article(p,section==='practice'?'panel':'editorial-row')));root.append(add);
+   }
+  }
+  return;
  }
  if(!entries.length)return;
  const managed=el('section','managed-content');managed.setAttribute('aria-label','Опубліковані матеріали');
