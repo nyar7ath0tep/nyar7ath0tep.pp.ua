@@ -531,3 +531,9 @@ main {
     html:not(.nav-ready) .menu { display: flex; position: static; width: 100%; max-height: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.activity-meta { color: var(--muted); font-size: .92rem; }
+.activity-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.activity-photo { margin-top: 1rem; width: 100%; max-height: 480px; object-fit: contain; background: var(--bg); border-radius: 8px; }
+.activity-link { display: inline-block; margin-top: .8rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.activity-card h2 { margin-top: .35rem; }
