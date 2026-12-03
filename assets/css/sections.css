@@ -1,0 +1,124 @@
+/* Only content inside the eight internal pages. Site chrome uses style.css. */
+main.section-content {
+  --border:var(--line); --card:var(--panel); --soft:#201a30;
+  --serif:Georgia,"Times New Roman",serif;
+  padding:clamp(22px,5vw,54px) clamp(14px,4vw,52px);
+  width:100%; margin:0; min-width:0;
+}
+main.section-content [hidden]{display:none!important}
+main.section-content a:not(.button){color:var(--accent)}
+main.section-content a:not(.button):hover{text-decoration:underline}
+main.section-content .content-width{max-width:780px;margin-inline:auto}
+main.section-content a {color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.2em}
+main.section-content a:hover {color:#f0dcff}
+main.section-content img {max-width:100%;display:block}
+main.section-content button {font:inherit;color:inherit;cursor:pointer}
+main.section-content a:focus-visible,
+main.section-content button:focus-visible,
+main.section-content summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+main.section-content p {margin:0 0 .85rem;overflow-wrap:anywhere}
+main.section-content h1,
+main.section-content h2 {margin:0 0 .45rem;line-height:1.08;overflow-wrap:anywhere}
+main.section-content h1 {font:700 clamp(2.65rem,7vw,4.1rem)/1.03 var(--serif);letter-spacing:-.025em}
+main.section-content h2 {font-size:1.26rem}
+main.section-content section p:last-child {margin-bottom:0}
+main.section-content .page-head {margin-bottom:clamp(19px,4vw,30px)}
+main.section-content .page-head>p:last-child:not(.kicker) {color:var(--muted);margin:.6rem 0 0}
+main.section-content .kicker,
+main.section-content .description {font-size:.73rem;font-weight:750;letter-spacing:.095em;color:var(--accent);text-transform:uppercase;margin-bottom:.45rem}
+main.section-content .muted,
+main.section-content .fineprint {color:var(--muted)}
+main.section-content .filters button,
+main.section-content .quote-controls button {border-radius:6px;border:1px solid var(--border);background:var(--soft);color:var(--accent);min-height:42px;padding:.55rem .65rem;text-decoration:none;font-size:.79rem;font-weight:700;display:inline-grid;place-items:center}
+main.section-content .filters button:hover,
+main.section-content .quote-controls button:hover {background:#302645}
+main.section-content .filters button[aria-pressed=true],
+main.section-content .button {background:var(--accent);color:#211733;border-color:var(--accent)}
+main.section-content .button {display:inline-flex;padding:.55rem .95rem;border-radius:6px;text-decoration:none;font-size:.85rem;font-weight:700}
+main.section-content .button:hover {background:#e5d2ff;color:#211733}
+main.section-content .button.secondary {background:var(--soft);color:var(--accent);border:1px solid var(--border)}
+main.section-content .panel,
+main.section-content .origin,
+main.section-content .quote-panel {border:1px solid var(--border);border-radius:9px;background:var(--card);padding:clamp(.9rem,3vw,1.35rem)}
+main.section-content .panel {margin-bottom:.75rem}
+main.section-content .panel p,
+main.section-content .profile p:not(.kicker),
+main.section-content .editorial-row p,
+main.section-content .feature p:not(.kicker),
+main.section-content .idea-list small,
+main.section-content .origin small,
+main.section-content .idea-list details>p,
+main.section-content .origin>p,
+main.section-content .essay>p {color:var(--muted)}
+main.section-content .filters {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+main.section-content #activity-status:empty {display:none}
+main.section-content .activity-card h2,
+main.section-content .feature h2,
+main.section-content .profile h2,
+main.section-content .editorial-row h2 {font:700 clamp(1.5rem,4vw,2.05rem)/1.12 var(--serif)}
+main.section-content .activity-photo,
+main.section-content .feature img {width:100%;aspect-ratio:2.8;object-fit:cover;border-radius:7px;background:#181620}
+main.section-content .activity-photo {margin:.9rem 0 0}
+main.section-content .activity-body {white-space:pre-line}
+main.section-content .activity-link {display:inline-block;margin-top:.8rem;font-size:.86rem;font-weight:650}
+main.section-content .profile {display:grid;grid-template-columns:minmax(140px,.9fr) 1.15fr;gap:clamp(16px,4vw,33px);align-items:start}
+main.section-content .profile img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+main.section-content .profile .kicker {margin:.7rem 0}
+main.section-content .editorial-row {margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+main.section-content .editorial-row a,
+main.section-content .essay a {font-size:.88rem;font-weight:650}
+main.section-content .origin {background:var(--soft);border-color:#53496c;padding:0;margin-bottom:.75rem}
+main.section-content .idea-list {list-style:none;padding:0;margin:0}
+main.section-content .idea-list li,
+main.section-content .essay {border-bottom:1px solid var(--border)}
+main.section-content summary {list-style:none;cursor:pointer}
+main.section-content summary::-webkit-details-marker {display:none}
+main.section-content summary:hover strong {color:var(--accent)}
+main.section-content .origin summary,
+main.section-content .idea-list summary,
+main.section-content .essay summary {display:grid;align-items:start;gap:.65rem;padding:.65rem .55rem;grid-template-columns:auto minmax(0,1fr) auto}
+main.section-content .origin summary,
+main.section-content .essay summary {grid-template-columns:minmax(0,1fr) auto}
+main.section-content .origin summary {padding:1rem 1.1rem}
+main.section-content .origin strong {font-size:1.15rem}
+main.section-content .entry-number,
+main.section-content .expand {color:var(--accent);font-size:.8rem;font-weight:750;white-space:nowrap}
+main.section-content .expand {font-size:1rem}
+main.section-content .idea-list small,
+main.section-content .origin small {display:block;font-size:.87rem;margin-top:.15rem}
+main.section-content .idea-list details>p,
+main.section-content .origin>p,
+main.section-content .essay>p {padding:0 1rem .85rem;margin:0}
+main.section-content .idea-list details>p {padding-left:2.3rem}
+main.section-content details[open] .expand {transform:rotate(45deg)}
+main.section-content .service {display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+main.section-content .service+.button {margin-top:1rem}
+main.section-content .feature {margin-bottom:.9rem}
+main.section-content .feature img {margin-bottom:1rem}
+main.section-content .essay summary {padding-inline:0}
+main.section-content .blog-links {margin:1.4rem 0 0}
+main.section-content .blog-links h2 {font-size:1rem}
+main.section-content .quote-panel {margin:0 0 .8rem;min-height:clamp(235px,42vw,345px);display:grid;align-content:start;background:#1e1c2a;padding:clamp(18px,5vw,42px)}
+main.section-content .quote-panel>span {color:var(--accent);font:700 3.7rem/.72 var(--serif)}
+main.section-content .quote-panel blockquote {margin:1.1rem 0 1.65rem;font:700 clamp(1.65rem,5.5vw,3.45rem)/1.13 var(--serif)}
+main.section-content .quote-panel blockquote p {margin:0}
+main.section-content .quote-panel figcaption {font-size:.86rem;color:var(--muted)}
+main.section-content .quote-controls {display:flex;align-items:center;gap:.5rem}
+main.section-content .quote-controls button {min-width:44px}
+main.section-content .quote-controls #quote-count {margin-left:auto;color:var(--muted);font-size:.83rem;font-variant-numeric:tabular-nums}
+main.section-content .split {display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+main.section-content .inner-links {list-style:none;padding:0;margin:.35rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem .85rem}
+main.section-content .split .inner-links {display:grid;gap:.4rem}
+main.section-content .direct {background:var(--soft);border-color:#53496c}
+main.section-content .contact-email {display:inline-block;font-weight:800;font-size:clamp(1rem,4vw,1.3rem);overflow-wrap:anywhere;margin-bottom:.4rem}
+main.section-content .fineprint {margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.9rem}
+
+main.section-content .direct,main.section-content .origin,main.section-content .quote-panel {background:var(--soft)}
+main.section-content .quote-controls button{color:var(--accent)}
+main.section-content .activity-card .activity-photo{max-height:360px;object-fit:cover}
+@media(max-width:490px){
+ main.section-content .profile, main.section-content .split{grid-template-columns:1fr}
+ main.section-content .profile img{width:min(100%,280px)}
+ main.section-content .activity-photo, main.section-content .feature img{aspect-ratio:1.9}
+ main.section-content .service{gap:.35rem}
+}
