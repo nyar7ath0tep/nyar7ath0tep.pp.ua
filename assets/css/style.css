@@ -115,6 +115,30 @@ button {
     color: #b3a5c2;
 }
 
+
+/* A hand-drawn, high-contrast engraving. Keep the text glyph as a fallback. */
+@supports (mask-image: url("")) {
+    @media (forced-colors: none) {
+        .theory-stamp span {
+            position: absolute;
+            visibility: hidden;
+        }
+
+        .theory-stamp::before {
+            content: "";
+            width: clamp(28px, 4vw, 34px);
+            aspect-ratio: 1;
+            color: inherit;
+            background: linear-gradient(153deg, #24202d 0%, currentColor 75%, #b1a7be 100%);
+            mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M22%205C30%205%2034%2010.7%2033.1%2018.8%2032.1%2028%2025.1%2035%2017%2035%209.2%2035%205.7%2029.2%206.6%2021.4%207.6%2012.6%2014.2%205%2022%205Zm-.6%201.5c-5.1%200-9.3%206.6-10.6%2014.2-1.2%207.3.9%2012.8%206.7%2012.8%205.4%200%2010-7.1%2011.3-14.8C30%2011.1%2027.4%206.5%2021.4%206.5Z%22%2F%3E%3Cpath%20d%3D%22M5.1%2034.8%2034.3%204.8l1.5.6L7%2035.6l-1.9-.8Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+        }
+
+        .theory-stamp {
+            filter: drop-shadow(0 -1px 0 #07070d) drop-shadow(0 1px 0 #aca2bb52);
+        }
+    }
+}
+
 .logo {
     display: inline-flex;
     flex: 0 1 auto;
