@@ -137,7 +137,7 @@
   if(list.children.length)(root.querySelector('.source-tabs') || header).after(list);
  }
  if(mode==='manual'){for(const s of ['.filters','#activity-status','#activity-list','#activity-example']){const n=root.querySelector(s);if(n)n.hidden=true;}}
- else{const script=mk('script');script.src='/assets/js/activity.js';document.head.append(script);}
+ else{const script=mk('script');script.src='/assets/js/activity.js?v=publishing1';document.head.append(script);}
 })();
 </script>
 <script>(()=>{const main=document.querySelector('main.page-activity');const list=document.querySelector('#activity-list');if(!main||!list)return;const observe=()=>{if(list.querySelector('article')){main.dataset.feedImported='true';watch.disconnect();}};const watch=new MutationObserver(observe);watch.observe(list,{childList:true});observe();})();</script>
@@ -161,11 +161,16 @@
   if(isImport){if(Object.hasOwn(aliases,meta))return aliases[meta];if(Object.hasOwn(domains,meta))return meta;}
   try{const h=new URL(card.querySelector('a.activity-link')?.href).hostname.toLowerCase();return Object.keys(domains).find(k=>domains[k].some(d=>h===d||h.endsWith('.'+d)))||'site';}catch{return 'site';}
  };
+ const canonicalCard=(card)=>{try{const u=new URL(card.querySelector('a.activity-link')?.href);return u.origin===location.origin&&/^\/thoughts\/[a-z0-9-]{1,80}$/.test(u.pathname)?u.origin+u.pathname:'';}catch{return '';}};
  let selected='';
  function apply(){
   let visible=0;
+  const seen=new Set();
   for(const c of area.querySelectorAll('.managed-content > .activity-card,#activity-list > .activity-card')){
-   c.hidden=!!selected&&src(c,c.parentElement===imports)!==selected;if(!c.hidden)visible++;
+   const inImport=c.parentElement===imports;
+   const key=c.dataset.editorialUrl||(!inImport?canonicalCard(c):'');
+   c.hidden=selected?src(c,inImport)!==selected:!!key&&seen.has(key);
+   if(!c.hidden){visible++;if(key)seen.add(key);}
   }
   area.dataset.feedSource=selected;
   if(profileRow&&profileLink){
@@ -174,7 +179,8 @@
    else profileLink.removeAttribute('href');
   }
   status.hidden=!selected||visible>0;
-  status.textContent=status.hidden?'':'У цьому джерелі поки немає публікацій.';
+  const state=selected?imports.getAttribute('data-state-'+selected):'';
+  status.textContent=status.hidden?'':state==='unavailable'?'Не вдалося оновити це джерело. Попередні дописи, якщо є, збережено.':state==='pending'?'Перевіряємо джерело…':'У цьому джерелі поки немає публікацій.';
  }
  tabs.addEventListener('click',e=>{
   const b=e.target.closest('button[data-channel]');
@@ -182,7 +188,7 @@
   selected=b.dataset.channel;
   for(const t of tabs.querySelectorAll('button'))t.setAttribute('aria-pressed',String(t===b));apply();
  });
- const updates=new MutationObserver(apply);updates.observe(area,{childList:true});updates.observe(imports,{childList:true});
+ const updates=new MutationObserver(apply);updates.observe(area,{childList:true});updates.observe(imports,{childList:true,attributes:true});
  tabs.hidden=false;apply();
  (async()=>{
   try{
