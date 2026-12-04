@@ -163,6 +163,38 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
 .page-thoughts.reader-cover-flush .reader-masthead.has-cover{border:0;border-radius:0}
 .page-thoughts.reader-cover-flush .reader-masthead-text{max-width:62rem;margin-inline:auto}
 .page-thoughts.reader-cover-flush .thought-reader :is(.reader-prose,.reader-related){width:min(68ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)))}
+/* Reading typography only; leave feed cards and cover geometry as-is. */
+.page-thoughts .thought-reader .reader-prose{
+  --prose-accent:#dfc1f6;--prose-soft:#d4c9df;
+  max-width:65ch;margin-block-start:clamp(1.65rem,5vw,3.65rem);
+  color:var(--prose-soft);font:400 clamp(1.08rem,1.6vw,1.27rem)/1.76 Georgia,'Times New Roman',serif;
+  overflow-wrap:anywhere;
+}
+.page-thoughts .reader-prose :is(p,ul,ol,blockquote){margin-block:0 1.05em}
+.page-thoughts .reader-prose p:first-child{margin-block-start:0}
+.page-thoughts .reader-prose>p:first-child{color:#eee5f4}
+.page-thoughts .reader-prose h2{font-size:clamp(1.55rem,3.5vw,2.18rem);line-height:1.16;letter-spacing:-.026em;margin:1.6em 0 .52em}
+.page-thoughts .reader-prose h3{font-size:clamp(1.3rem,2.7vw,1.7rem);line-height:1.23;letter-spacing:-.016em;margin:1.4em 0 .44em}
+.page-thoughts .reader-prose :is(h2,h3):first-child{margin-block-start:0}
+.page-thoughts .reader-prose :is(ul,ol){padding-inline-start:1.45em}
+.page-thoughts .reader-prose li{padding-inline-start:.14em;margin:0}
+.page-thoughts .reader-prose li+li{margin-top:.32em}
+.page-thoughts .reader-prose li::marker{color:var(--prose-accent)}
+.page-thoughts .reader-prose blockquote{
+  margin-block:1.35em;padding:.75em 1em;border-inline-start:3px solid #b491d2;
+  border-radius:0 .55rem .55rem 0;background:#21192c;color:#f0e4f6;font-style:italic;
+}
+.page-thoughts .reader-prose blockquote p{margin:0}
+.page-thoughts .reader-prose blockquote p+p{margin-block-start:.65em}
+.page-thoughts .reader-prose a:not(.button){color:var(--prose-accent);text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:.07em}
+.page-thoughts .reader-prose a:not(.button):hover{color:#f5dcff;text-decoration-thickness:.12em}
+.page-thoughts .reader-prose strong{color:#f2eafa}
+.page-thoughts .reader-prose hr{height:1px;border:0;margin:2em auto;width:min(9rem,42%);background:linear-gradient(90deg,transparent,#a784c2,transparent)}
+.page-thoughts .reader-prose :last-child{margin-block-end:0}
+@media(max-width:520px){
+ .page-thoughts .thought-reader .reader-prose{line-height:1.72}
+ .page-thoughts .reader-prose blockquote{padding:.65em .78em}
+}
 </style>
 </head>
 <body><div class="site-shell">
