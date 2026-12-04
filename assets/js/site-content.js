@@ -42,7 +42,11 @@
      const a=el('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.title=p.title;a.setAttribute('aria-label',p.title);
      const i=el('i',platform==='other'?'fa-solid fa-link':'fa-brands fa-'+symbol);i.setAttribute('aria-hidden','true');a.append(i);buckets[group].push(a);
     }
-    for(const [group,target] of Object.entries(targets)){target.replaceChildren(...buckets[group]);target.hidden=!buckets[group].length;if(!buckets[group].length)target.style.display='none';}
+    for(const [group,target] of Object.entries(targets)){
+      const fixed=group==='contact'?[...target.querySelectorAll(':scope > [data-static-channel]')]:[];
+      const visible=[...buckets[group],...fixed];target.replaceChildren(...visible);
+      target.hidden=!visible.length;if(!visible.length)target.style.display='none';
+    }
     socialReady=true;
    }
   }catch{/* keep the original Social links if the data is unavailable */}
@@ -61,7 +65,12 @@
   if(links.length){
    const row=el('nav','social-section managed-links');row.setAttribute('aria-label','Посилання візитки');
    for(const p of links){const a=el('a','',p.title);a.href=p.link;row.append(a);}
-   if(mode==='replace'&&!socialReady)for(const s of ['#social-links','#channels','#identity .publication-links']){const n=document.querySelector(s);if(n)n.hidden=true;}
+   if(mode==='replace'&&!socialReady)for(const s of ['#social-links','#channels','#identity .publication-links']){
+    const n=document.querySelector(s);if(!n)continue;
+    if(s==='#channels'&&n.querySelector('[data-static-channel]')){
+     for(const link of n.querySelectorAll(':scope > a:not([data-static-channel])'))link.style.display='none';
+    }else n.hidden=true;
+   }
    main.append(row);
   }
   return;

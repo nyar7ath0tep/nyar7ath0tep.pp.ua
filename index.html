@@ -8,6 +8,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="Nyarłathøtep">
     <link rel="canonical" href="https://nyar7ath0tep.pp.ua/">
+    <link rel="alternate" type="application/rss+xml" title="Думки · Nyarłathøtep" href="/api/site-content/rss.xml">
 
     <title>Nyarłathøtep — Практична філософія</title>
 
@@ -33,7 +34,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="./assets/css/style.css">
 <script defer src="./assets/js/navigation.js?v=identity-links1"></script>
-<script defer src="./assets/js/site-content.js?v=identity-links1" data-site-section="home"></script>
+<script defer src="./assets/js/site-content.js?v=channel-rss1" data-site-section="home"></script>
 <!-- Noto Sans Mono, printable-ASCII subset embedded below. Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC.
 Copyright (c) <dates>, <Copyright Holder> (<URL|email>),
 with Reserved Font Name <Reserved Font Name>.
@@ -156,9 +157,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 #identity .username::after{transform:scaleX(-1)}
 
-#identity .publication-links,#social-links .profile-links{gap:clamp(.38rem,2vw,.68rem);align-items:stretch}
-#identity .publication-links>a,#social-links .profile-links>a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.38rem;flex:0 0 clamp(52px,16vw,64px);width:clamp(52px,16vw,64px);height:auto;min-height:62px;padding:.35rem .15rem;border-radius:11px;background:#191524;color:#ddd1e9;box-sizing:border-box;text-decoration:none}
-#identity .publication-links>a:hover,#social-links .profile-links>a:hover{background:#241b35}
+#identity .publication-links,#social-links .profile-links,#channels{gap:clamp(.38rem,2vw,.68rem);align-items:stretch}
+#identity .publication-links>a,#social-links .profile-links>a,#channels>a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.38rem;flex:0 0 clamp(52px,16vw,64px);width:clamp(52px,16vw,64px);height:auto;min-height:62px;padding:.35rem .15rem;border-radius:11px;background:#191524;color:#ddd1e9;box-sizing:border-box;text-decoration:none}
+#identity .publication-links>a:hover,#social-links .profile-links>a:hover,#channels>a:hover{background:#241b35}
 .profile-stat-count{font:600 .69rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#c7b2dd;white-space:nowrap}
 </style>
 <style>
@@ -227,6 +228,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <a href="https://t.me/nyar7ath0tep" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
                 <a href="https://nyar7ath0tep.online/viber" target="_blank" rel="noopener noreferrer" aria-label="Viber" title="Viber"><i class="fa-brands fa-viber" aria-hidden="true"></i></a>
                 <a href="https://nyar7ath0tep.online/whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                <a href="/api/site-content/rss.xml" data-static-channel aria-label="RSS: Думки" title="RSS: Думки"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
             </section>
         </main>
 
@@ -281,7 +283,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </script>
 <script id="profile-stat-values">
 (() => {
- const targets=[...document.querySelectorAll('#identity .publication-links,#social-links .profile-links')];
+ const targets=[...document.querySelectorAll('#identity .publication-links,#social-links .profile-links,#channels')];
  const counts=new Map();
  const compact=new Intl.NumberFormat('uk',{notation:'compact',maximumFractionDigits:1});
  const exact=new Intl.NumberFormat('uk');
