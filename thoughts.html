@@ -494,13 +494,14 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
    media.append(img);card.append(media);
   }
   const meta=make('div','','thought-card-meta');
+  meta.append(date(post));
   const topic=Array.isArray(post.topics)?post.topics.find(isTerm):null;
   if(topic){
    const link=make('a',topic.label,'thought-card-topic');
    link.href=typeof topic.slug==='string'&&topic.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic.slug)?'/topic/'+topic.slug:'/thoughts?'+new URLSearchParams({topic:topic.key});
    meta.append(link);
   }
-  meta.append(date(post));a.append(heading);
+  a.append(heading);
   const rendered=make('div');formatThought(rendered,post.body,post.format===1);
   const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
   if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;a.append(make('p',piece));}
