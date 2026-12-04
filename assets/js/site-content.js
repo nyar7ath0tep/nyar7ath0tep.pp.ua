@@ -64,7 +64,11 @@
  if(section==='quotes'){
   const slides=root.querySelector('#quote-slides');
   if(slides&&entries.length){
-   const figures=entries.map(p=>{const f=el('figure','quote-panel');const sign=el('span','','“');sign.setAttribute('aria-hidden','true');const b=el('blockquote');b.append(el('p','',p.body||p.title));f.append(sign,b,el('figcaption','',p.title));return f;});
+   const figures=entries.map(p=>{const f=el('figure','quote-panel');const sign=el('span','','“');sign.setAttribute('aria-hidden','true');const b=el('blockquote');b.append(el('p','',p.body||p.title));f.append(sign,b,el('figcaption','',p.title));
+     if(typeof p.image_url==='string'&&/^\/api\/site-content\/quote-photo\/[0-9a-f-]{36}$/i.test(p.image_url)){
+      const image=el('img','quote-photo'); image.alt=''; image.decoding='async'; image.loading='lazy';
+      image.addEventListener('error',()=>image.remove(),{once:true});image.src=p.image_url;f.prepend(image);
+     }return f;});
    if(mode==='replace')slides.replaceChildren(...figures);else slides.prepend(...figures);
   }
   run('quotes.js');return;

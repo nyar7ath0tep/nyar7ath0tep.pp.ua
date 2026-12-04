@@ -122,3 +122,30 @@ main.section-content .activity-card .activity-photo{max-height:360px;object-fit:
  main.section-content .activity-photo, main.section-content .feature img{aspect-ratio:1.9}
  main.section-content .service{gap:.35rem}
 }
+
+/* Quote slides: editorial photography, with a dark fallback. */
+.page-quotes .quote-slides { touch-action: pan-y pinch-zoom; }
+.page-quotes .quote-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: clamp(21rem, 58svh, 36rem);
+  padding: clamp(1.5rem, 7vw, 4.5rem);
+  background: radial-gradient(ellipse at 45% 8%, #2d253f 0, #151420 52%, #0d0e16 100%);
+  color: #f7f1ea; text-align: center;
+}
+.page-quotes .quote-photo {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+}
+.page-quotes .quote-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, #0b0a135e, #0b0a13c9 48%, #080910ed);
+  pointer-events: none;
+}
+.page-quotes .quote-panel blockquote { max-width: 27ch; margin: 0; }
+.page-quotes .quote-panel blockquote p {
+  margin: 0; font: 400 clamp(1.5rem, 4.5vw, 3.2rem)/1.22 Georgia,serif;
+  text-wrap: balance;
+}
+.page-quotes .quote-panel figcaption { margin-top: 1.5rem; color: #dad2e0; }
+.page-quotes .quote-controls button { min-width: 44px; min-height: 44px; }

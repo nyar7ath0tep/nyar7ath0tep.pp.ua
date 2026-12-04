@@ -17,6 +17,19 @@
       show(current + (event.key === 'ArrowRight' ? 1 : -1));
     }
   });
+
+  const frame = document.querySelector('#quote-slides');
+  let start;
+  frame?.addEventListener('pointerdown', (e) => {
+    if (e.isPrimary && e.pointerType === 'touch') start = {id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  frame?.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== start?.id) return;
+    const dx=e.clientX-start.x, dy=e.clientY-start.y;
+    start=undefined;
+    if (Math.abs(dx)>54 && Math.abs(dx)>1.45*Math.abs(dy)) show(current + (dx<0 ? 1 : -1));
+  });
+  frame?.addEventListener('pointercancel', (e) => { if(e.pointerId===start?.id) start=undefined; });
   show(0);
   controls.hidden = false;
 })();
