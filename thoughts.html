@@ -148,10 +148,9 @@
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html" aria-current="page">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><p class="kicker">БЛОГ</p><h1>Думки</h1><p>Есе, польові нотатки й робочі гіпотези.</p></header><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><article class="feature" id="city"><img src="./assets/images/editorial-street.webp" alt="Мокра вулиця під ліхтарями"><p class="kicker">Польові нотатки · вступ</p><h2>Місто, яке бачиш зсередини</h2><p>Місто для мене не декорація. Важить, як воно змінює маршрут, поведінку й те, на що вистачає уваги. У польовій нотатці є і подія, і позиція, з якої я її побачив.</p><a href="/thoughts?post=city">Читати повністю ↗</a></article>
-   <details class="essay"><summary><strong>Нотатка про межі можливого</strong><span class="expand" aria-hidden="true">+</span></summary><p>Тут думку можна зафіксувати до того, як вона стане тезою. Якщо новий приклад їй суперечить, цікавіше показати цю суперечність, ніж прибрати її з тексту.</p><p><a href="./ideas.html#idea-0">0 · Теорія Нічого ↗</a></p></details>
-   <details class="essay"><summary><strong>Звідки я дивлюся</strong><span class="expand" aria-hidden="true">+</span></summary><p>Про особистий досвід як точку відліку.</p><p><a href="./persona.html#gonzo">Про філософське гонзо ↗</a></p></details>
-   <aside class="blog-links"><h2>Де читати</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li></ul></aside></div></main>
+<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><h1>Думки</h1></header><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><p id="thoughts-feed-status" role="status" hidden></p></div></main>
+
+<template id="city-legacy-source"><article class="feature" id="city"><img src="./assets/images/editorial-street.webp" alt="Мокра вулиця під ліхтарями"><p class="kicker">Польові нотатки · вступ</p><h2>Місто, яке бачиш зсередини</h2><p>Місто для мене не декорація. Важить, як воно змінює маршрут, поведінку й те, на що вистачає уваги. У польовій нотатці є і подія, і позиція, з якої я її побачив.</p><a href="/thoughts?post=city">Читати повністю ↗</a></article></template>
 
 <template id="city-reading-demo">
 <section class="reader-demo" aria-label="Демонстрація форматування">
@@ -194,7 +193,7 @@
  }
 
  if(reader&&id==='city'){
-  const source=document.getElementById('city');
+  const source=document.getElementById('city-legacy-source')?.content.querySelector('#city');
   if(!source){heading.textContent='Запис не знайдено';return;}
   const deck=make('p','','reader-deck');
   const cover=make('img','','reader-cover');cover.decoding='async';cover.fetchPriority='high';
@@ -294,6 +293,10 @@
   a.append(body);card.append(a);fragment.append(card);
  }
  if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
+ else{
+  const status=document.getElementById('thoughts-feed-status');
+  if(status){status.textContent=ok?'Поки немає опублікованих записів.':'Не вдалося завантажити записи. Спробуйте оновити сторінку.';status.hidden=false;}
+ }
 })();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
