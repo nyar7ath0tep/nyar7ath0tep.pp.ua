@@ -364,9 +364,9 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   const val=selected.get(kind);if(val?.trim())filters.set(kind,val);
  }
  const isTerm=t=>t&&typeof t.key==='string'&&typeof t.label==='string'&&t.key.length<=128&&t.label.length<=128;
- function termsCard(post){
+ function termsCard(post,{includeTags=true}={}){
   const group=make('div','','thought-taxonomy');
-  for(const [label,kind,terms] of [['Теми','topic',post.topics],['Теги','tag',post.tags]]){
+  for(const [label,kind,terms] of [['Теми','topic',post.topics],['Теги','tag',includeTags?post.tags:null]]){
    if(!Array.isArray(terms)||!terms.some(isTerm))continue;
    const row=make('div','','thought-tax-group');row.append(make('span',label+':'));
    for(const t of terms.filter(isTerm)){const a=make('a',t.label);a.href=typeof t.slug==='string'&&t.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)?'/'+kind+'/'+t.slug:'/thoughts?'+new URLSearchParams([[kind,t.key]]).toString();row.append(a);}
@@ -427,7 +427,7 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
   if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;body.append(make('p',piece));}
   const more=make('span','Читати повністю →','thought-card-more');more.setAttribute('aria-hidden','true');body.append(more);
-  a.append(body);card.append(a);const terms=termsCard(post);if(terms)card.append(terms);fragment.append(card);
+  a.append(body);card.append(a);const terms=termsCard(post,{includeTags:false});if(terms)card.append(terms);fragment.append(card);
  }
  if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
  else{
