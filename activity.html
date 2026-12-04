@@ -46,6 +46,47 @@
 .page-activity .activity-card:has(> .activity-photo) > h2,.page-activity .activity-card:has(> .activity-photo) > p:not(.kicker){color:#fff;text-shadow:0 1px 9px #0b0810}
 .page-activity .activity-card:has(> .activity-photo) > a{align-self:flex-start;color:#eadbff;text-shadow:0 1px 7px #0b0810}
 @media(max-width:480px){.page-activity .activity-card:has(> .activity-photo){min-height:15rem}}
+
+/* Editorial edition: one lead story, then the rest of the feed. */
+.section-content.page-activity .content-width {
+  width:100%; max-width:68rem;
+}
+.page-activity .page-head { margin-bottom:clamp(1.1rem,3vw,2rem); }
+.page-activity .page-head h1 {
+  font-size:clamp(3rem,8vw,6rem); letter-spacing:-.05em; line-height:.96;
+}
+.page-activity .managed-content, .page-activity #activity-list {
+  grid-template-columns:minmax(0,1fr); gap:clamp(.9rem,2.2vw,1.4rem);
+}
+.page-activity :is(.managed-content,#activity-list) > .activity-card:not(#activity-example) {
+  border-radius:clamp(.85rem,2vw,1.25rem);
+  padding:clamp(1.15rem,3.7vw,2.1rem);
+}
+.page-activity :is(.managed-content,#activity-list) > .activity-card:not(#activity-example):not(:has(> .activity-photo)) {
+  border-top-color:#bda6db71;
+}
+.page-activity .managed-content > .activity-card:first-of-type,
+.page-activity:not(:has(.managed-content > .activity-card)) #activity-list > .activity-card:first-of-type {
+  grid-column:1 / -1;
+}
+.page-activity .managed-content > .activity-card:first-of-type:has(> .activity-photo),
+.page-activity:not(:has(.managed-content > .activity-card)) #activity-list > .activity-card:first-of-type:has(> .activity-photo) {
+  min-height:clamp(19rem,52vw,36rem);
+}
+.page-activity .managed-content > .activity-card:first-of-type:not(#activity-example) h2,
+.page-activity:not(:has(.managed-content > .activity-card)) #activity-list > .activity-card:first-of-type:not(#activity-example) h2 {
+  font-size:clamp(1.85rem,4.5vw,3.75rem); line-height:1.06;
+  max-width:22ch; margin-bottom:.5em;
+}
+.page-activity .activity-card:has(> .activity-photo)::after {
+  background:linear-gradient(180deg,#0b091221 0%,#0b09124d 32%,#0b0912da 70%,#09070ff5 100%);
+}
+.page-activity .activity-meta time { font-variant-numeric:tabular-nums; }
+@media(min-width:720px) {
+  .page-activity .managed-content, .page-activity #activity-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 </style>
 </head>
 <body><div class="site-shell">
