@@ -157,6 +157,12 @@
 .page-thoughts .thought-reader .reader-prose,.page-thoughts .thought-reader .reader-related{width:min(100%,68ch);margin-inline:auto;padding-inline:clamp(.25rem,2vw,1.25rem)}
 .page-thoughts .thought-reader .reader-prose{margin-block-start:clamp(1.25rem,4vw,2.5rem);padding-top:0;border-top:0}
 @media(max-width:520px){.page-thoughts .reader-masthead.has-cover{min-height:clamp(16rem,84vw,23rem)}}
+/* Cover touches the inner edge of the site's main frame, not a second card. */
+main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padding-inline:0;overflow:hidden}
+.page-thoughts.reader-cover-flush>.thought-reader{max-width:none}
+.page-thoughts.reader-cover-flush .reader-masthead.has-cover{border:0;border-radius:0}
+.page-thoughts.reader-cover-flush .reader-masthead-text{max-width:62rem;margin-inline:auto}
+.page-thoughts.reader-cover-flush .thought-reader :is(.reader-prose,.reader-related){width:min(68ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)))}
 </style>
 </head>
 <body><div class="site-shell">
@@ -201,11 +207,11 @@
  const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
  let reader,heading,masthead,mastText,readerImage;
  function mountCover(src,alt=''){
-  readerImage?.remove();masthead.classList.remove('has-cover');readerImage=null;
+  readerImage?.remove();masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');readerImage=null;
   if(!src)return;
   const img=make('img','','reader-cover');img.alt=alt;img.decoding='async';img.fetchPriority='high';
-  img.addEventListener('error',()=>{if(readerImage===img){img.remove();readerImage=null;masthead.classList.remove('has-cover');}},{once:true});
-  readerImage=img;masthead.prepend(img);masthead.classList.add('has-cover');img.src=src;
+  img.addEventListener('error',()=>{if(readerImage===img){img.remove();readerImage=null;masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');}},{once:true});
+  readerImage=img;masthead.prepend(img);masthead.classList.add('has-cover');main.classList.add('reader-cover-flush');img.src=src;
  }
  if(id!==null){
   reader=make('section','','thought-reader');masthead=make('header','','reader-masthead');mastText=make('div','','reader-masthead-text');
