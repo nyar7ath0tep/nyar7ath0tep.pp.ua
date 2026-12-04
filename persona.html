@@ -23,7 +23,7 @@
 .page-persona .page-head { margin:0 auto clamp(1rem,3vw,1.8rem); text-align:center; }
 .page-persona .page-head h1 { font:400 clamp(3.25rem,10vw,6.4rem)/.98 Georgia,serif; letter-spacing:-.055em; }
 .page-persona .content-width > .profile:not([hidden]) {
- position:relative; isolation:isolate; display:grid; align-items:end; justify-items:center;
+ position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); align-items:end; justify-items:center;
  min-height:clamp(32rem,68vw,44rem); padding:clamp(1.25rem,5vw,3rem); margin:0 0 clamp(2rem,6vw,4rem);
  border:1px solid #b7accb53; border-radius:clamp(.8rem,2.5vw,1.55rem); overflow:hidden;
  background:radial-gradient(ellipse at 50% 36%,#32313d,#13131d 56%,#0d0d15 82%);
@@ -43,7 +43,8 @@
  content:""; pointer-events:none; position:absolute; z-index:-1; inset:0;
  background:linear-gradient(0deg,#0c0c14 3%,#0c0c14ed 17%,#0c0c14b0 40%,#10101b21 68%,#10101b50);
 }
-.page-persona .profile > div { text-align:center; max-width:47rem; }
+.page-persona .profile > div { grid-column:1 / -1; width:100%; min-width:0; max-width:47rem; text-align:center; }
+.page-persona .profile > div > :is(h2,p) { text-align:center; }
 .page-persona .profile h2 { margin:0 0 .45rem; font:400 clamp(1.55rem,4.7vw,3rem)/1.08 Georgia,serif; color:#faf7ff; overflow-wrap:anywhere; }
 .page-persona .profile > div > .kicker { margin:.55rem 0 1rem; color:#e5d8f0; }
 .page-persona .profile > div > p:not(.kicker) { margin:0 auto 1.25rem; max-width:55ch; color:#f8f4ff; font:400 clamp(1.05rem,2.45vw,1.45rem)/1.55 Georgia,serif; }
