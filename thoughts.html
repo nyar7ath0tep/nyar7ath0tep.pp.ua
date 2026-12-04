@@ -116,6 +116,18 @@
  .page-thoughts .thought-reader .reader-cover { aspect-ratio:1.55; }
  .page-thoughts .thought-reader { padding-inline:0; }
 }
+
+.page-thoughts .reader-demo { margin-top:clamp(2rem,6vw,3.6rem); padding-top:1.2rem; border-top:1px solid var(--journal-line); }
+.page-thoughts .reader-demo-label { color:var(--journal-accent); font-size:.75rem; letter-spacing:.08em; }
+.page-thoughts .reader-prose h2,.page-thoughts .reader-prose h3 { color:var(--journal-fg); text-wrap:balance; }
+.page-thoughts .reader-prose h2 { font:600 clamp(1.65rem,4vw,2.5rem)/1.15 Georgia,serif; margin:1.45em 0 .55em; }
+.page-thoughts .reader-prose h3 { font:600 clamp(1.28rem,3vw,1.62rem)/1.25 Georgia,serif; margin:1.35em 0 .5em; }
+.page-thoughts .reader-prose :is(ul,ol) { margin:0 0 1.3em; padding-inline-start:1.6em; }
+.page-thoughts .reader-prose li + li { margin-top:.4em; }
+.page-thoughts .reader-prose li::marker { color:var(--journal-accent); }
+.page-thoughts .reader-prose blockquote { margin:1.6em 0; padding:.65em .9em; border-inline-start:2px solid var(--journal-accent); background:#1c1724; }
+.page-thoughts .reader-prose blockquote p { margin:0; }
+.page-thoughts .reader-prose a { text-decoration:underline; }
 </style>
 </head>
 <body><div class="site-shell">
@@ -124,6 +136,30 @@
    <details class="essay"><summary><strong>Нотатка про межі можливого</strong><span class="expand" aria-hidden="true">+</span></summary><p>Тут думку можна зафіксувати до того, як вона стане тезою. Якщо новий приклад їй суперечить, цікавіше показати цю суперечність, ніж прибрати її з тексту.</p><p><a href="./ideas.html#idea-0">0 · Теорія Нічого ↗</a></p></details>
    <details class="essay"><summary><strong>Звідки я дивлюся</strong><span class="expand" aria-hidden="true">+</span></summary><p>Про особистий досвід як точку відліку.</p><p><a href="./persona.html#gonzo">Про філософське гонзо ↗</a></p></details>
    <aside class="blog-links"><h2>Де читати</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li></ul></aside></div></main>
+
+<template id="city-reading-demo">
+<section class="reader-demo" aria-label="Демонстрація форматування">
+  <p class="kicker reader-demo-label">ДЕМО · Приклад оформлення</p>
+  <h2>Знайоме місто, незнайомий маршрут</h2>
+  <p>Після дощу знайома дорога до річки виглядає інакше. Удень на ній шукаєш найкоротший шлях, а ввечері йдеш за світлом. Помічаєш, де під ногами слизько, де чути воду й біля якого ліхтаря можна зупинитися, не заважаючи іншим.</p>
+  <p>Змінився не лише краєвид. Змінилося те, на що я звертаю увагу. Вранці ця сама вулиця могла б здатися мені порожньою. Увечері я вже розрізняю темні вікна, рідкі машини та сліди під огорожею.</p>
+  <h3>Що варто записати</h3>
+  <ul>
+    <li><strong>Місце.</strong> На якому відрізку я сповільнив крок і що було поруч.</li>
+    <li><strong>Деталь.</strong> Який звук, відблиск чи запах залишився в пам’яті.</li>
+    <li><strong>Різницю.</strong> Що я справді бачив, а що додумав уже вдома.</li>
+  </ul>
+  <blockquote><p>У нотатці важливо залишити місце не тільки для події, а й для сумніву у власному висновку.</p></blockquote>
+  <h2>Як перевірити перше враження</h2>
+  <p>Однієї прогулянки мало, щоб вирішити, що вулиця завжди тиха. Можливо, я просто вийшов пізніше, ніж зазвичай. Наступного дня можна повернутися на ту саму ділянку й подивитися, що збігається, а що було випадковим.</p>
+  <ol>
+    <li>Пройти той самий відрізок в інший час доби.</li>
+    <li>Занотувати три деталі до того, як перечитувати першу нотатку.</li>
+    <li>Зіставити записи й залишити розбіжності в тексті.</li>
+  </ol>
+  <p>Такий спосіб записувати спостереження я б пов’язав із <a href="/persona#gonzo">філософським гонзо</a>: не приховувати, звідки дивишся, і не видавати своє враження за єдиний опис. А питання про межі самого опису веде до <a href="/ideas#idea-0">«Теорії Нічого»</a>.</p>
+</section>
+</template>
 <script>
 (async()=>{
  const box=document.getElementById('published-thoughts'),main=document.querySelector('.page-thoughts');
@@ -159,6 +195,7 @@
    cover.alt=img?.alt||'';
    const text=[...source.querySelectorAll('p:not(.kicker)')].map(p=>p.textContent).join('\n');
    prose.replaceChildren(...text.split(/\r?\n/).filter(t=>t.trim()).map(t=>make('p',t)));
+   const demo=document.getElementById('city-reading-demo');if(demo?.content)prose.append(demo.content.cloneNode(true));
   };
   sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['src','alt']});return;
  }
