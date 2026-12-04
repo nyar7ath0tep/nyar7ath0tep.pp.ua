@@ -55,3 +55,53 @@
   }
  }).catch(()=>{});
 })();
+
+;(() => {
+  const form=document.querySelector('[data-site-menu-editor]');
+  if(form){
+    const rows=form.querySelector('[data-menu-rows]');
+    rows?.addEventListener('change',event=>{
+      const input=event.target;
+      if(!input?.matches('[data-menu-position]'))return;
+      const list=[...rows.querySelectorAll('[data-menu-row]')],selected=input.closest('[data-menu-row]');
+      const from=list.indexOf(selected),to=Number(input.value)-1;
+      if(from<0||!Number.isInteger(to)||to<0||to>=list.length)return;
+      list.splice(from,1);list.splice(to,0,selected);
+      for(const [i,row] of list.entries()){
+        row.querySelector('[data-menu-position]').value=String(i+1);
+        rows.append(row);
+      }
+      input.focus({preventScroll:true});
+    });
+    return;
+  }
+  const nav=document.getElementById('main-navigation');
+  if(!nav||location.protocol!=='https:')return;
+  const keys=new Set(['activity','persona','ideas','practice','thoughts','quotes','contacts','support']);
+  const links=new Map();
+  for(const anchor of nav.querySelectorAll(':scope > a[href]')){
+    try{
+      const u=new URL(anchor.href);
+      const key=u.pathname.replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'');
+      if(u.origin===location.origin&&keys.has(key)&&!links.has(key))links.set(key,anchor);
+    }catch{}
+  }
+  if(!links.size)return;
+  fetch('/api/site-content/navigation',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(2200)})
+    .then(r=>r.ok?r.json():null).then(data=>{
+      if(data?.configured!==true||!Array.isArray(data.items)||data.items.length!==keys.size)return;
+      const unique=new Set();
+      for(const item of data.items){
+        if(!item||!keys.has(item.key)||unique.has(item.key)||typeof item.visible!=='boolean'||typeof item.label!=='string'||!item.label.trim()||item.label.length>45)return;
+        unique.add(item.key);
+      }
+      if(!data.items.some(item=>item.visible))return;
+      for(const item of data.items){
+        const anchor=links.get(item.key);
+        if(!anchor)continue;
+        if(!item.visible){anchor.remove();continue;}
+        if(anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
+        nav.append(anchor);
+      }
+    }).catch(()=>{});
+})();
