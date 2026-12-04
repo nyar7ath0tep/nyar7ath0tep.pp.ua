@@ -129,6 +129,21 @@
 .page-thoughts .reader-prose blockquote p { margin:0; }
 .page-thoughts .reader-prose a { text-decoration:underline; }
 .page-thoughts .reader-prose hr{border:0;border-top:1px solid var(--journal-line);margin:1.8em 0;}
+/* Feed covers crop to 3:2; article images keep their own proportions. */
+.section-content.page-thoughts .content-width{max-width:48rem}
+.page-thoughts #published-thoughts:not([hidden]){display:grid;gap:clamp(.9rem,2.6vw,1.45rem);padding:0;border:0;background:none}
+.page-thoughts #published-thoughts .thought-card{margin:0;padding:0;min-width:0;overflow:hidden;border:1px solid var(--journal-line);border-radius:clamp(.85rem,2vw,1.2rem);background:linear-gradient(140deg,#21192c,#14121c 67%)}
+.page-thoughts #published-thoughts .thought-card-link{display:block;color:var(--journal-fg);text-decoration:none}
+.page-thoughts #published-thoughts .thought-card-link:focus-visible{outline-offset:-4px}
+.page-thoughts #published-thoughts .thought-card-content{display:grid;gap:.58rem;padding:clamp(1rem,3.6vw,1.75rem)}
+.page-thoughts #published-thoughts .thought-card-cover,.page-thoughts #city.feature>img,.page-thoughts #published-thoughts:not([hidden])+#city.feature>img{display:block;width:100%;aspect-ratio:3 / 2;height:auto;min-height:0;max-height:none;object-fit:cover;object-position:center}
+.page-thoughts #published-thoughts .thought-card-cover{border-bottom:1px solid var(--journal-line)}
+.page-thoughts #published-thoughts .thought-card h2,.page-thoughts #published-thoughts .thought-card:first-of-type h2{max-width:30ch;margin:0;font:600 clamp(1.45rem,4vw,2.25rem)/1.1 Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+.page-thoughts #published-thoughts .thought-card-link:hover h2,.page-thoughts #published-thoughts .thought-card-link:focus-visible h2{color:var(--journal-accent)}
+.page-thoughts #published-thoughts .thought-card-content p{margin:0}
+.page-thoughts .thought-card-more{color:var(--journal-accent);font-size:.9rem}
+.page-thoughts .thought-reader .reader-cover{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;filter:none;margin-inline:auto}
+.page-thoughts .thought-reader .reader-cover[hidden]{display:none}
 </style>
 </head>
 <body><div class="site-shell">
@@ -249,7 +264,7 @@
  for(const endpoint of ['/api/site-content/thought-articles'+(id!==null?'?id='+encodeURIComponent(id):''),'/api/thoughts']){
   try{const r=await fetch(endpoint,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items);if(ok)break;}}catch{}
  }
- const items=ok?data.items.filter(isPost):[];
+ const items=ok?data.items.filter(isPost).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)||a.id.localeCompare(b.id)):[];
  if(reader){
   const post=ptr.test(id)?items.find(p=>p.id===id):null;
   if(!post){heading.textContent=ok?'Запис не знайдено':'Не вдалося завантажити запис';return;}
@@ -263,12 +278,20 @@
   reader.append(body);return;
  }
  const fragment=document.createDocumentFragment();
- for(const post of items){
-  const card=make('article','','editorial-row'),heading=make('h2'),a=make('a',post.title);
-  a.href=posthref(post);heading.append(a);card.append(heading,date(post));
-  const body=(post.format===1?post.body.replace(/^\s*(?:#{2,3}|[-*]|\d+\.)\s+/gm,'').replace(/\[([^\]\n]+)\]\([^)\n]+\)/g,'$1'):post.body).replace(/\s+/g,' ').trim();
-  if(body){const piece=body.length>260?(body.slice(0,260).replace(/\s+\S*$/,'')||body.slice(0,260))+'…':body;card.append(make('p',piece));}
-  fragment.append(card);
+ for(const [i,post] of items.entries()){
+  const card=make('article','','thought-card'), a=make('a','','thought-card-link'), body=make('div','','thought-card-content');
+  const heading=make('h2',post.title);heading.id='thought-title-'+post.id;
+  a.href=posthref(post);a.setAttribute('aria-labelledby',heading.id);
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id){
+   const img=make('img','','thought-card-cover');img.alt='';img.decoding='async';img.loading=i===0?'eager':'lazy';img.src=post.image_url;
+   img.addEventListener('error',()=>img.remove(),{once:true});a.append(img);
+  }
+  body.append(date(post),heading);
+  const rendered=make('div');formatThought(rendered,post.body,post.format===1);
+  const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
+  if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;body.append(make('p',piece));}
+  const more=make('span','Читати повністю →','thought-card-more');more.setAttribute('aria-hidden','true');body.append(more);
+  a.append(body);card.append(a);fragment.append(card);
  }
  if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
 })();</script>
