@@ -16,39 +16,58 @@
 <meta property="og:image" content="https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg">
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
-<script defer src="./assets/js/site-content.js" data-site-section="persona"></script>
+<script defer src="./assets/js/site-content.js?v=persona-eclipse1" data-site-section="persona"></script>
 <style>
-/* Persona: a reading portrait, independent of the home card. */
-.section-content.page-persona .content-width { max-width:62rem; }
-.page-persona .page-head h1 { font-size:clamp(3rem,8vw,5rem); line-height:.96; letter-spacing:-.045em; }
-.page-persona .page-head { margin-bottom:clamp(1.2rem,4vw,2.4rem); }
-.page-persona .content-width > .profile {
-  display:grid; align-items:center; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:clamp(1.3rem,5vw,3rem); padding:clamp(1rem,4vw,2.4rem);
-  margin-bottom:clamp(1.5rem,4vw,3rem);
-  border:1px solid #bba3cf47; border-radius:clamp(.85rem,3vw,1.45rem);
-  background:radial-gradient(ellipse at 0% 10%,#241c2f,#15121d 62%,#101017);
+/* persona-silver-eclipse: only the public Persona page */
+.page-persona .content-width { max-width:64rem; }
+.page-persona .page-head { margin:0 auto clamp(1rem,3vw,1.8rem); text-align:center; }
+.page-persona .page-head h1 { font:400 clamp(3.25rem,10vw,6.4rem)/.98 Georgia,serif; letter-spacing:-.055em; }
+.page-persona .content-width > .profile:not([hidden]) {
+ position:relative; isolation:isolate; display:grid; align-items:end; justify-items:center;
+ min-height:clamp(32rem,68vw,44rem); padding:clamp(1.25rem,5vw,3rem); margin:0 0 clamp(2rem,6vw,4rem);
+ border:1px solid #b7accb53; border-radius:clamp(.8rem,2.5vw,1.55rem); overflow:hidden;
+ background:radial-gradient(ellipse at 50% 36%,#32313d,#13131d 56%,#0d0d15 82%);
 }
 .page-persona .content-width > .profile > img {
-  align-self:center; width:100%; max-width:none; height:auto;
-  aspect-ratio:1/1.12; object-fit:cover; object-position:center 42%;
-  border-radius:clamp(.7rem,2vw,1rem); border:1px solid #cbb8d93b;
+ position:absolute; z-index:-3; inset:0; width:100%; height:100%; max-width:none;
+ object-fit:cover; object-position:50% 39%; border:0; border-radius:0;
+ filter:saturate(.25) brightness(.79); opacity:.9;
 }
-.page-persona .profile h2 { margin-top:0; font-size:clamp(1.55rem,4vw,2.45rem); }
-.page-persona .profile > div > .kicker { color:#d0b6ed; margin-bottom:1.1rem; }
-.page-persona .profile > div > p:not(.kicker) {
-  color:#f1eaf5; font:400 clamp(1.18rem,2.35vw,1.58rem)/1.6 Georgia,serif;
-  max-width:35ch; padding-inline-start:.9rem; border-inline-start:1px solid #c7a5ff73;
+.page-persona .profile::before {
+ content:""; pointer-events:none; position:absolute; z-index:-2; width:min(58%,29rem); aspect-ratio:1;
+ left:50%; top:6%; transform:translateX(-50%); border-radius:50%;
+ border:1px solid #eee7ffb5; box-shadow:0 0 1.1rem #e9e2ff80,0 0 3rem #c1b4ff55,inset 0 0 1.2rem #e8e0ff38;
+ opacity:.83; mask-image:linear-gradient(#000 24%,transparent 83%);
 }
-.page-persona #numbers,.page-persona #gonzo { scroll-margin-top:1.5rem; }
-@media(max-width:670px) {
-  .page-persona .content-width > .profile { grid-template-columns:minmax(0,1fr); }
-  .page-persona .content-width > .profile > img { max-height:24rem; aspect-ratio:4/3; }
+.page-persona .profile::after {
+ content:""; pointer-events:none; position:absolute; z-index:-1; inset:0;
+ background:linear-gradient(0deg,#0c0c14 3%,#0c0c14ed 17%,#0c0c14b0 40%,#10101b21 68%,#10101b50);
+}
+.page-persona .profile > div { text-align:center; max-width:47rem; }
+.page-persona .profile h2 { margin:0 0 .45rem; font:400 clamp(1.55rem,4.7vw,3rem)/1.08 Georgia,serif; color:#faf7ff; overflow-wrap:anywhere; }
+.page-persona .profile > div > .kicker { margin:.55rem 0 1rem; color:#e5d8f0; }
+.page-persona .profile > div > p:not(.kicker) { margin:0 auto 1.25rem; max-width:55ch; color:#f8f4ff; font:400 clamp(1.05rem,2.45vw,1.45rem)/1.55 Georgia,serif; }
+.page-persona .profile > div > p:not(.kicker)::first-line { color:#fff; }
+.page-persona .profile a:focus-visible,.page-persona .editorial-row a:focus-visible { outline:2px solid #e5ccff; outline-offset:5px; }
+.page-persona #numbers,.page-persona #gonzo {
+ scroll-margin-top:2rem; margin:0 auto; text-align:center; padding:clamp(1.45rem,4vw,3rem) 0;
+ border:0; border-top:1px solid #bdadd54d; border-radius:0; background:none; max-width:48rem;
+}
+.page-persona .editorial-row h2 { margin-top:0; font:400 clamp(1.65rem,5.5vw,3.1rem)/1.12 Georgia,serif; letter-spacing:-.025em; }
+.page-persona .editorial-row > p { margin-inline:auto; max-width:55ch; color:#e0d9e9; line-height:1.65; }
+.page-persona .eclipse-numerals { display:flex; align-items:center; justify-content:center; gap:clamp(1.2rem,6vw,4rem); margin:1rem 0 1.4rem; }
+.page-persona .eclipse-numerals span { font:400 clamp(4.4rem,16vw,9.2rem)/.9 Georgia,serif; color:#ddd5e5; text-shadow:0 2px 0 #635972,0 0 1.7rem #ceb8f028; }
+.page-persona .eclipse-numerals::before { content:""; order:0; align-self:stretch; border-inline-start:1px solid #d5c7e054; }
+.page-persona .eclipse-numerals span:first-child { order:-1; }
+@media(max-width:540px) {
+ .page-persona .content-width > .profile:not([hidden]) { min-height:34rem; padding-inline:1rem; }
+ .page-persona .content-width > .profile > img { object-position:50% 37%; }
+ .page-persona .profile::before { width:75%; top:9%; }
 }
 </style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html" aria-current="page">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-persona"><div class="content-width"><header class="page-head"><p class="kicker">ПРО АВТОРА</p><h1>Персона</h1></header><section class="profile"><img src="./assets/images/avatar.jpg" alt="Чорно-білий портрет Nyarłathøtep" width="736" height="736"><div><h2>Nyarłathøtep</h2><p class="kicker">Філософ · Психолог</p><p>Мене цікавить не лише те, що сталося, а й те, чому я побачив це саме так. Попередній досвід визначає, що ми помічаємо. Тому я не приховую, звідки дивлюся, але й не плутаю власне враження з фактом.</p><a class="button secondary" href="#gonzo">Про філософське гонзо ↓</a></div></section><section class="editorial-row" id="numbers"><h2>Чому 7 і 0</h2><p>Нуль у моєму хендлі означає «Теорію Нічого». Це точка відліку, а не восьма ідея. Сімка позначає сім ідей, які йдуть після неї.</p><a href="./ideas.html">Перейти до ідей ↗</a></section><section id="gonzo" class="editorial-row"><h2>Філософське гонзо</h2><p>Я починаю з особистого досвіду, а не з готового висновку. Іноді він підтверджує думку, іноді змушує переписати її з нуля. Тут є місце для обох випадків.</p></section></div></main>
+<main id="main-content" class="section-content page-persona"><div class="content-width"><header class="page-head"><p class="kicker">ПРО АВТОРА</p><h1>Персона</h1></header><section class="profile"><img src="./assets/images/avatar.jpg" alt="Чорно-білий портрет Nyarłathøtep" width="736" height="736"><div><h2>Nyarłathøtep</h2><p class="kicker">Філософ · Психолог</p><p>Мене цікавить не лише те, що сталося, а й те, чому я побачив це саме так. Попередній досвід визначає, що ми помічаємо. Тому я не приховую, звідки дивлюся, але й не плутаю власне враження з фактом.</p><a class="button secondary" href="#gonzo">Про філософське гонзо ↓</a></div></section><section id="gonzo" class="editorial-row"><h2>Філософське гонзо</h2><p>Я починаю з особистого досвіду, а не з готового висновку. Іноді він підтверджує думку, іноді змушує переписати її з нуля. Тут є місце для обох випадків.</p></section><section class="editorial-row" id="numbers"><h2>Чому 7 і 0</h2><div class="eclipse-numerals" aria-hidden="true"><span>7</span><span>0</span></div><p>Нуль у моєму хендлі означає «Теорію Нічого». Це точка відліку, а не восьма ідея. Сімка позначає сім ідей, які йдуть після неї.</p><a href="./ideas.html">Перейти до ідей ↗</a></section></div></main>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
