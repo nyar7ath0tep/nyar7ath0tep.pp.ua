@@ -17,6 +17,7 @@
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 /* Only the public "Головне" page. */
 .page-activity{--feed-ink:#f0edf6;--feed-muted:#beaecb;--feed-line:rgba(193,163,236,.22);--feed-accent:#c9acf1}
@@ -91,6 +92,12 @@
 /* The source controls stay available even with an empty import. */
 .page-activity .source-tabs { display:flex; gap:.45rem; flex-wrap:wrap; margin-block:0 1.1rem; }
 .page-activity .source-tabs button { min-height:44px; padding:.4rem .95rem; border:1px solid var(--feed-line); border-radius:30px; background:#181322; }
+.page-activity .source-tabs button i { margin-inline-end:.42em; }
+.page-activity .source-tabs button[hidden] { display:none; }
+@media(max-width:600px){
+ .page-activity .source-tabs { flex-wrap:nowrap; overflow-x:auto; padding:.3rem .28rem .55rem; scrollbar-width:thin; }
+ .page-activity .source-tabs button { flex:0 0 auto; white-space:nowrap; }
+}
 .page-activity .source-tabs button[aria-pressed=true] { border-color:var(--feed-accent); background:#332648; color:var(--feed-ink); }
 .page-activity .source-profile { margin:0 0 1.1rem; }
 .page-activity .source-profile a { display:inline-flex; align-items:center; min-height:44px; color:var(--feed-accent); text-underline-offset:.24em; }
@@ -101,7 +108,7 @@
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html" aria-current="page">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="source-tabs" role="group" aria-label="Джерело публікацій" hidden><button type="button" data-channel="" aria-pressed="true">Усі</button><button type="button" data-channel="site" aria-pressed="false">Сайт</button><button type="button" data-channel="facebook" aria-pressed="false">Facebook</button><button type="button" data-channel="x" aria-pressed="false">X (Twitter)</button><button type="button" data-channel="medium" aria-pressed="false">Medium</button><button type="button" data-channel="substack" aria-pressed="false">Substack</button><button type="button" data-channel="blogger" aria-pressed="false">Blogger</button></div><p class="source-profile" id="source-profile" hidden><a target="_blank" rel="noopener noreferrer"></a></p><p id="source-status" role="status" hidden></p>
+<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="source-tabs" role="group" aria-label="Джерело публікацій" hidden><button type="button" data-channel="" aria-pressed="true">Усі</button><button type="button" data-channel="site" aria-pressed="false">Сайт</button><button type="button" data-channel="facebook" aria-pressed="false"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></button><button type="button" data-channel="instagram" aria-pressed="false"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></button><button type="button" data-channel="threads" aria-pressed="false"><i class="fa-brands fa-threads" aria-hidden="true"></i><span>Threads</span></button><button type="button" data-channel="x" aria-pressed="false"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span>X</span></button><button type="button" data-channel="tiktok" aria-pressed="false"><i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>TikTok</span></button><button type="button" data-channel="youtube" aria-pressed="false"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span></button><button type="button" data-channel="pinterest" aria-pressed="false"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i><span>Pinterest</span></button><button type="button" data-channel="tumblr" aria-pressed="false"><i class="fa-brands fa-tumblr" aria-hidden="true"></i><span>Tumblr</span></button><button type="button" data-channel="medium" aria-pressed="false"><i class="fa-brands fa-medium" aria-hidden="true"></i><span>Medium</span></button><button type="button" data-channel="substack" aria-pressed="false"><i class="fa-brands fa-substack" aria-hidden="true"></i><span>Substack</span></button><button type="button" data-channel="blogger" aria-pressed="false"><i class="fa-brands fa-blogger" aria-hidden="true"></i><span>Blogger</span></button><button type="button" data-channel="github" aria-pressed="false"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></button></div><p class="source-profile" id="source-profile" hidden><a target="_blank" rel="noopener noreferrer"></a></p><p id="source-status" role="status" hidden></p>
    <p id="activity-status" class="muted" role="status" aria-live="polite"></p>
    <section id="activity-list" aria-label="Стрічка публікацій"></section>
    <article class="panel activity-card" id="activity-example"><p class="kicker">Приклад оформлення · не опублікований допис</p><h2>Ніч змінює масштаб міста</h2><p>Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.</p><img class="activity-photo" loading="lazy" src="./assets/images/editorial-street.webp" alt="Темна вулиця після дощу"></article></div></main>
@@ -137,13 +144,14 @@
 <script>(()=>{
  const tabs=document.querySelector('.source-tabs'),status=document.querySelector('#source-status'),area=tabs?.parentElement,imports=document.querySelector('#activity-list');
  if(!tabs||!status||!imports||!area)return;
- const domains={facebook:['facebook.com','fb.watch'],x:['x.com','twitter.com'],medium:['medium.com'],substack:['substack.com'],blogger:['blogspot.com','blogger.com']};
+ const domains={"facebook":["facebook.com","fb.watch"],"instagram":["instagram.com"],"threads":["threads.com","threads.net"],"x":["x.com","twitter.com"],"tiktok":["tiktok.com"],"youtube":["youtube.com","youtu.be"],"pinterest":["pinterest.com","pin.it"],"tumblr":["tumblr.com"],"medium":["medium.com"],"substack":["substack.com"],"blogger":["blogspot.com","blogger.com"],"github":["github.com","gist.github.com"]};
+ const labels={"facebook":"Facebook","instagram":"Instagram","threads":"Threads","x":"X","tiktok":"TikTok","youtube":"YouTube","pinterest":"Pinterest","tumblr":"Tumblr","medium":"Medium","substack":"Substack","blogger":"Blogger","github":"GitHub"};
  const aliases={twitter:'x','x (twitter)':'x'};
  const profileRow=document.querySelector('#source-profile'), profileLink=profileRow?.querySelector('a');
- const socialKeys=['facebook','x'], profileDomains={facebook:['facebook.com'],x:domains.x}, profiles=new Map();
+ const socialKeys=Object.keys(domains), profiles=new Map();
  function profileURL(raw,key){
   try{const u=new URL(raw), host=u.hostname.toLowerCase();
-   if(u.protocol==='https:'&&!u.username&&!u.password&&profileDomains[key].some(d=>host===d||host.endsWith('.'+d)))return u.href;
+   if(u.protocol==='https:'&&!u.username&&!u.password&&domains[key].some(d=>host===d||host.endsWith('.'+d)))return u.href;
   }catch{}
   return '';
  }
@@ -162,7 +170,7 @@
   area.dataset.feedSource=selected;
   if(profileRow&&profileLink){
    const url=profiles.get(selected);profileRow.hidden=!url;
-   if(url){profileLink.href=url;profileLink.textContent=selected==='facebook'?'Відкрити сторінку у Facebook ↗':'Відкрити профіль у X ↗';}
+   if(url){profileLink.href=url;profileLink.textContent='Відкрити на '+labels[selected]+' ↗';}
    else profileLink.removeAttribute('href');
   }
   status.hidden=!selected||visible>0;
@@ -187,7 +195,7 @@
     const enabled=data.feed_profiles?.[key]!==false;
     if(enabled&&url)profiles.set(key,url);
     const b=tabs.querySelector('button[data-channel="'+key+'"]');
-    if(b&&(!enabled||!url)){
+    if(b&&!enabled){
      b.hidden=true;
      if(selected===key)tabs.querySelector('button[data-channel=""]')?.click();
     }
