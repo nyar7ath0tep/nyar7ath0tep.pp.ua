@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg">
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
-<script defer src="./assets/js/published-thoughts.js"></script>
+
 <style>
 /* Public journal only: keep the site header and existing content nodes. */
 .page-thoughts{--journal-fg:#f4eff8;--journal-text:#cec3d8;--journal-accent:#d2b4f5;--journal-line:rgba(205,171,247,.24);--journal-panel:#181421}
@@ -78,6 +78,22 @@
 .page-thoughts .feature { width:100%; }
 .page-thoughts #published-thoughts:not([hidden]) + .feature img { height:clamp(10rem,23vw,15rem); }
 .page-thoughts .blog-links { width:100%; align-self:stretch; background:transparent; }
+
+/* Single-post reading view. Keep independent of the journal index. */
+.page-thoughts .thought-reader {
+  max-width:48rem; margin-inline:auto; padding:clamp(.4rem,4vw,2rem) clamp(0rem,3vw,1rem) 3rem;
+}
+.page-thoughts .reader-back { display:inline-block; margin-bottom:clamp(1.7rem,6vw,3.5rem); padding:.45rem 0; }
+.page-thoughts .thought-reader time { display:block; margin-bottom:.7rem; }
+.page-thoughts .thought-reader h1 {
+  font:600 clamp(2.45rem,7vw,5rem)/1.04 Georgia,serif; letter-spacing:-.04em; text-wrap:balance;
+  max-width:23ch; margin-bottom:clamp(1.6rem,5vw,3rem);
+}
+.page-thoughts .reader-prose {
+  max-width:66ch; border-top:1px solid var(--journal-line); padding-top:clamp(1.25rem,4vw,2.1rem); 
+  color:var(--journal-text); font:400 clamp(1.08rem,2.4vw,1.28rem)/1.82 Georgia,serif;
+}
+.page-thoughts .reader-prose p { margin-bottom:1.2em; }
 </style>
 </head>
 <body><div class="site-shell">
@@ -86,5 +102,43 @@
    <details class="essay"><summary><strong>Нотатка про межі можливого</strong><span class="expand" aria-hidden="true">+</span></summary><p>Тут думку можна зафіксувати до того, як вона стане тезою. Якщо новий приклад їй суперечить, цікавіше показати цю суперечність, ніж прибрати її з тексту.</p><p><a href="./ideas.html#idea-0">0 · Теорія Нічого ↗</a></p></details>
    <details class="essay"><summary><strong>Звідки я дивлюся</strong><span class="expand" aria-hidden="true">+</span></summary><p>Про особистий досвід як точку відліку.</p><p><a href="./persona.html#gonzo">Про філософське гонзо ↗</a></p></details>
    <aside class="blog-links"><h2>Де читати</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li></ul></aside></div></main>
+<script>
+(async()=>{
+ const box=document.getElementById('published-thoughts'),main=document.querySelector('.page-thoughts');
+ const list=box?.parentElement;if(!box||!main||!list)return;
+ const id=new URLSearchParams(location.search).get('post');
+ const ptr=/^[a-z0-9_-]{1,100}$/i;
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+ const datetime=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'Europe/Kyiv'});
+ const date=(item)=>{const t=make('time',datetime.format(new Date(item.published_at)),'kicker');t.dateTime=item.published_at;return t;};
+ const posthref=(item)=>'/thoughts?post='+encodeURIComponent(item.id);
+ const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
+ let reader,heading;
+ if(id!==null){
+  reader=make('section','','thought-reader');const back=make('a','← До думок','reader-back');back.href='/thoughts';
+  heading=make('h1','Завантажуємо запис…');reader.append(back,heading);main.prepend(reader);list.hidden=true;
+ }
+ let data,ok=false;
+ try{const r=await fetch('/api/thoughts',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items);}}catch{}
+ const items=ok?data.items.filter(isPost):[];
+ if(reader){
+  const post=ptr.test(id)?items.find(p=>p.id===id):null;
+  if(!post){heading.textContent=ok?'Запис не знайдено':'Не вдалося завантажити запис';return;}
+  heading.textContent=post.title;document.title=post.title+' | Думки';
+  heading.before(date(post));
+  const body=make('div','','reader-prose');
+  for(const line of post.body.split(/\r?\n/)){if(line.trim())body.append(make('p',line));}
+  reader.append(body);return;
+ }
+ const fragment=document.createDocumentFragment();
+ for(const post of items){
+  const card=make('article','','editorial-row'),heading=make('h2'),a=make('a',post.title);
+  a.href=posthref(post);heading.append(a);card.append(heading,date(post));
+  const body=post.body.replace(/\s+/g,' ').trim();
+  if(body){const piece=body.length>260?(body.slice(0,260).replace(/\s+\S*$/,'')||body.slice(0,260))+'…':body;card.append(make('p',piece));}
+  fragment.append(card);
+ }
+ if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
+})();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
