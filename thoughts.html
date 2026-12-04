@@ -143,6 +143,26 @@
 .page-thoughts #published-thoughts .thought-card-link:hover h2,.page-thoughts #published-thoughts .thought-card-link:focus-visible h2{color:var(--journal-accent)}
 .page-thoughts #published-thoughts .thought-card-content p{margin:0}
 .page-thoughts .thought-card-more{color:var(--journal-accent);font-size:.9rem}
+
+/* thoughts-editorial-cards: main feed and search results only. */
+.page-thoughts #published-thoughts:not([hidden]){gap:0}
+.page-thoughts #published-thoughts .thought-card{
+ margin:0;padding:clamp(1.1rem,3vw,2.2rem) 0;overflow:visible;border:0;
+ border-radius:0;background:none;
+}
+.page-thoughts #published-thoughts .thought-card:first-child{padding-top:.3rem}
+.page-thoughts #published-thoughts .thought-card + .thought-card{border-top:1px solid var(--journal-line)}
+.page-thoughts #published-thoughts .thought-card-media{display:block;margin:0 0 clamp(.9rem,2.8vw,1.45rem)}
+.page-thoughts #published-thoughts .thought-card-media[hidden]{display:none}
+.page-thoughts #published-thoughts .thought-card-cover{border:0;border-radius:clamp(.55rem,1.7vw,.9rem)}
+.page-thoughts #published-thoughts .thought-card-content{padding:0 clamp(0rem,2vw,.75rem);gap:.58rem}
+.page-thoughts #published-thoughts .thought-card-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem .75rem;font-size:.82rem;line-height:1.5}
+.page-thoughts #published-thoughts .thought-card-meta time{color:#cbb9d4;font-size:inherit}
+.page-thoughts #published-thoughts .thought-card-topic{font-weight:650;color:#e3c9ef;text-underline-offset:.18em}
+.page-thoughts #published-thoughts .thought-card-link{display:grid;gap:.56rem}
+.page-thoughts #published-thoughts .thought-card-link:focus-visible,.page-thoughts #published-thoughts .thought-card-topic:focus-visible{outline:2px solid #e6c8f7;outline-offset:4px}
+.page-thoughts #published-thoughts .thought-card-more{margin-top:.12rem}
+
 .page-thoughts .thought-reader .reader-cover{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;filter:none;margin-inline:auto}
 .page-thoughts .thought-reader .reader-cover[hidden]{display:none}
 /* Open article: full-bleed cover with the article's heading over it. */
@@ -470,15 +490,24 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   const heading=make('h2',post.title);heading.id='thought-title-'+post.id;
   a.href=posthref(post);a.setAttribute('aria-labelledby',heading.id);
   if(post.image_url==='/api/site-content/thought-photo/'+post.id){
-   const img=make('img','','thought-card-cover');img.alt='';img.decoding='async';img.loading=i===0?'eager':'lazy';img.src=post.image_url;
-   img.addEventListener('error',()=>img.remove(),{once:true});a.append(img);
+   const media=make('a','','thought-card-media');media.href=a.href;media.tabIndex=-1;media.setAttribute('aria-hidden','true');
+   const img=make('img','','thought-card-cover');img.alt='';img.decoding='async';img.loading=i===0?'eager':'lazy';
+   img.addEventListener('error',()=>{media.hidden=true;},{once:true});img.src=post.image_url;
+   media.append(img);card.append(media);
   }
-  body.append(date(post),heading);
+  const meta=make('div','','thought-card-meta');
+  const topic=Array.isArray(post.topics)?post.topics.find(isTerm):null;
+  if(topic){
+   const link=make('a',topic.label,'thought-card-topic');
+   link.href=typeof topic.slug==='string'&&topic.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic.slug)?'/topic/'+topic.slug:'/thoughts?'+new URLSearchParams({topic:topic.key});
+   meta.append(link);
+  }
+  meta.append(date(post));a.append(heading);
   const rendered=make('div');formatThought(rendered,post.body,post.format===1);
   const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
-  if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;body.append(make('p',piece));}
-  const more=make('span','Читати повністю →','thought-card-more');more.setAttribute('aria-hidden','true');body.append(more);
-  a.append(body);card.append(a);const terms=termsCard(post,{includeTags:false});if(terms)card.append(terms);fragment.append(card);
+  if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;a.append(make('p',piece));}
+  const more=make('span','Читати повністю →','thought-card-more');more.setAttribute('aria-hidden','true');a.append(more);
+  body.append(meta,a);card.append(body);fragment.append(card);
  }
  const status=document.getElementById('thoughts-feed-status');
  if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
