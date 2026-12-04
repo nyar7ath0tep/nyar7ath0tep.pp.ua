@@ -94,11 +94,33 @@
   color:var(--journal-text); font:400 clamp(1.08rem,2.4vw,1.28rem)/1.82 Georgia,serif;
 }
 .page-thoughts .reader-prose p { margin-bottom:1.2em; }
+
+/* Illustrated reading edition, desktop and mobile. */
+.page-thoughts .thought-reader { max-width:57rem; padding-bottom:clamp(2.5rem,8vw,5.5rem); }
+.page-thoughts .thought-reader .reader-deck {
+ color:var(--journal-accent); font-size:.82rem; letter-spacing:.07em; margin-bottom:.9rem;
+}
+.page-thoughts .thought-reader .reader-cover {
+ display:block; width:100%; height:auto; aspect-ratio:2.15;
+ object-fit:cover; object-position:center; filter:saturate(.72); border-radius:.35rem;
+ border:1px solid var(--journal-line); margin:0 0 clamp(1.3rem,4vw,2.6rem);
+}
+.page-thoughts .thought-reader .reader-cover:not([hidden]) + .reader-prose {
+ border-top:0; padding-top:0;
+}
+.page-thoughts .reader-related {
+ max-width:66ch; margin-top:clamp(1.8rem,6vw,3.4rem);
+ padding-top:1rem; border-top:1px solid var(--journal-line);
+}
+@media(max-width:600px) {
+ .page-thoughts .thought-reader .reader-cover { aspect-ratio:1.55; }
+ .page-thoughts .thought-reader { padding-inline:0; }
+}
 </style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html" aria-current="page">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><p class="kicker">БЛОГ</p><h1>Думки</h1><p>Есе, польові нотатки й робочі гіпотези.</p></header><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><article class="feature" id="city"><img src="./assets/images/editorial-street.webp" alt="Мокра вулиця під ліхтарями"><p class="kicker">Польові нотатки · вступ</p><h2>Місто, яке бачиш зсередини</h2><p>Місто для мене не декорація. Важить, як воно змінює маршрут, поведінку й те, на що вистачає уваги. У польовій нотатці є і подія, і позиція, з якої я її побачив.</p></article>
+<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><p class="kicker">БЛОГ</p><h1>Думки</h1><p>Есе, польові нотатки й робочі гіпотези.</p></header><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><article class="feature" id="city"><img src="./assets/images/editorial-street.webp" alt="Мокра вулиця під ліхтарями"><p class="kicker">Польові нотатки · вступ</p><h2>Місто, яке бачиш зсередини</h2><p>Місто для мене не декорація. Важить, як воно змінює маршрут, поведінку й те, на що вистачає уваги. У польовій нотатці є і подія, і позиція, з якої я її побачив.</p><a href="/thoughts?post=city">Читати повністю ↗</a></article>
    <details class="essay"><summary><strong>Нотатка про межі можливого</strong><span class="expand" aria-hidden="true">+</span></summary><p>Тут думку можна зафіксувати до того, як вона стане тезою. Якщо новий приклад їй суперечить, цікавіше показати цю суперечність, ніж прибрати її з тексту.</p><p><a href="./ideas.html#idea-0">0 · Теорія Нічого ↗</a></p></details>
    <details class="essay"><summary><strong>Звідки я дивлюся</strong><span class="expand" aria-hidden="true">+</span></summary><p>Про особистий досвід як точку відліку.</p><p><a href="./persona.html#gonzo">Про філософське гонзо ↗</a></p></details>
    <aside class="blog-links"><h2>Де читати</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li></ul></aside></div></main>
@@ -117,6 +139,28 @@
  if(id!==null){
   reader=make('section','','thought-reader');const back=make('a','← До думок','reader-back');back.href='/thoughts';
   heading=make('h1','Завантажуємо запис…');reader.append(back,heading);main.prepend(reader);list.hidden=true;
+ }
+
+ if(reader&&id==='city'){
+  const source=document.getElementById('city');
+  if(!source){heading.textContent='Запис не знайдено';return;}
+  const deck=make('p','','reader-deck');
+  const cover=make('img','','reader-cover');cover.decoding='async';cover.fetchPriority='high';
+  cover.addEventListener('error',()=>{cover.hidden=true;});
+  const prose=make('div','','reader-prose'), related=make('div','','reader-related');
+  const link=make('a','0 · Теорія Нічого');link.href='/ideas#idea-0';related.append(link);
+  heading.before(deck);reader.append(cover,prose,related);
+  const sync=()=>{
+   heading.textContent=source.querySelector('h2')?.textContent||'Місто, яке бачиш зсередини';
+   document.title=heading.textContent+' | Думки';
+   deck.textContent=source.querySelector('p.kicker')?.textContent||'';
+   const img=source.querySelector('img');
+   if(img?.src&&img.src!==cover.src){cover.hidden=false;cover.src=img.src;}
+   cover.alt=img?.alt||'';
+   const text=[...source.querySelectorAll('p:not(.kicker)')].map(p=>p.textContent).join('\n');
+   prose.replaceChildren(...text.split(/\r?\n/).filter(t=>t.trim()).map(t=>make('p',t)));
+  };
+  sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['src','alt']});return;
  }
  let data,ok=false;
  try{const r=await fetch('/api/thoughts',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items);}}catch{}
