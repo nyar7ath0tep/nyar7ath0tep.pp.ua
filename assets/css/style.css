@@ -583,3 +583,11 @@ html:not(.nav-ready) .menu { display: flex; position: static; width: 100%; max-h
 .activity-photo { margin-top: 1rem; width: 100%; max-height: 480px; object-fit: contain; background: var(--bg); border-radius: 8px; }
 .activity-link { display: inline-block; margin-top: .8rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .activity-card h2 { margin-top: .35rem; }
+
+/* site-contextual-transitions */
+.site-next-link{margin:.6rem 0 0;font-size:.93rem;line-height:1.45}
+.site-next-link a{display:inline-flex;align-items:baseline;gap:.38em;max-width:100%;color:#dcc3ef;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.site-next-link a:hover{color:#f6e7ff}
+.site-next-link a:focus-visible{outline:2px solid #d9adf3;outline-offset:4px}
+.site-next-identity{margin:.55rem 0 0;text-align:center}
+.site-next-end{margin:1.25rem 0 0;padding-top:.8rem;border-top:1px solid #a084b04d}
