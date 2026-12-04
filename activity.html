@@ -92,6 +92,8 @@
 .page-activity .source-tabs { display:flex; gap:.45rem; flex-wrap:wrap; margin-block:0 1.1rem; }
 .page-activity .source-tabs button { min-height:44px; padding:.4rem .95rem; border:1px solid var(--feed-line); border-radius:30px; background:#181322; }
 .page-activity .source-tabs button[aria-pressed=true] { border-color:var(--feed-accent); background:#332648; color:var(--feed-ink); }
+.page-activity .source-profile { margin:0 0 1.1rem; }
+.page-activity .source-profile a { display:inline-flex; align-items:center; min-height:44px; color:var(--feed-accent); text-underline-offset:.24em; }
 .page-activity #source-status { padding:.8rem 1rem; border:1px solid var(--feed-line); border-radius:.7rem; }
 .page-activity .content-width[data-feed-source]:not([data-feed-source=""]) #activity-status { display:none!important; }
 .page-activity .activity-card[hidden] { display:none!important; }
@@ -99,7 +101,7 @@
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html" aria-current="page">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="source-tabs" role="group" aria-label="Джерело публікацій" hidden><button type="button" data-channel="" aria-pressed="true">Усі</button><button type="button" data-channel="site" aria-pressed="false">Сайт</button><button type="button" data-channel="facebook" aria-pressed="false">Facebook</button><button type="button" data-channel="x" aria-pressed="false">X (Twitter)</button><button type="button" data-channel="medium" aria-pressed="false">Medium</button><button type="button" data-channel="substack" aria-pressed="false">Substack</button><button type="button" data-channel="blogger" aria-pressed="false">Blogger</button></div><p id="source-status" role="status" hidden></p>
+<main id="main-content" class="section-content page-activity"><div class="content-width"><header class="page-head"><p class="kicker">СТРІЧКА</p><h1>Головне</h1><p>Останні публікації автора з різних майданчиків.</p></header><div class="source-tabs" role="group" aria-label="Джерело публікацій" hidden><button type="button" data-channel="" aria-pressed="true">Усі</button><button type="button" data-channel="site" aria-pressed="false">Сайт</button><button type="button" data-channel="facebook" aria-pressed="false">Facebook</button><button type="button" data-channel="x" aria-pressed="false">X (Twitter)</button><button type="button" data-channel="medium" aria-pressed="false">Medium</button><button type="button" data-channel="substack" aria-pressed="false">Substack</button><button type="button" data-channel="blogger" aria-pressed="false">Blogger</button></div><p class="source-profile" id="source-profile" hidden><a target="_blank" rel="noopener noreferrer"></a></p><p id="source-status" role="status" hidden></p>
    <p id="activity-status" class="muted" role="status" aria-live="polite"></p>
    <section id="activity-list" aria-label="Стрічка публікацій"></section>
    <article class="panel activity-card" id="activity-example"><p class="kicker">Приклад оформлення · не опублікований допис</p><h2>Ніч змінює масштаб міста</h2><p>Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.</p><img class="activity-photo" loading="lazy" src="./assets/images/editorial-street.webp" alt="Темна вулиця після дощу"></article></div></main>
@@ -137,6 +139,14 @@
  if(!tabs||!status||!imports||!area)return;
  const domains={facebook:['facebook.com','fb.watch'],x:['x.com','twitter.com'],medium:['medium.com'],substack:['substack.com'],blogger:['blogspot.com','blogger.com']};
  const aliases={twitter:'x','x (twitter)':'x'};
+ const profileRow=document.querySelector('#source-profile'), profileLink=profileRow?.querySelector('a');
+ const socialKeys=['facebook','x'], profileDomains={facebook:['facebook.com'],x:domains.x}, profiles=new Map();
+ function profileURL(raw,key){
+  try{const u=new URL(raw), host=u.hostname.toLowerCase();
+   if(u.protocol==='https:'&&!u.username&&!u.password&&profileDomains[key].some(d=>host===d||host.endsWith('.'+d)))return u.href;
+  }catch{}
+  return '';
+ }
  const src=(card,isImport)=>{
   const meta=(card.querySelector('.activity-meta')?.firstChild?.textContent||'').split('·',1)[0].trim().toLowerCase();
   if(meta==='демо')return 'site';
@@ -150,6 +160,11 @@
    c.hidden=!!selected&&src(c,c.parentElement===imports)!==selected;if(!c.hidden)visible++;
   }
   area.dataset.feedSource=selected;
+  if(profileRow&&profileLink){
+   const url=profiles.get(selected);profileRow.hidden=!url;
+   if(url){profileLink.href=url;profileLink.textContent=selected==='facebook'?'Відкрити сторінку у Facebook ↗':'Відкрити профіль у X ↗';}
+   else profileLink.removeAttribute('href');
+  }
   status.hidden=!selected||visible>0;
   status.textContent=status.hidden?'':'У цьому джерелі поки немає публікацій.';
  }
@@ -161,6 +176,25 @@
  });
  const updates=new MutationObserver(apply);updates.observe(area,{childList:true});updates.observe(imports,{childList:true});
  tabs.hidden=false;apply();
+ (async()=>{
+  try{
+   const r=await fetch('/api/site-content/home-socials',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)});
+   if(!r.ok)return;
+   const data=await r.json();
+   if(data.mode!=='managed'||!Array.isArray(data.items))return;
+   for(const key of socialKeys){
+    const url=data.items.filter(p=>p?.body===key).map(p=>profileURL(p.link,key)).find(Boolean);
+    const enabled=data.feed_profiles?.[key]!==false;
+    if(enabled&&url)profiles.set(key,url);
+    const b=tabs.querySelector('button[data-channel="'+key+'"]');
+    if(b&&(!enabled||!url)){
+     b.hidden=true;
+     if(selected===key)tabs.querySelector('button[data-channel=""]')?.click();
+    }
+   }
+   apply();
+  }catch{}
+ })();
 })();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
 </div></body></html>
