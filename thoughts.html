@@ -219,6 +219,8 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
 .page-thoughts .thought-card > .thought-taxonomy{padding:0 1rem .95rem}
 .page-thoughts .thought-tax-group{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem .6rem}
 .page-thoughts .thought-tax-group a{border:1px solid #6a4f78;border-radius:.4rem;color:#eacff5;padding:.22rem .48rem;text-underline-offset:.16em}
+/* List cards show topics only; open articles keep their tags. */
+.page-thoughts .thought-card .thought-tax-group:has(a[href^="/tag/"]){display:none}
 .page-thoughts .thought-tax-group a:focus-visible,.page-thoughts .thought-tax-group a:hover{border-color:#d7acec}
 
 </style>
