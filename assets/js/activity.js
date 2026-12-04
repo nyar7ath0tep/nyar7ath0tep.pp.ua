@@ -21,7 +21,7 @@
       .map(p => ({ ...p, when: typeof p.date === 'string' ? Date.parse(p.date) : NaN }))
       .filter(p => Number.isFinite(p.when) && (p.title || p.text || allowed(p.image, true)))
       .filter(p => !selected || String(p.source).trim().toLowerCase() === selected)
-      .sort((a,b) => b.when - a.when).slice(0,20);
+      .sort((a,b) => b.when - a.when).slice(0,60);
     const fragment = document.createDocumentFragment();
     for (const p of items) {
       const card = document.createElement('article'); card.className = 'panel activity-card';
@@ -34,6 +34,18 @@
       if (image) { const img = document.createElement('img'); img.className = 'activity-photo'; img.src = image; img.alt = typeof p.alt === 'string' ? p.alt : ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.addEventListener('error', () => img.remove(), { once: true }); card.append(img); }
       const link = allowed(p.url);
       if (link) { const a = document.createElement('a'); a.className = 'activity-link'; a.href = link; a.textContent = 'Оригінал публікації ↗'; card.append(a); }
+      const canonical = allowed(p.article_url, true);
+      if (canonical) {
+        const u = new URL(canonical);
+        if (u.origin === location.origin && /^\/thoughts\/[a-z0-9-]{1,80}$/.test(u.pathname)) {
+          card.dataset.editorialUrl = u.origin + u.pathname;
+          const more = document.createElement('a');
+          more.className = 'activity-link';
+          more.href = card.dataset.editorialUrl;
+          more.textContent = 'Читати на сайті';
+          card.append(more);
+        }
+      }
       fragment.append(card);
     }
     root.replaceChildren(fragment);
@@ -51,20 +63,34 @@
       render();
     });
   }
+  async function json(endpoint) {
+    try {
+      const r = await fetch(endpoint, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(7500) });
+      if (r.ok && r.headers.get('content-type')?.includes('application/json')) return await r.json();
+    } catch {}
+    return null;
+  }
   async function refresh() {
-    for (const endpoint of ['./api/activity', './assets/data/activity.json']) {
-      try {
-        const r = await fetch(endpoint, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(6000) });
-        if (!r.ok || !r.headers.get('content-type')?.includes('application/json')) continue;
-        const data = await r.json();
-        if (Array.isArray(data.items)) {
-          rows = data.items.filter(p => p && typeof p === 'object' && typeof p.date === 'string' &&
-            Number.isFinite(Date.parse(p.date)) && (p.title || p.text || allowed(p.image, true)));
-          render();
-          return;
-        }
-      } catch {}
+    const legacy = async () => {
+      for (const endpoint of ['/api/activity', '/assets/data/activity.json']) {
+        const data=await json(endpoint);
+        if (Array.isArray(data?.items)) return data.items;
+      }
+      return [];
+    };
+    const [older, publishing]=await Promise.all([legacy(),json('/api/publishing-feed')]);
+    const supported=['blogger','medium','substack','github'];
+    for (const source of supported) {
+      const state=publishing?.sources?.[source]?.state;
+      if (['pending','ready','empty','unavailable'].includes(state)) root.setAttribute('data-state-'+source,state);
     }
+    const fresh=(Array.isArray(publishing?.items)?publishing.items:[]).filter(p=>p&&supported.includes(p.source));
+    const known=new Set();
+    rows=[...fresh,...older].filter(p=>{
+      if(!p||typeof p!=='object'||typeof p.date!=='string'||!Number.isFinite(Date.parse(p.date))||!(p.title||p.text||allowed(p.image,true)))return false;
+      const key=String(p.source).toLowerCase()+'|'+(allowed(p.url)||p.title);
+      if(known.has(key))return false;known.add(key);return true;
+    });
     render();
   }
   if (location.protocol !== 'file:') refresh(); else render();
