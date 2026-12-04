@@ -144,6 +144,19 @@
 .page-thoughts .thought-card-more{color:var(--journal-accent);font-size:.9rem}
 .page-thoughts .thought-reader .reader-cover{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;filter:none;margin-inline:auto}
 .page-thoughts .thought-reader .reader-cover[hidden]{display:none}
+/* Open article: full-bleed cover with the article's heading over it. */
+.page-thoughts .thought-reader{width:100%;max-width:62rem;margin-inline:auto;padding:0 0 clamp(1.8rem,6vw,3.5rem)}
+.page-thoughts .reader-masthead{position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--journal-line);border-radius:clamp(.65rem,2vw,1rem);background:linear-gradient(150deg,#21192b,#15121c)}
+.page-thoughts .reader-masthead.has-cover{min-height:clamp(20rem,53vw,39rem);background:#121017}
+.page-thoughts .reader-masthead .reader-cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;border:0;border-radius:0;margin:0;z-index:-2}
+.page-thoughts .reader-masthead.has-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,6,13,0) 18%,rgba(8,6,13,.54) 55%,rgba(8,6,13,.95) 100%);pointer-events:none}
+.page-thoughts .reader-masthead-text{width:100%;padding:clamp(1rem,4vw,3rem);color:#f9f3ff}
+.page-thoughts .reader-masthead-text h1{margin:0;max-width:24ch;overflow-wrap:anywhere;color:inherit;font-size:clamp(2rem,6.8vw,4.65rem)}
+.page-thoughts .has-cover .reader-masthead-text{text-shadow:0 2px 15px #09060c}
+.page-thoughts .reader-masthead-text :is(time,.reader-deck){margin:0 0 .65rem;color:#e9d8fb}
+.page-thoughts .thought-reader .reader-prose,.page-thoughts .thought-reader .reader-related{width:min(100%,68ch);margin-inline:auto;padding-inline:clamp(.25rem,2vw,1.25rem)}
+.page-thoughts .thought-reader .reader-prose{margin-block-start:clamp(1.25rem,4vw,2.5rem);padding-top:0;border-top:0}
+@media(max-width:520px){.page-thoughts .reader-masthead.has-cover{min-height:clamp(16rem,84vw,23rem)}}
 </style>
 </head>
 <body><div class="site-shell">
@@ -186,28 +199,32 @@
  const date=(item)=>{const t=make('time',datetime.format(new Date(item.published_at)),'kicker');t.dateTime=item.published_at;return t;};
  const posthref=(item)=>'/thoughts?post='+encodeURIComponent(item.id);
  const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
- let reader,heading;
+ let reader,heading,masthead,mastText,readerImage;
+ function mountCover(src,alt=''){
+  readerImage?.remove();masthead.classList.remove('has-cover');readerImage=null;
+  if(!src)return;
+  const img=make('img','','reader-cover');img.alt=alt;img.decoding='async';img.fetchPriority='high';
+  img.addEventListener('error',()=>{if(readerImage===img){img.remove();readerImage=null;masthead.classList.remove('has-cover');}},{once:true});
+  readerImage=img;masthead.prepend(img);masthead.classList.add('has-cover');img.src=src;
+ }
  if(id!==null){
-  reader=make('section','','thought-reader');const back=make('a','← До думок','reader-back');back.href='/thoughts';
-  heading=make('h1','Завантажуємо запис…');reader.append(back,heading);main.prepend(reader);list.hidden=true;
+  reader=make('section','','thought-reader');masthead=make('header','','reader-masthead');mastText=make('div','','reader-masthead-text');
+  heading=make('h1','Завантажуємо запис…');mastText.append(heading);masthead.append(mastText);reader.append(masthead);main.prepend(reader);list.hidden=true;
  }
 
  if(reader&&id==='city'){
   const source=document.getElementById('city-legacy-source')?.content.querySelector('#city');
   if(!source){heading.textContent='Запис не знайдено';return;}
   const deck=make('p','','reader-deck');
-  const cover=make('img','','reader-cover');cover.decoding='async';cover.fetchPriority='high';
-  cover.addEventListener('error',()=>{cover.hidden=true;});
   const prose=make('div','','reader-prose'), related=make('div','','reader-related');
   const link=make('a','0 · Теорія Нічого');link.href='/ideas#idea-0';related.append(link);
-  heading.before(deck);reader.append(cover,prose,related);
+  heading.before(deck);reader.append(prose,related);
   const sync=()=>{
    heading.textContent=source.querySelector('h2')?.textContent||'Місто, яке бачиш зсередини';
    document.title=heading.textContent+' | Думки';
    deck.textContent=source.querySelector('p.kicker')?.textContent||'';
    const img=source.querySelector('img');
-   if(img?.src&&img.src!==cover.src){cover.hidden=false;cover.src=img.src;}
-   cover.alt=img?.alt||'';
+   if(img?.src&&img.src!==readerImage?.src)mountCover(img.src,img.alt||'');
    const text=[...source.querySelectorAll('p:not(.kicker)')].map(p=>p.textContent).join('\n');
    prose.replaceChildren(...text.split(/\r?\n/).filter(t=>t.trim()).map(t=>make('p',t)));
    const demo=document.getElementById('city-reading-demo');if(demo?.content)prose.append(demo.content.cloneNode(true));
@@ -269,10 +286,7 @@
   if(!post){heading.textContent=ok?'Запис не знайдено':'Не вдалося завантажити запис';return;}
   heading.textContent=post.title;document.title=post.title+' | Думки';
   heading.before(date(post));
-  if(typeof post.image_url==='string'&&post.image_url==='/api/site-content/thought-photo/'+post.id){
-   const image=make('img','','reader-cover');image.alt='';image.decoding='async';
-   image.addEventListener('error',()=>image.remove(),{once:true});image.src=post.image_url;reader.append(image);
-  }
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id)mountCover(post.image_url);
   const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1);
   reader.append(body);return;
  }
