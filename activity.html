@@ -138,7 +138,7 @@
  const domains={facebook:['facebook.com','fb.watch'],x:['x.com','twitter.com'],medium:['medium.com'],substack:['substack.com'],blogger:['blogspot.com','blogger.com']};
  const aliases={twitter:'x','x (twitter)':'x'};
  const src=(card,isImport)=>{
-  const meta=(card.querySelector('.activity-meta')?.firstChild?.textContent||'').trim().split(' · ')[0].toLowerCase();
+  const meta=(card.querySelector('.activity-meta')?.firstChild?.textContent||'').split('·',1)[0].trim().toLowerCase();
   if(meta==='демо')return 'site';
   if(isImport){if(Object.hasOwn(aliases,meta))return aliases[meta];if(Object.hasOwn(domains,meta))return meta;}
   try{const h=new URL(card.querySelector('a.activity-link')?.href).hostname.toLowerCase();return Object.keys(domains).find(k=>domains[k].some(d=>h===d||h.endsWith('.'+d)))||'site';}catch{return 'site';}
