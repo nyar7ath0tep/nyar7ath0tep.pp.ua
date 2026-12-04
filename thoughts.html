@@ -55,6 +55,29 @@
  .page-thoughts .feature img{min-height:10rem}
  .page-thoughts .essay summary{min-height:48px}
 }
+
+/* Reading edition: current writing first; older material and outlets follow. */
+.section-content.page-thoughts .content-width {
+  display:flex; flex-direction:column; width:100%; max-width:53rem;
+  gap:clamp(1rem,3vw,1.75rem); align-items:stretch;
+}
+.page-thoughts .page-head h1 {
+  font-size:clamp(3rem,8vw,5rem); letter-spacing:-.045em; line-height:.96;
+}
+.page-thoughts #published-thoughts {
+  width:100%; align-self:stretch; padding:clamp(1.2rem,4.5vw,2.8rem);
+  border-top-color:#c8b2e38a; border-radius:clamp(.85rem,2vw,1.2rem);
+  background:linear-gradient(140deg,#21192c,#14121c 67%);
+}
+.page-thoughts #published-thoughts article:first-of-type h2 {
+  font-family:Georgia,serif; font-size:clamp(1.85rem,5vw,3.3rem);
+  line-height:1.08; letter-spacing:-.025em; text-wrap:balance; max-width:25ch;
+}
+.page-thoughts #published-thoughts article p { font-size:clamp(.99rem,2vw,1.12rem); }
+.page-thoughts #published-thoughts article + article { margin-top:1.45rem; padding-top:1.45rem; }
+.page-thoughts .feature { width:100%; }
+.page-thoughts #published-thoughts:not([hidden]) + .feature img { height:clamp(10rem,23vw,15rem); }
+.page-thoughts .blog-links { width:100%; align-self:stretch; background:transparent; }
 </style>
 </head>
 <body><div class="site-shell">
