@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910">
+<title>Усі теми · Думки | Nyarłathøtep</title>
+<meta name="description" content="Усі теми розділу «Думки»: короткі описи й добірки опублікованих статей.">
+<link rel="canonical" href="https://nyar7ath0tep.pp.ua/topics">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/sections.css">
+<script defer src="/assets/js/navigation.js"></script>
+<style>
+.page-topics .topic-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(.75rem,2.5vw,1.35rem);margin:clamp(1.35rem,4vw,2.5rem) auto}
+.page-topics .topic-directory[hidden]{display:none}
+.page-topics .topic-tile{display:flex;flex-direction:column;gap:.68rem;min-width:0;min-height:11.5rem;padding:clamp(1rem,3.25vw,1.6rem);color:inherit;background:linear-gradient(145deg,#20182b,#15121e);border:1px solid #57416a;border-radius:.85rem;text-decoration:none;overflow-wrap:anywhere}
+.page-topics .topic-tile:hover,.page-topics .topic-tile:focus-visible{background:#2a1d36;border-color:#c890e9;outline-offset:3px}
+.page-topics .topic-tile h2{margin:0;color:#f6edf9;font-size:clamp(1.33rem,3vw,1.78rem);line-height:1.16}
+.page-topics .topic-tile p{margin:0;color:#d1c4dd;line-height:1.55;font-size:.92rem}
+.page-topics .topic-count{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:.55rem;color:#dfbdf3;font-size:.82rem;gap:.75rem}
+.page-topics .topic-return{font-size:.9rem}
+</style>
+</head>
+<body><div class="site-shell">
+<a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html" aria-current="page">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
+
+<main id="main-content" class="section-content page-topics">
+ <div class="content-width">
+  <header class="page-head">
+   <p class="kicker">Архів думок</p>
+   <h1>Усі теми</h1>
+   <p>Оберіть тему, щоб побачити добірку опублікованих статей.</p>
+   <a href="/thoughts" class="topic-return">← До всіх думок</a>
+  </header>
+  <p id="topic-directory-status" role="status">Завантажуємо теми…</p>
+  <section id="topic-directory" class="topic-directory" aria-label="Опубліковані теми" hidden></section>
+  <noscript><p>Увімкніть JavaScript, щоб завантажити перелік тем.</p></noscript>
+ </div>
+</main>
+<script>
+(async()=>{
+ const list=document.getElementById('topic-directory'),status=document.getElementById('topic-directory-status');
+ const plural=new Intl.PluralRules('uk'),slugOK=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ const make=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;};
+ const countLabel=n=>n+' '+({one:'стаття',few:'статті',many:'статей'}[plural.select(n)]||'статті');
+ try{
+  const r=await fetch('/api/site-content/thought-articles',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('topics');
+  const payload=await r.json();
+  if(!Array.isArray(payload.facets?.topics))throw Error('topics');
+  for(const t of payload.facets.topics){
+   if(typeof t.label!=='string'||typeof t.slug!=='string'||t.slug.length>80||!slugOK.test(t.slug))continue;
+   const a=make('a','','topic-tile');a.href='/topic/'+t.slug;
+   a.append(make('h2',t.label));
+   if(typeof t.description==='string'&&t.description.trim())a.append(make('p',t.description));
+   const count=make('span','','topic-count');
+   count.append(make('span',Number.isInteger(t.article_count)?countLabel(t.article_count):'Переглянути статті'));
+   const arrow=make('span','→');arrow.setAttribute('aria-hidden','true');count.append(arrow);a.append(count);list.append(a);
+  }
+  if(list.children.length){status.hidden=true;list.hidden=false;}
+  else status.textContent='Поки немає тем з опублікованими статтями.';
+ }catch{status.textContent='Не вдалося завантажити теми. Спробуйте оновити сторінку.';}
+})();
+</script>
+<footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
+</div></body></html>
