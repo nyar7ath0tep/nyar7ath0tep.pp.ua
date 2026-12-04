@@ -17,9 +17,58 @@
 <script defer src="./assets/js/navigation.js"></script>
 <link rel="stylesheet" href="./assets/css/sections.css">
 <script defer src="./assets/js/site-content.js" data-site-section="contacts"></script>
+<style>
+.page-contacts .contact-card{margin-top:1.2rem;padding:clamp(1rem,4vw,2rem);background:radial-gradient(ellipse at 100% 0%,#242038 0%,transparent 65%),var(--soft)}
+.page-contacts .contact-address{color:inherit;font-size:clamp(1rem,3.5vw,1.48rem);overflow-wrap:anywhere;margin:.4rem 0 .9rem}
+.page-contacts .contact-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.page-contacts .contact-actions>a,.page-contacts .contact-copy{padding:.65rem .9rem;min-height:44px;box-sizing:border-box;border:1px solid #64567e;border-radius:.5rem;font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.page-contacts .contact-actions>a{background:#32294a;color:#fff}
+.page-contacts .contact-copy{background:transparent;cursor:pointer}
+.page-contacts .contact-copy[hidden]{display:none}
+.page-contacts .contact-actions>:hover{border-color:#b2a0d0}
+.page-contacts .contact-feedback:empty{margin:0}
+main.page-contacts .contact-directory{align-items:start}
+main.page-contacts .contact-directory .inner-links{display:flex;flex-wrap:wrap;gap:.4rem}
+.page-contacts .contact-directory .inner-links a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .5rem;box-sizing:border-box}
+.page-contacts .contact-home{margin-top:1rem}
+@media(max-width:360px){.page-contacts .contact-actions>*{width:100%}}
+</style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html" aria-current="page">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-contacts"><div class="content-width"><header class="page-head"><p class="kicker">ЗВ’ЯЗОК</p><h1>Контакти</h1><p>Для листів про ідеї, публікації та співпрацю.</p></header><section class="panel direct"><h2 class="kicker">Електронна пошта</h2><a class="inner-button contact-email" href="mailto:nyar7ath0tep@gmail.com">nyar7ath0tep@gmail.com</a><p>Листи про співпрацю, ідеї та публікації.</p></section><div class="split"><section class="panel"><h2>Профілі та канали</h2><ul class="inner-links"><li><a href="https://www.facebook.com/nyar7ath0tep">Facebook</a></li><li><a href="https://www.instagram.com/nyar7ath0tep">Instagram</a></li><li><a href="https://www.threads.com/@nyar7ath0tep">Threads</a></li><li><a href="https://tiktok.com/@nyar7ath0tep">TikTok</a></li><li><a href="https://youtube.com/@nyar7ath0tep">YouTube</a></li><li><a href="https://x.com/nyar7ath0tep">X</a></li><li><a href="https://t.me/nyar7ath0tep">Telegram</a></li><li><a href="https://www.pinterest.com/nyar7ath0tep">Pinterest</a></li><li><a href="https://tumblr.com/nyar7ath0tep">Tumblr</a></li><li><a href="https://www.whatsapp.com/channel/0029VbDXAfP84OmIUEpe1S1r">WhatsApp</a></li><li><a href="https://invite.viber.com/?g2=AQAKIMr045rfqFdTsYuqFY6Gwny%2FWx0WG9NDFoDCIHdRyELECcZS3s9C%2FOaI17OS">Viber</a></li></ul></section><section class="panel"><h2>Публікації та проєкти</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li><li><a href="https://github.com/nyar7ath0tep">GitHub</a></li></ul></section></div></div></main>
+<main id="main-content" class="section-content page-contacts"><div class="content-width"><header class="page-head"><p class="kicker">ЗВ’ЯЗОК</p><h1>Контакти</h1><p>Для листів про ідеї, публікації та співпрацю.</p><section class="panel direct contact-card" aria-labelledby="contact-direct-title">
+<h2 class="kicker" id="contact-direct-title">Електронна пошта</h2>
+<p class="contact-address" id="contact-address">nyar7ath0tep@gmail.com</p>
+<div class="contact-actions">
+<a class="inner-button contact-email" href="mailto:nyar7ath0tep@gmail.com">Написати листа</a>
+<button class="contact-copy" type="button" id="contact-copy" hidden>Скопіювати адресу</button>
+</div>
+<p class="contact-feedback" id="contact-feedback" role="status"></p>
+</section></header><div class="split contact-directory"><section class="panel"><h2>Стежити</h2><ul class="inner-links"><li><a href="https://www.facebook.com/nyar7ath0tep">Facebook</a></li><li><a href="https://www.instagram.com/nyar7ath0tep">Instagram</a></li><li><a href="https://www.threads.com/@nyar7ath0tep">Threads</a></li><li><a href="https://tiktok.com/@nyar7ath0tep">TikTok</a></li><li><a href="https://youtube.com/@nyar7ath0tep">YouTube</a></li><li><a href="https://x.com/nyar7ath0tep">X</a></li><li><a href="https://t.me/nyar7ath0tep">Telegram</a></li><li><a href="https://www.pinterest.com/nyar7ath0tep">Pinterest</a></li><li><a href="https://tumblr.com/nyar7ath0tep">Tumblr</a></li><li><a href="https://www.whatsapp.com/channel/0029VbDXAfP84OmIUEpe1S1r">WhatsApp</a></li><li><a href="https://invite.viber.com/?g2=AQAKIMr045rfqFdTsYuqFY6Gwny%2FWx0WG9NDFoDCIHdRyELECcZS3s9C%2FOaI17OS">Viber</a></li></ul></section><section class="panel"><h2>Читати та переглядати проєкти</h2><ul class="inner-links"><li><a href="https://medium.com/@nyar7ath0tep">Medium</a></li><li><a href="https://substack.com/@nyar7ath0tep">Substack</a></li><li><a href="https://nyar7ath0tep.blogspot.com/">Blogger</a></li><li><a href="https://github.com/nyar7ath0tep">GitHub</a></li></ul></section></div><p class="contact-home"><a href="./index.html">← До візитки</a></p></div></main>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
-</div></body></html>
+</div><script>
+(() => {
+ const address=document.getElementById('contact-address');
+ const button=document.getElementById('contact-copy');
+ const feedback=document.getElementById('contact-feedback');
+ if(!address||!button||!feedback)return;
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+   const value=address.textContent.trim();
+   try {
+     await navigator.clipboard.writeText(value);
+     feedback.textContent='Адресу скопійовано.';
+   } catch {
+     const selection=window.getSelection();
+     if(selection){
+       const range=document.createRange();
+       range.selectNodeContents(address);
+       selection.removeAllRanges();
+       selection.addRange(range);
+     }
+     feedback.textContent='Скопіюйте адресу вручну.';
+   }
+ });
+})();
+</script>
+</body></html>
