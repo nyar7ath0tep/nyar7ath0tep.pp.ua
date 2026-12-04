@@ -128,6 +128,7 @@
 .page-thoughts .reader-prose blockquote { margin:1.6em 0; padding:.65em .9em; border-inline-start:2px solid var(--journal-accent); background:#1c1724; }
 .page-thoughts .reader-prose blockquote p { margin:0; }
 .page-thoughts .reader-prose a { text-decoration:underline; }
+.page-thoughts .reader-prose hr{border:0;border-top:1px solid var(--journal-line);margin:1.8em 0;}
 </style>
 </head>
 <body><div class="site-shell">
@@ -205,9 +206,9 @@
  const rawLines=String(text||'').split(/\r?\n/);
  if(!rich){for(const l of rawLines){if(!l.trim())continue;const p=make('p');p.textContent=l;target.append(p);}return;}
  const decor=(parent,s)=>{
-  const tone=/\*\*([^*\n]+)\*\*|_([^_\n]+)_/g;let p=0;
+  const tone=/\*\*([^*\n]+)\*\*|_([^_\n]+)_|\+\+([^+\n]+)\+\+|~~([^~\n]+)~~/g;let p=0;
   for(const m of s.matchAll(tone)){parent.append(document.createTextNode(s.slice(p,m.index)));p=m.index+m[0].length;
-   const n=make(m[1]!==undefined?'strong':'em');n.textContent=m[1]??m[2];parent.append(n);}
+   const n=make(m[1]!==undefined?'strong':m[2]!==undefined?'em':m[3]!==undefined?'u':'s');n.textContent=m[1]??m[2]??m[3]??m[4];parent.append(n);}
   parent.append(document.createTextNode(s.slice(p)));
  };
  const inline=(parent,line)=>{
@@ -227,7 +228,13 @@
  let p=[],list=null,quote=null;
  const flush=()=>{if(!p.length)return;const n=make('p');inline(n,p.join(' '));target.append(n);p=[];};
  for(const raw of rawLines){
-  const line=raw.trim();
+  let line=raw.trim();
+  if(line==='---'){flush();list=null;quote=null;target.append(make('hr'));continue;}
+  const aligned=/^::(left|center|right)\s+(.+)/.exec(line);
+  if(aligned){flush();list=null;quote=null;line=aligned[2];
+   const head=/^(#{2,3})\s+(.+)/.exec(line), n=make(head?'h'+head[1].length:'p');
+   n.style.textAlign=aligned[1];inline(n,head?head[2]:line);target.append(n);continue;
+  }
   if(!line){flush();list=null;quote=null;continue;}
   if(/^>\s+/.test(line)){flush();list=null;if(!quote){quote=make("blockquote");target.append(quote);}const n=make("p");inline(n,line.replace(/^>\s+/,""));quote.append(n);continue;}quote=null;
   const heading=/^(#{2,3})\s+(.+)/.exec(line);
