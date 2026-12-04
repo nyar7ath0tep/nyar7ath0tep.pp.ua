@@ -26,7 +26,8 @@
  const main=document.querySelector('main'); if(!main)return;
  const nodes=new Map();
  for(const [k,field] of Object.entries(m[page])){
-  const n=document.evaluate(field.path,document,null,9,null).singleNodeValue;
+  const base=document.evaluate(field.path,document,null,9,null).singleNodeValue;
+  const n=k==='public_name'?(base?.querySelector(':scope > [data-identity-link]')||base):base;
   if(n&&main.contains(n))nodes.set(k,{n,field});
  }
  fetch('/api/site-content/page-settings/'+encodeURIComponent(page),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)})

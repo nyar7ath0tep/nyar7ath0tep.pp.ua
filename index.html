@@ -32,8 +32,8 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="./assets/css/style.css">
-<script defer src="./assets/js/navigation.js"></script>
-<script defer src="./assets/js/site-content.js" data-site-section="home"></script>
+<script defer src="./assets/js/navigation.js?v=identity-links1"></script>
+<script defer src="./assets/js/site-content.js?v=identity-links1" data-site-section="home"></script>
 <!-- Noto Sans Mono, printable-ASCII subset embedded below. Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC.
 Copyright (c) <dates>, <Copyright Holder> (<URL|email>),
 with Reserved Font Name <Reserved Font Name>.
@@ -161,6 +161,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #identity .publication-links>a:hover,#social-links .profile-links>a:hover{background:#241b35}
 .profile-stat-count{font:600 .69rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#c7b2dd;white-space:nowrap}
 </style>
+<style>
+#identity .identity-text-link{color:inherit;text-decoration:none;border-radius:.15em}
+#identity .identity-text-link:hover,#identity .identity-text-link:focus-visible{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+#identity .identity-text-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
 </head>
 <body>
     <div class="site-shell">
@@ -178,8 +183,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
 
                 <hgroup>
-                    <h1 id="identity-title" class="name">Nyarłathøtep</h1>
-                    <p class="username">@nyar7ath0tep</p>
+                    <h1 id="identity-title" class="name"><a class="identity-text-link" data-identity-link href="/persona" title="Про автора">Nyarłathøtep</a></h1>
+                    <p class="username"><a class="identity-text-link" data-identity-link href="/contacts" title="Контакти">@nyar7ath0tep</a></p>
                     <p class="profession">Приватна практика</p>
                 </hgroup>
 
@@ -191,7 +196,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </nav>
 
                 <p class="identity-summary">Науково-дослідний проєкт у сфері практичної філософії.</p>
-                <p class="site-next-link site-next-identity"><a href="/persona">Про автора <span aria-hidden="true">→</span></a></p>
             </section>
 
             <section id="social-links" aria-label="Соціальні мережі">

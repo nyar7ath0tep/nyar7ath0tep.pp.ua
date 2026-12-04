@@ -52,7 +52,10 @@
   for(const p of entries.filter(x=>Object.hasOwn(selectors,x.slot))){
    const target=document.querySelector(selectors[p.slot]);if(!target)continue;
    if(p.slot==='avatar'){if(p.link){const trial=new Image();trial.onload=()=>{target.src=p.link;};trial.src=p.link;}}
-   else if(p.body)target.textContent=p.body;
+   else if(p.body){
+    const content=(p.slot==='name'||p.slot==='handle')?(target.querySelector(':scope > [data-identity-link]')||target):target;
+    content.textContent=p.body;
+   }
   }
   const links=entries.filter(p=>!p.slot&&p.link);
   if(links.length){
