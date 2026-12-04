@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="./assets/css/style.css">
-<script defer src="./assets/js/navigation.js?v=identity-links1"></script>
+<script defer src="./assets/js/navigation.js?v=practice-links1"></script>
 <script defer src="./assets/js/site-content.js?v=channel-rss1" data-site-section="home"></script>
 <!-- Noto Sans Mono, printable-ASCII subset embedded below. Copyright 2010, 2012–2020 Google Inc.; 2015–2020 Google LLC.
 Copyright (c) <dates>, <Copyright Holder> (<URL|email>),
@@ -167,6 +167,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #identity :is(#identity-title,.username) > .identity-text-link:is(:link,:visited,:hover,:focus,:active){color:inherit;text-decoration:none}
 #identity :is(#identity-title,.username) > .identity-text-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 </style>
+<style>
+.identity-practice-link,.identity-practice-link:is(:link,:visited,:hover,:focus,:active){color:inherit;text-decoration:none}
+.identity-practice-link:hover{filter:brightness(1.25)}
+.identity-practice-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:.15rem}
+</style>
 </head>
 <body>
     <div class="site-shell">
@@ -215,11 +220,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <section id="practice" aria-label="Напрями практики">
                 <div class="services">
                     <span class="service-separator" aria-hidden="true">·</span>
-                    <span>Культура думки</span>
+                    <span><a class="identity-practice-link" data-identity-link href="/practice/kultura-dumky">Культура думки</a></span>
                     <span class="service-separator" aria-hidden="true">·</span>
-                    <span>Архітектура сенсу</span>
+                    <span><a class="identity-practice-link" data-identity-link href="/practice/arkhitektura-sensu">Архітектура сенсу</a></span>
                     <span class="service-separator" aria-hidden="true">·</span>
-                    <span>Інженерія знання</span>
+                    <span><a class="identity-practice-link" data-identity-link href="/practice/inzheneriia-znannia">Інженерія знання</a></span>
                     <span class="service-separator" aria-hidden="true">·</span>
                 </div>
             </section>
