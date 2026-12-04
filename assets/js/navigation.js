@@ -96,10 +96,36 @@
         unique.add(item.key);
       }
       if(!data.items.some(item=>item.visible))return;
+      const parseTarget=value=>{
+        if(typeof value!=='string'||value.length>400||/[\s\\\u0000-\u001f\u007f]/u.test(value))return null;
+        if(!/^\/(?!\/)/.test(value)&&!/^https:\/\//i.test(value))return null;
+        try{
+          const u=new URL(value,location.origin);
+          return u.protocol==='https:'&&!u.username&&!u.password?u:null;
+        }catch{return null;}
+      };
+      const route=p=>p.replace(/\.html$/,'').replace(/\/$/,'')||'/';
+      const targets=new Map(), current=[];
+      for(const item of data.items){
+        const anchor=links.get(item.key);
+        if(!anchor)continue;
+        const dest=item.href===undefined?new URL(anchor.href):parseTarget(item.href);
+        if(!dest)return;
+        targets.set(item.key,dest);
+        if(item.visible&&dest.origin===location.origin&&route(dest.pathname)===route(location.pathname)&&(!dest.search||dest.search===location.search)&&(!dest.hash||dest.hash===location.hash)){
+          current.push({key:item.key,specificity:Number(Boolean(dest.search))+Number(Boolean(dest.hash))});
+        }
+      }
+      const active=current.sort((a,b)=>b.specificity-a.specificity)[0]?.key;
       for(const item of data.items){
         const anchor=links.get(item.key);
         if(!anchor)continue;
         if(!item.visible){anchor.remove();continue;}
+        const dest=targets.get(item.key),old=new URL(anchor.href);
+        const sameOriginal=dest.origin===old.origin&&route(dest.pathname)===route(old.pathname)&&dest.search===old.search&&dest.hash===old.hash;
+        if(item.href!==undefined)anchor.href=dest.href;
+        if(active===item.key)anchor.setAttribute('aria-current','page');
+        else if(active||!sameOriginal)anchor.removeAttribute('aria-current');
         if(anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
         nav.append(anchor);
       }
