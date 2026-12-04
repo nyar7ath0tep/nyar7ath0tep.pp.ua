@@ -82,7 +82,8 @@
   function write(n,s){if(n)n.textContent=s;}
   function paragraphs(node,lines){if(!node)return;const p=node.querySelector(':scope > p:not(.kicker)');if(!p)return;write(p,lines.join('\n'));p.hidden=!lines.length;}
   function link(a,p){if(!a)return;a.hidden=!p.link;if(p.link&&!a.href.endsWith(p.link)&&a.href!==p.link)a.href=p.link;}
-  if(section==='persona')Array.from(root.querySelectorAll(':scope > section')).forEach((n,i)=>{
+  if(section==='persona')Array.from(root.querySelectorAll(':scope > section')).forEach((n,index)=>{
+   const i=n.id==='numbers'?1:n.id==='gonzo'?2:index;
    put('card'+i,n,p=>{write(n.querySelector('h2'),p.title);const a=n.querySelector('a'), lines=p.body.split(/\r?\n/);
     if(i===0){const inner=n.querySelector(':scope > div');write(inner.querySelector('.kicker'),lines.shift()||'');paragraphs(inner,lines);}
     else paragraphs(n,lines);
