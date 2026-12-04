@@ -6,7 +6,7 @@
  let mode='append', entries=[];
  const el=(name,cls,text)=>{const n=document.createElement(name);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const safe=(raw,email=false)=>{try{const u=new URL(raw);return(u.protocol==='https:'&&!u.username&&!u.password)||(email&&u.protocol==='mailto:')?u.href:null;}catch{return null;}};
- const list=entries=>entries.map(p=>({id:String(p.id||''),title:String(p.title||''),body:String(p.body||''),slot:String(p.slot||''),link:safe(p.link,section==='contacts'),pinned:Number(p.pinned)===1}));
+ const list=entries=>entries.map(p=>({id:String(p.id||''),title:String(p.title||''),body:String(p.body||''),slot:String(p.slot||''),image_url:section==='quotes'&&typeof p.image_url==='string'?p.image_url:'',link:safe(p.link,section==='contacts'),pinned:Number(p.pinned)===1}));
  const run=(file)=>{const script=el('script');script.src=new URL(file,active.src).href;document.head.append(script);};
  const socialFetch=section==='home'?fetch('/api/site-content/home-socials',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)}).catch(()=>null):null;
  try{const r=await fetch('/api/site-content/'+encodeURIComponent(section),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});if(r.ok){const data=await r.json();if(Array.isArray(data.items)){entries=list(data.items);mode=data.mode||mode;}}}catch{}
