@@ -248,7 +248,7 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
  const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  const datetime=new Intl.DateTimeFormat('uk-UA',{dateStyle:'long',timeZone:'Europe/Kyiv'});
  const date=(item)=>{const t=make('time',datetime.format(new Date(item.published_at)),'kicker');t.dateTime=item.published_at;return t;};
- const posthref=(item)=>'/thoughts?post='+encodeURIComponent(item.id);
+ const posthref=(item)=>typeof item.slug==='string'&&item.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)?'/thoughts/'+item.slug:'/thoughts?post='+encodeURIComponent(item.id);
  const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
  let reader,heading,masthead,mastText,readerImage;
  function mountCover(src,alt=''){
