@@ -195,6 +195,15 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
  .page-thoughts .thought-reader .reader-prose{line-height:1.72}
  .page-thoughts .reader-prose blockquote{padding:.65em .78em}
 }
+/* Optional editorial deck; appears only when the author writes one. */
+.page-thoughts .thought-reader .reader-lead{
+ width:min(100% - 2rem,65ch);max-width:65ch;margin:clamp(1.5rem,4vw,2.75rem) auto 0;
+ color:#eee3f7;font:400 clamp(1.2rem,2.5vw,1.55rem)/1.48 Georgia,'Times New Roman',serif;
+ overflow-wrap:anywhere;
+}
+.page-thoughts .reader-lead p{margin:0}
+.page-thoughts .reader-lead p+p{margin-top:.62em}
+.page-thoughts .thought-reader .reader-lead+.reader-prose{margin-block-start:clamp(.95rem,3vw,1.8rem)}
 </style>
 </head>
 <body><div class="site-shell">
@@ -325,6 +334,8 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   heading.textContent=post.title;document.title=post.title+' | Думки';
   heading.before(date(post));
   if(post.image_url==='/api/site-content/thought-photo/'+post.id)mountCover(post.image_url);
+  const leadText=typeof post.lead==='string'?post.lead.trim().slice(0,400):'';
+  if(leadText){const lead=make('div','','reader-lead');for(const paragraph of leadText.split(/\r?\n+/))if(paragraph.trim())lead.append(make('p',paragraph.trim()));reader.append(lead);}
   const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1);
   reader.append(body);return;
  }
