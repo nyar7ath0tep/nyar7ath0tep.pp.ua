@@ -3,6 +3,18 @@
  const section=active?.dataset.siteSection;
  const root=document.querySelector('main.section-content .content-width'), main=document.querySelector('main');
  if(!section||!main)return;
+ if(section==='persona'&&active.hasAttribute('data-persona-lead')){
+  const box=root?.querySelector(':scope > .profile > div');
+  const accent=()=>{
+   const p=box?.querySelector(':scope > p:not(.kicker)');
+   if(!p||p.childElementCount)return;
+   const text=p.textContent, sentence='Мене цікавить не лише те, що сталося, а й те, чому я побачив це саме так.';
+   if(!text.startsWith(sentence))return;
+   const lead=document.createElement('span');lead.className='persona-opening-line';lead.textContent=sentence;
+   p.replaceChildren(lead,document.createTextNode(text.slice(sentence.length)));
+  };
+  if(box){accent();new MutationObserver(accent).observe(box,{subtree:true,childList:true,characterData:true});}
+ }
  let mode='append', entries=[];
  const el=(name,cls,text)=>{const n=document.createElement(name);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const safe=(raw,email=false)=>{try{const u=new URL(raw);return(u.protocol==='https:'&&!u.username&&!u.password)||(email&&u.protocol==='mailto:')?u.href:null;}catch{return null;}};
