@@ -208,11 +208,24 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
 .page-thoughts .reader-prose .reader-inline-photo{margin:clamp(1.35rem,4vw,2.4rem) 0}
 .page-thoughts .reader-prose .reader-inline-photo img{display:block;width:100%;height:auto;max-width:100%;border-radius:.55rem}
 .page-thoughts .reader-prose .reader-pull{color:#e6c8f7;font-size:clamp(1.45rem,3.6vw,2.08rem);line-height:1.28;margin:clamp(1.45rem,4vw,2.6rem) 0;text-wrap:balance}
+/* Thoughts taxonomy controls and article terms. */
+.page-thoughts .thought-tax-filter{display:flex;align-items:end;flex-wrap:wrap;gap:.65rem 1rem;margin:0 0 1.6rem}
+.page-thoughts .thought-tax-filter[hidden]{display:none}
+.page-thoughts .thought-tax-filter label{display:grid;flex:1 1 11rem;gap:.3rem;color:#e6d6ed;font-size:.9rem}
+.page-thoughts .thought-tax-filter :is(select,button){min-height:2.65rem;max-width:100%;padding:.4rem .7rem;border:1px solid #745483;border-radius:.45rem;background:#201628;color:#f7ebfb;font:inherit}
+.page-thoughts .thought-tax-filter a{padding:.55rem 0;color:#e6c8f7}
+.page-thoughts .thought-taxonomy{display:grid;gap:.5rem;color:#e6d6ed;font-size:.88rem}
+.page-thoughts .thought-reader > .thought-taxonomy{width:min(calc(100% - 2rem),62ch);margin:1.5rem auto 2rem;padding-top:1rem;border-top:1px solid #553d60}
+.page-thoughts .thought-card > .thought-taxonomy{padding:0 1rem .95rem}
+.page-thoughts .thought-tax-group{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem .6rem}
+.page-thoughts .thought-tax-group a{border:1px solid #6a4f78;border-radius:.4rem;color:#eacff5;padding:.22rem .48rem;text-underline-offset:.16em}
+.page-thoughts .thought-tax-group a:focus-visible,.page-thoughts .thought-tax-group a:hover{border-color:#d7acec}
+
 </style>
 </head>
 <body><div class="site-shell">
 <a class="skip-link" href="#main-content">До вмісту</a><header class="site-header"><a class="logo" href="./index.html" aria-label="Nyarłathøtep: головне"><img src="./assets/images/logo.png" alt="" width="48" height="48"></a><a class="theory-stamp" href="/ideas#idea-0" aria-label="Теорія Нічого"><span aria-hidden="true">∅</span></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Відкрити меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основна навігація"><a href="./activity.html">Головне</a><a href="./persona.html">Персона</a><a href="./ideas.html">Ідеї</a><a href="./practice.html">Практика</a><a href="./thoughts.html" aria-current="page">Думки</a><a href="./quotes.html">Цитати</a><a href="./contacts.html">Контакти</a><a href="./support.html">Підтримка</a></nav></header>
-<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><h1>Думки</h1></header><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><p id="thoughts-feed-status" role="status" hidden></p></div></main>
+<main id="main-content" class="section-content page-thoughts"><div class="content-width"><header class="page-head"><h1>Думки</h1></header><form id="thought-tax-filter" class="thought-tax-filter" action="/thoughts" method="get" aria-label="Фільтри думок" hidden></form><section id="published-thoughts" aria-label="Опубліковані записи" hidden></section><p id="thoughts-feed-status" role="status" hidden></p></div></main>
 
 <template id="city-legacy-source"><article class="feature" id="city"><img src="./assets/images/editorial-street.webp" alt="Мокра вулиця під ліхтарями"><p class="kicker">Польові нотатки · вступ</p><h2>Місто, яке бачиш зсередини</h2><p>Місто для мене не декорація. Важить, як воно змінює маршрут, поведінку й те, на що вистачає уваги. У польовій нотатці є і подія, і позиція, з якої я її побачив.</p><a href="/thoughts?post=city">Читати повністю ↗</a></article></template>
 
@@ -345,8 +358,46 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
  }
  flush();
 });
+ const selected=new URLSearchParams(location.search);
+ const filters=new URLSearchParams();
+ if(id===null)for(const kind of ['topic','tag']){
+  const val=selected.get(kind);if(val?.trim())filters.set(kind,val);
+ }
+ const isTerm=t=>t&&typeof t.key==='string'&&typeof t.label==='string'&&t.key.length<=128&&t.label.length<=128;
+ function termsCard(post){
+  const group=make('div','','thought-taxonomy');
+  for(const [label,kind,terms] of [['Теми','topic',post.topics],['Теги','tag',post.tags]]){
+   if(!Array.isArray(terms)||!terms.some(isTerm))continue;
+   const row=make('div','','thought-tax-group');row.append(make('span',label+':'));
+   for(const t of terms.filter(isTerm)){const a=make('a',t.label);a.href='/thoughts?'+new URLSearchParams([[kind,t.key]]).toString();row.append(a);}
+   group.append(row);
+  }
+  return group.childNodes.length?group:null;
+ }
+ function showFilters(facets){
+  const form=document.getElementById('thought-tax-filter');
+  if(!form)return;
+  const fields=[['topic','Тема','Усі теми',facets?.topics],['tag','Тег','Усі теги',facets?.tags]];
+  if(!filters.size&&!fields.some(([, , ,v])=>Array.isArray(v)&&v.some(isTerm)))return;
+  for(const [name,label,empty,options] of fields){
+   const select=make('select'),wrapper=make('label',label);
+   select.name=name;
+   const option=(v,l)=>{const o=make('option',l);o.value=v;select.append(o);};
+   option('',empty);
+   const list=Array.isArray(options)?options.filter(isTerm):[];
+   for(const term of list)option(term.key,term.label);
+   const chosen=filters.get(name);
+   if(chosen&&!list.some(term=>term.key===chosen))option(chosen,chosen);
+   select.value=chosen||'';
+   wrapper.append(select);form.append(wrapper);
+  }
+  const submit=make('button','Фільтрувати');submit.type='submit';form.append(submit);
+  if(filters.size){const reset=make('a','Скинути');reset.href='/thoughts';form.append(reset);}
+  form.hidden=false;
+ }
  let data,ok=false;
- for(const endpoint of ['/api/site-content/thought-articles'+(id!==null?'?id='+encodeURIComponent(id):''),'/api/thoughts']){
+ const search=id!==null?'?id='+encodeURIComponent(id):filters.size?'?'+filters.toString():'';
+ for(const endpoint of ['/api/site-content/thought-articles'+search,...(filters.size?[]:['/api/thoughts'])]){
   try{const r=await fetch(endpoint,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items);if(ok)break;}}catch{}
  }
  const items=ok?data.items.filter(isPost).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)||a.id.localeCompare(b.id)):[];
@@ -359,8 +410,9 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   const leadText=typeof post.lead==='string'?post.lead.trim().slice(0,400):'';
   if(leadText){const lead=make('div','','reader-lead');for(const paragraph of leadText.split(/\r?\n+/))if(paragraph.trim())lead.append(make('p',paragraph.trim()));reader.append(lead);}
   const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1,post.id);
-  reader.append(body);return;
+  reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);return;
  }
+ showFilters(data?.facets);
  const fragment=document.createDocumentFragment();
  for(const [i,post] of items.entries()){
   const card=make('article','','thought-card'), a=make('a','','thought-card-link'), body=make('div','','thought-card-content');
@@ -375,12 +427,12 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
   const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
   if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;body.append(make('p',piece));}
   const more=make('span','Читати повністю →','thought-card-more');more.setAttribute('aria-hidden','true');body.append(more);
-  a.append(body);card.append(a);fragment.append(card);
+  a.append(body);card.append(a);const terms=termsCard(post);if(terms)card.append(terms);fragment.append(card);
  }
  if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
  else{
   const status=document.getElementById('thoughts-feed-status');
-  if(status){status.textContent=ok?'Поки немає опублікованих записів.':'Не вдалося завантажити записи. Спробуйте оновити сторінку.';status.hidden=false;}
+  if(status){status.textContent=ok?(filters.size?'За цими темами й тегами записів немає.':'Поки немає опублікованих записів.'):'Не вдалося завантажити записи. Спробуйте оновити сторінку.';status.hidden=false;}
  }
 })();</script>
 <footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
