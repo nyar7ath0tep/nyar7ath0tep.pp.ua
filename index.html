@@ -34,6 +34,12 @@
     <link rel="stylesheet" href="./assets/css/style.css">
 <script defer src="./assets/js/navigation.js"></script>
 <script defer src="./assets/js/site-content.js" data-site-section="home"></script>
+<style id="profile-stat-tiles">
+#identity .publication-links,#social-links .profile-links{gap:clamp(.38rem,2vw,.68rem);align-items:stretch}
+#identity .publication-links>a,#social-links .profile-links>a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.38rem;flex:0 0 clamp(52px,16vw,64px);width:clamp(52px,16vw,64px);height:auto;min-height:62px;padding:.35rem .15rem;border-radius:11px;background:#191524;color:#ddd1e9;box-sizing:border-box;text-decoration:none}
+#identity .publication-links>a:hover,#social-links .profile-links>a:hover{background:#241b35}
+.profile-stat-count{font:600 .69rem/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#c7b2dd;white-space:nowrap}
+</style>
 </head>
 <body>
     <div class="site-shell">
@@ -147,5 +153,39 @@
       }
     }
     </script>
+<script id="profile-stat-values">
+(() => {
+ const targets=[...document.querySelectorAll('#identity .publication-links,#social-links .profile-links')];
+ const counts=new Map();
+ const compact=new Intl.NumberFormat('uk',{notation:'compact',maximumFractionDigits:1});
+ const exact=new Intl.NumberFormat('uk');
+ const key=raw=>{try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)return '';return u.href;}catch{return '';}};
+ function render(){
+  for(const nav of targets)for(const link of nav.querySelectorAll(':scope > a')){
+   const item=counts.get(key(link.href));
+   if(!item||link.querySelector('.profile-stat-count'))continue;
+   const label=link.getAttribute('aria-label')||link.title||item.title;
+   const count=document.createElement('span');count.className='profile-stat-count';
+   count.textContent=compact.format(item.value);count.setAttribute('aria-hidden','true');link.append(count);
+   const description=label+': підписники — '+exact.format(item.value);
+   link.setAttribute('aria-label',description);link.title=description;
+  }
+ }
+ const watch=new MutationObserver(render);
+ for(const nav of targets)watch.observe(nav,{childList:true});
+ (async()=>{try{
+  const response=await fetch('/api/site-content/home-socials',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3500)});
+  if(!response.ok)return;
+  const data=await response.json();
+  if(!Array.isArray(data.items))return;
+  for(const item of data.items){
+   const url=key(item?.link),value=item?.follower_count;
+   if(url&&Number.isSafeInteger(value)&&value>=0&&value<=999999999999)
+    counts.set(url,{value,title:String(item.title||'')});
+  }
+  render();
+ }catch{}})();
+})();
+</script>
 </body>
 </html>
