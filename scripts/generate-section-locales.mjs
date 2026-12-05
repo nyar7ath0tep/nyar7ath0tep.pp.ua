@@ -924,7 +924,6 @@ function translatePage(source,page,code,pages){
   .replace(/<meta property="og:url" content="[^"]+">/,'<meta property="og:url" content="'+origin+own+'">')
   .replace(/<meta property="og:locale" content="uk_UA">/,'<meta property="og:locale" content="'+(code==='ru'?'ru_RU':'en_GB')+'">')
   .replace(/<script[^>]+data-site-section="[^"]+"[^>]*><\/script>\r?\n?/g,"")
-  .replace(/<script[^>]+src="[^"]*idea-essay-content\.js[^"]*"[^>]*><\/script>\r?\n?/g,"")
   .replace(/((?:src|href)=")\.\/assets\//g,"$1/assets/")
   .replace(/<a([^>]+)href="((?:\.\/|\/)[^"#?]+)(#[^"]+)?"([^>]*)>/g,(all,before,target,fragment='',after)=>{
     if(/\bhreflang=/.test(before+after))return all;
