@@ -35,3 +35,6 @@
 #practice .identity-practice-link{color:inherit;text-decoration:none}
 #practice .identity-practice-link:is(:hover,:focus-visible){color:var(--accent,#e6c8f7);text-decoration:none}
 #practice .identity-practice-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:.15rem}
+
+/* Keep the card frame and footer at the natural height of the card. */
+body > .site-shell { min-height: 0; }
