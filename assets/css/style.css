@@ -76,8 +76,7 @@ button {
     display: flex;
     flex-direction: column;
     width: min(var(--shell-width), calc(100% - 64px));
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 0;
     margin-inline: auto;
 }
 
