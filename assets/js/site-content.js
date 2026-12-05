@@ -124,7 +124,11 @@
   });
   if(section==='practice'){
    Array.from(root.querySelectorAll(':scope > .service')).forEach((n,i)=>{
-    put('card'+i,n,p=>{write(n.querySelector('h2'),p.title);paragraphs(n.querySelector(':scope > div'),[p.body]);if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.querySelector(':scope > div').append(a);}});
+    put('card'+i,n,p=>{write(n.querySelector('h2'),p.title);
+     const result=n.querySelector('.practice-outcome');
+     if(result){if(p.body?.trim()&&p.body.trim()!==result.dataset.legacyCopy)write(result.querySelector('span'),p.body);}
+     else paragraphs(n.querySelector(':scope > div'),[p.body]);
+     if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.querySelector(':scope > div').append(a);}});
    });
    const a=root.querySelector(':scope > p > a.button');put('cta',a?.parentElement,p=>{write(a,p.title);link(a,p);});
   }
