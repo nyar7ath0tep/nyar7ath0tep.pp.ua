@@ -160,3 +160,11 @@
 :is(#social-links .publication-links, #social-links .profile-links, #channels) > a:is(:hover, :focus-visible) {
     border-color: rgb(199 165 255 / .55);
 }
+
+/* Give the portrait and the channel group a little more breathing room. */
+#identity .avatar { margin-block-end: 32px; }
+#practice + #channels { margin-block-start: 32px; }
+
+@media (max-width: 480px) {
+    #identity .avatar { margin-block-end: 30px; }
+}
