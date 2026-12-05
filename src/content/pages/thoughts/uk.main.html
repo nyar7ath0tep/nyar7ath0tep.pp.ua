@@ -193,7 +193,7 @@
   const leadText=typeof post.lead==='string'?post.lead.trim().slice(0,400):'';
   if(leadText){const lead=make('div','','reader-lead');for(const paragraph of leadText.split(/\r?\n+/))if(paragraph.trim())lead.append(make('p',paragraph.trim()));reader.append(lead);}
   const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1,post.id);
-  reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);document.dispatchEvent(new Event('thought:rendered'));return;
+  reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);reader.dataset.thoughtId=post.id;document.dispatchEvent(new Event('thought:rendered'));return;
  }
  showFilters(data?.facets);
  const fragment=document.createDocumentFragment();
