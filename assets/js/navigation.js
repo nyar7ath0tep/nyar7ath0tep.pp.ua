@@ -133,3 +133,149 @@
       }
     }).catch(()=>{});
 })();
+
+;(() => {
+  const header = document.querySelector('.site-shell > .site-header');
+  const logo = header?.querySelector(':scope > .logo');
+  const menuButton = header?.querySelector(':scope > #nav-toggle');
+  if (!logo || !menuButton) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'social-toggle';
+  button.setAttribute('aria-label', 'Соціальні мережі');
+  button.setAttribute('aria-controls', 'header-socials');
+  button.setAttribute('aria-expanded', 'false');
+  button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>';
+  const panel = document.createElement('nav');
+  panel.id = 'header-socials';
+  panel.className = 'header-socials';
+  panel.setAttribute('aria-label', 'Профілі в соціальних мережах');
+  panel.hidden = true;
+  const list = document.createElement('ul');
+  const initial = [
+    [
+      "Medium",
+      "https://nyar7ath0tep.medium.com/"
+    ],
+    [
+      "Substack",
+      "https://nyar7ath0tep.substack.com/"
+    ],
+    [
+      "Blogger",
+      "https://nyar7ath0tep.blogspot.com/"
+    ],
+    [
+      "GitHub",
+      "https://github.com/nyar7ath0tep/"
+    ],
+    [
+      "Facebook",
+      "https://www.facebook.com/nyar7ath0tep/"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/nyar7ath0tep/"
+    ],
+    [
+      "Threads",
+      "https://www.threads.com/@nyar7ath0tep"
+    ],
+    [
+      "X",
+      "https://x.com/nyar7ath0tep"
+    ],
+    [
+      "TikTok",
+      "https://tiktok.com/@nyar7ath0tep"
+    ],
+    [
+      "YouTube",
+      "https://www.youtube.com/@nyar7ath0tep"
+    ],
+    [
+      "Pinterest",
+      "https://www.pinterest.com/nyar7ath0tep/"
+    ],
+    [
+      "Tumblr",
+      "https://www.tumblr.com/nyar7ath0tep"
+    ]
+  ];
+  const channelNames = new Set(['telegram', 'viber', 'whatsapp']);
+  function render(profiles) {
+    const seen = new Set();
+    const links = [];
+    for (const [label, href] of profiles) {
+      if (typeof label !== 'string' || !label.trim() || typeof href !== 'string') continue;
+      let url;
+      try { url = new URL(href); } catch { continue; }
+      if (url.protocol !== 'https:' || url.username || url.password || seen.has(url.href)) continue;
+      seen.add(url.href);
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = label;
+      const li = document.createElement('li');
+      li.append(link);
+      links.push(li);
+    }
+    list.replaceChildren(...links);
+  }
+  render(initial);
+  panel.append(list);
+  header.prepend(button, panel);
+  header.classList.add('has-social-picker');
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  let request;
+  function refreshProfiles() {
+    if (request || location.protocol !== 'https:') return;
+    request = fetch('/api/site-content/home-socials', {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(3500),
+    }).then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (data?.mode !== 'managed' || !Array.isArray(data.items)) return;
+        const rows = data.items
+          .filter((item) => item && !channelNames.has(String(item.body || '').trim().toLowerCase())
+            && !channelNames.has(String(item.title || '').trim().toLowerCase()))
+          .map((item) => [item.title, item.link]);
+        const replace = () => {
+          render(rows);
+          if (!list.childElementCount) {
+            const li = document.createElement('li');
+            li.textContent = 'Профілі не додано';
+            list.append(li);
+          }
+        };
+        // Never replace the link a keyboard user is currently on.
+        if (!panel.contains(document.activeElement)) replace();
+        else {
+          const refreshAfterFocus = () => queueMicrotask(() => {
+            if (panel.contains(document.activeElement)) return;
+            panel.removeEventListener('focusout', refreshAfterFocus);
+            replace();
+          });
+          panel.addEventListener('focusout', refreshAfterFocus);
+        }
+      }).catch(() => { request = null; });
+  }
+  button.addEventListener('click', () => {
+    const open = panel.hidden;
+    setOpen(open);
+    if (open) refreshProfiles();
+  });
+  document.addEventListener('click', (event) => {
+    if (!panel.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+})();
