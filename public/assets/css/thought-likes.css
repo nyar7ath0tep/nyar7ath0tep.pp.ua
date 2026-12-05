@@ -1,4 +1,7 @@
-.page-thoughts .thought-likes{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;width:min(65ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)));margin:clamp(1rem,3vw,1.8rem) auto 0}
+.page-thoughts .thought-likes{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.55rem;width:100%;margin:clamp(.9rem,2.5vw,1.5rem) auto 0}
+.page-thoughts.reader-cover-flush .thought-likes{padding-inline:clamp(.9rem,4vw,3rem)}
+.page-thoughts .reader-tagline + .thought-likes{margin-block-start:0}
+.thought-like-status:empty{display:none}
 .page-thoughts .thought-like-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;min-height:44px;padding:.4rem .7rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--accent);font-size:.86rem}
 .page-thoughts .thought-like-button:hover{background:#c7a5ff12}.page-thoughts .thought-like-button[aria-pressed=true]{color:#f0aac8;border-color:#775067;background:#231725}
 .page-thoughts .thought-like-button[aria-busy=true]{opacity:.65;cursor:wait}

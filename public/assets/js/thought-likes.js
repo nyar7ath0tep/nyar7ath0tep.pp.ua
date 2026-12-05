@@ -43,7 +43,9 @@
       path.setAttribute('d','M12 20.5 4.3 13a4.75 4.75 0 0 1 6.7-6.7l1 1 1-1a4.75 4.75 0 0 1 6.7 6.7L12 20.5Z');
       icon.append(path);button.append(icon,count);button.type='button';
       status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
-      wrap.append(button,status);prose.after(wrap);
+      wrap.append(status,button);
+      const tags=reader.querySelector(':scope > .reader-tagline, :scope > .thought-taxonomy');
+      (tags || prose).after(wrap);
       function update(){
         button.setAttribute('aria-pressed',String(current.liked));
         button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));

@@ -144,7 +144,7 @@
   const group=make('div','','thought-taxonomy');
   for(const [label,kind,terms] of [['Теми','topic',post.topics],['Теги','tag',includeTags?post.tags:null]]){
    if(!Array.isArray(terms)||!terms.some(isTerm))continue;
-   const row=make('div','','thought-tax-group');row.append(make('span',label+':'));
+   const row=make('div','','thought-tax-group');row.dataset.taxonomyKind=kind;row.append(make('span',label+':'));
    for(const t of terms.filter(isTerm)){const a=make('a',t.label);a.href=typeof t.slug==='string'&&t.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)?'/'+kind+'/'+t.slug:'/thoughts?'+new URLSearchParams([[kind,t.key]]).toString();row.append(a);}
    group.append(row);
   }

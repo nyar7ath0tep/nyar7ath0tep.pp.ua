@@ -1,19 +1,45 @@
-// Arrange taxonomy only in the single Thought reader.
+// Keep the same reading order for static permalinks and localized readers.
 (() => {
  const main = document.querySelector('main.page-thoughts');
  if (!main) return;
+ function rowKind(row) {
+  if (row.dataset.taxonomyKind === 'topic' || row.dataset.taxonomyKind === 'tag') return row.dataset.taxonomyKind;
+  // The server-rendered Ukrainian permalink still emits the older link-only markup.
+  const link = row.querySelector('a[href]');
+  if (!link) return null;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin) return null;
+  const archive = url.pathname.match(/^\/(?:uk\/|ru\/|en\/)?(topic|tag)\//)?.[1];
+  if (archive) return archive;
+  if (/^\/(?:ru\/|en\/)?topics\/?$/.test(url.pathname)) {
+   const kind = url.searchParams.get('kind');
+   return kind === 'topic' || kind === 'tag' ? kind : null;
+  }
+  if (/^\/(?:ru\/|en\/)?thoughts\/?$/.test(url.pathname)) {
+   if (url.searchParams.has('topic')) return 'topic';
+   if (url.searchParams.has('tag')) return 'tag';
+  }
+  return null;
+ }
  function placeTaxonomy() {
   const reader = main.querySelector(':scope > .thought-reader');
   const masthead = reader?.querySelector(':scope > .reader-masthead');
+  const prose = reader?.querySelector(':scope > .reader-prose');
   const footer = reader?.querySelector(':scope > .thought-taxonomy');
-  if (!masthead || !footer) return;
-  const topicRow = [...footer.children].find(row => row.querySelector('a[href^="/topic/"],a[href^="/thoughts?topic="]'));
-  if (topicRow && !reader.querySelector(':scope > .reader-topicline')) {
-   topicRow.classList.add('reader-topicline');
-   masthead.after(topicRow);
+  if (!masthead || !prose || !footer) return;
+  let anchor = masthead;
+  for (const row of [...footer.children]) {
+   if (rowKind(row) !== 'topic') continue;
+   row.classList.add('reader-topicline');
+   anchor.after(row);
+   anchor = row;
   }
-  if (footer.childElementCount) footer.classList.add('reader-tagline');
-  else footer.remove();
+  if (footer.childElementCount) {
+   footer.classList.add('reader-tagline');
+   prose.after(footer);
+  } else {
+   footer.remove();
+  }
  }
  placeTaxonomy();
  document.addEventListener('thought:rendered', placeTaxonomy);
