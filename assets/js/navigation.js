@@ -152,7 +152,12 @@
   panel.className = 'header-socials';
   panel.setAttribute('aria-label', 'Профілі в соціальних мережах');
   panel.hidden = true;
-  const list = document.createElement('ul');
+  const content = document.createElement('div');
+  const platformMarks = {
+    facebook: 'f', instagram: 'IG', threads: '@', x: '𝕏', tiktok: '♪', youtube: '▶',
+    pinterest: 'P', tumblr: 't', medium: 'M', substack: 'S', blogger: 'B', github: 'GH',
+  };
+  const publishing = new Set(['medium', 'substack', 'blogger', 'github']);
   const initial = [
     [
       "Medium",
@@ -206,8 +211,11 @@
   const channelNames = new Set(['telegram', 'viber', 'whatsapp']);
   function render(profiles) {
     const seen = new Set();
-    const links = [];
-    for (const [label, href] of profiles) {
+    const groups = [
+      { title: 'Соцмережі', links: [] },
+      { title: 'Публікації та проєкти', links: [] },
+    ];
+    for (const [label, href, platform = label] of profiles) {
       if (typeof label !== 'string' || !label.trim() || typeof href !== 'string') continue;
       let url;
       try { url = new URL(href); } catch { continue; }
@@ -215,15 +223,40 @@
       seen.add(url.href);
       const link = document.createElement('a');
       link.href = url.href;
-      link.textContent = label;
+      const key = String(platform || label).trim().toLowerCase();
+      const mark = document.createElement('span');
+      mark.className = 'header-social-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = Object.hasOwn(platformMarks, key) ? platformMarks[key] : [...label.trim().toUpperCase()][0];
+      const name = document.createElement('span');
+      name.textContent = label;
+      const arrow = document.createElement('span');
+      arrow.className = 'header-social-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '↗';
+      link.append(mark, name, arrow);
       const li = document.createElement('li');
       li.append(link);
-      links.push(li);
+      groups[publishing.has(key) ? 1 : 0].links.push(li);
     }
-    list.replaceChildren(...links);
+    const sections = groups.filter((group) => group.links.length).map((group) => {
+      const section = document.createElement('section');
+      const title = document.createElement('h2');
+      title.textContent = group.title;
+      const list = document.createElement('ul');
+      list.append(...group.links);
+      section.append(title, list);
+      return section;
+    });
+    if (!sections.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Профілі не додано';
+      sections.push(empty);
+    }
+    content.replaceChildren(...sections);
   }
   render(initial);
-  panel.append(list);
+  panel.append(content);
   header.prepend(button, panel);
   header.classList.add('has-social-picker');
 
@@ -243,15 +276,8 @@
         const rows = data.items
           .filter((item) => item && !channelNames.has(String(item.body || '').trim().toLowerCase())
             && !channelNames.has(String(item.title || '').trim().toLowerCase()))
-          .map((item) => [item.title, item.link]);
-        const replace = () => {
-          render(rows);
-          if (!list.childElementCount) {
-            const li = document.createElement('li');
-            li.textContent = 'Профілі не додано';
-            list.append(li);
-          }
-        };
+          .map((item) => [item.title, item.link, item.body]);
+        const replace = () => render(rows);
         // Never replace the link a keyboard user is currently on.
         if (!panel.contains(document.activeElement)) replace();
         else {

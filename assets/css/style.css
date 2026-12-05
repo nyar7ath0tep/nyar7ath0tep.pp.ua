@@ -582,18 +582,61 @@ html:not(.nav-ready) .menu { display: flex; position: static; width: 100%; max-h
     inset-block-start: 100%;
     inset-inline-start: 0;
     z-index: 1;
-    inline-size: min(280px, 100%);
-    max-block-size: min(65vh, 360px);
+    inline-size: min(292px, 100%);
+    max-block-size: min(68vh, 430px);
     overflow: auto;
-    padding: 8px;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--line) transparent;
+    padding: 10px;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #10101b;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    border-radius: 16px;
+    background: linear-gradient(155deg, #191624, #10101b 72%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .4);
 }
 
 .header-socials[hidden] { display: none; }
 .header-socials ul { margin: 0; padding: 0; list-style: none; }
-.header-socials a { display: block; padding: .55rem .7rem; border-radius: 8px; }
+.header-socials section + section {
+    margin-block-start: 8px;
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--line);
+}
+.header-socials h2 {
+    margin: 2px 8px 5px;
+    color: var(--muted);
+    font-size: .68rem;
+    letter-spacing: .11em;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+.header-socials p { margin: 6px 8px; color: var(--muted); }
+.header-socials a {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.header-social-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 26px;
+    block-size: 26px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(199, 165, 255, .08);
+    color: var(--accent);
+    font-size: .68rem;
+    font-weight: 750;
+}
+.header-social-arrow { color: var(--muted); font-size: .82rem; }
 .header-socials a:hover,
 .header-socials a:focus-visible { background: rgba(199, 165, 255, .10); color: var(--accent); }
+@media (pointer: coarse) {
+    .header-socials a { min-block-size: 44px; }
+}
