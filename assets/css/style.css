@@ -680,3 +680,19 @@ main > .card-language-switcher + #identity { padding-block-start: clamp(12px, 3v
 @media (pointer: coarse) {
     .card-language-switcher a { inline-size: 44px; min-block-size: 40px; }
 }
+
+/* On a full-bleed Thought, overlay the picker without moving the cover. */
+main.page-thoughts.reader-cover-flush:has(> .thought-reader) {
+    position: relative;
+}
+main.page-thoughts.reader-cover-flush:has(> .thought-reader) > .card-language-switcher {
+    position: absolute;
+    inset-block-start: clamp(10px, 2vw, 24px);
+    inset-inline-end: clamp(10px, 2vw, 24px);
+    z-index: 1;
+    margin: 0;
+}
+/* Keep long headlines below the picker on narrow screens, inside the cover. */
+main.page-thoughts.reader-cover-flush .reader-masthead.has-cover .reader-masthead-text {
+    padding-block-start: max(clamp(1rem, 4vw, 3rem), calc(clamp(10px, 2vw, 24px) + 3.5rem));
+}

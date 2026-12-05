@@ -340,6 +340,10 @@ const cardInterface = {
  const shared=location.pathname.replace(/^\/(ru|en)(?=\/|$)/,'').replace(/\/$/,'');
  const item=shared.match(/^\/(thoughts|topic|tag)\/([a-z0-9-]+)$/);
  const query=new URLSearchParams(location.search);
+ if(shared==='/thoughts'||item?.[1]==='thoughts'){
+  const reader=main.querySelector(':scope > .thought-reader');
+  if(reader)reader.before(picker);
+ }
  if(!item&&!['/thoughts','/topics','/activity'].includes(shared))return;
  const lang=document.documentElement.lang;
  const labels={en:'Page language',ru:'Язык страницы',uk:'Мова сторінки'};
