@@ -8,3 +8,15 @@
 .thought-like-button svg{width:1.23rem;height:1.23rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
 .thought-like-button[aria-pressed=true] svg{fill:currentColor}
 .thought-like-status{color:var(--muted);font-size:.77rem}
+
+/* Tags and reaction share one reading footer; tags wrap without moving the button. */
+.page-thoughts .thought-reader-actions{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .65rem;
+ width:min(65ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)));
+ margin:clamp(1.2rem,3.8vw,2.2rem) auto 0;padding:.7rem clamp(.25rem,2vw,1.25rem) 0;
+ border-top:1px solid #4b3b54
+}
+.page-thoughts .thought-reader-actions > .reader-tagline{min-width:0;margin:0;padding:0;border:0}
+.page-thoughts .thought-reader-actions .thought-tax-group a{max-width:100%;overflow-wrap:anywhere}
+.page-thoughts .thought-reader-actions > .thought-likes{display:block;width:auto;min-width:44px;margin:0;padding:0;justify-self:end}
+.page-thoughts .thought-reader-actions > .thought-like-status{grid-column:1 / -1;text-align:end}

@@ -45,7 +45,10 @@
       status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
       wrap.append(status,button);
       const tags=reader.querySelector(':scope > .reader-tagline, :scope > .thought-taxonomy');
-      (tags || prose).after(wrap);
+      if(tags){
+        const row=el('div','thought-reader-actions');
+        tags.before(row);row.append(tags,wrap,status);
+      }else prose.after(wrap);
       function update(){
         button.setAttribute('aria-pressed',String(current.liked));
         button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));
