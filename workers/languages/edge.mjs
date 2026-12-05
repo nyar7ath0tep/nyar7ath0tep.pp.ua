@@ -1,13 +1,13 @@
 
 const home='https://nyar7ath0tep.pp.ua';
 export function scopeFor(path){
- const k=String(path).replace(/^\/+/,'').replace(/^(ru|en)(?:\/|$)/,'').split('/')[0].replace(/\.html$/,'');
+ const k=String(path).replace(/^\/+/,'').replace(/^(ru|en|es|de|fr|it)(?:\/|$)/,'').split('/')[0].replace(/\.html$/,'');
  return ['thoughts','topic','tag','topics'].includes(k)?'thoughts':['ideas','practice'].includes(k)?k:'site';
 }
-const localeFor=path=>path.match(/^\/(ru|en)(?:\/|$)/)?.[1];
+const localeFor=path=>path.match(/^\/(ru|en|es|de|fr|it)(?:\/|$)/)?.[1];
 export function blocked(policy,path){
  const locale=localeFor(path);
- return !!locale&&(policy.locales[locale]===false||policy.rules.some(x=>x.code===locale&&x.scope===scopeFor(path)));
+ return !!locale&&(policy.locales[locale]!==true||policy.homeOnly?.includes(locale)&&!/^\/[a-z]{2}\/?$/.test(path)||policy.rules.some(x=>x.code===locale&&x.scope===scopeFor(path)));
 }
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const blockedTargets=(xml,policy)=>{
@@ -29,7 +29,7 @@ export default {
   }catch{}
   if(!policy)return env.ASSETS.fetch(request);
   if(blocked(policy,path)){
-   url.pathname='/'+path.replace(/^\/(?:ru|en)(?:\/|$)/,'').replace(/^\/+/,'');
+   url.pathname='/'+path.replace(/^\/(?:ru|en|es|de|fr|it)(?:\/|$)/,'').replace(/^\/+/,'');
    url.searchParams.delete('lang');
    return new Response(null,{status:302,headers:{...headers,Location:url.href}});
   }

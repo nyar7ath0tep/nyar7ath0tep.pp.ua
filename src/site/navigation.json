@@ -44,5 +44,73 @@
       "Поддержка"
     ],
     "homeNote": "Если у записи пока нет перевода, доступен украинский оригинал."
+  },
+  "es": {
+    "skip": "Ir al contenido",
+    "logoLabel": "Inicio de Nyarłathøtep",
+    "toggle": "Abrir menú",
+    "navLabel": "Navegación principal",
+    "labels": [
+      "Perfil",
+      "Ideas",
+      "Práctica",
+      "Reflexiones",
+      "Citas",
+      "Contacto",
+      "Apoyo"
+    ],
+    "homeNote": "Las demás secciones se abren en ucraniano.",
+    "cardOnly": true
+  },
+  "de": {
+    "skip": "Zum Inhalt",
+    "logoLabel": "Nyarłathøtep: Startseite",
+    "toggle": "Menü öffnen",
+    "navLabel": "Hauptnavigation",
+    "labels": [
+      "Profil",
+      "Ideen",
+      "Praxis",
+      "Gedanken",
+      "Zitate",
+      "Kontakt",
+      "Unterstützung"
+    ],
+    "homeNote": "Die übrigen Bereiche öffnen sich auf Ukrainisch.",
+    "cardOnly": true
+  },
+  "fr": {
+    "skip": "Aller au contenu",
+    "logoLabel": "Nyarłathøtep : accueil",
+    "toggle": "Ouvrir le menu",
+    "navLabel": "Navigation principale",
+    "labels": [
+      "Profil",
+      "Idées",
+      "Pratique",
+      "Réflexions",
+      "Citations",
+      "Contact",
+      "Soutien"
+    ],
+    "homeNote": "Les autres rubriques s’ouvrent en ukrainien.",
+    "cardOnly": true
+  },
+  "it": {
+    "skip": "Vai al contenuto",
+    "logoLabel": "Nyarłathøtep: pagina iniziale",
+    "toggle": "Apri il menu",
+    "navLabel": "Navigazione principale",
+    "labels": [
+      "Profilo",
+      "Idee",
+      "Pratica",
+      "Pensieri",
+      "Citazioni",
+      "Contatti",
+      "Sostegno"
+    ],
+    "homeNote": "Le altre sezioni si aprono in ucraino.",
+    "cardOnly": true
   }
 }

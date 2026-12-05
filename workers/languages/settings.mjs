@@ -1,5 +1,6 @@
 
 const defaults=[['uk','Українська'],['ru','Русский'],['en','English']];
+const cardReady=new Set(['es','de','fr','it']);
 const scopes={thoughts:'Думки й архіви',ideas:'Ідеї',practice:'Практика',site:'Інші сторінки'};
 const codeOK=x=>typeof x==='string'&&/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(x);
 const nameOK=x=>typeof x==='string'&&x.length>=2&&x.length<=48&&/^[\p{L}\p{M}\p{N} .ʼ’()\-]+$/u.test(x);
@@ -11,7 +12,7 @@ const home='https://nyar7ath0tep.pp.ua';
 export function cleanLanguages(raw){
  const input=Array.isArray(raw?.languages)?raw.languages:[];
  const languages=defaults.map(([code,label])=>({code,label,ready:true,enabled:code==='uk'||input.find(l=>l?.code===code)?.enabled!==false}));
- for(const l of input){if(languages.length>=24)break;if(codeOK(l?.code)&&nameOK(l.label)&&!languages.some(x=>x.code===l.code))languages.push({code:l.code,label:l.label,enabled:false,ready:false});}
+ for(const l of input){if(languages.length>=24)break;if(codeOK(l?.code)&&nameOK(l.label)&&!languages.some(x=>x.code===l.code))languages.push({code:l.code,label:l.label,enabled:cardReady.has(l.code)&&l.enabled===true,ready:cardReady.has(l.code),homeOnly:cardReady.has(l.code)});}
  const rules=[];
  for(const x of Array.isArray(raw?.rules)?raw.rules:[]){if(['ru','en'].includes(x?.code)&&Object.hasOwn(scopes,x.scope)&&!rules.some(r=>r.code===x.code&&r.scope===x.scope))rules.push({code:x.code,scope:x.scope});}
  return {languages,rules};
@@ -20,9 +21,9 @@ export async function readLanguages(db){
  const row=await db.prepare('SELECT settings_json,revision FROM site_language_settings WHERE id=1').first();
  return {...cleanLanguages(row?JSON.parse(row.settings_json):null),revision:row?.revision??0};
 }
-export function languageSpec(s){return {locales:Object.fromEntries(s.languages.filter(l=>l.ready).map(l=>[l.code,l.enabled])),rules:s.rules};}
+export function languageSpec(s){return {locales:Object.fromEntries(s.languages.filter(l=>l.ready).map(l=>[l.code,l.enabled])),rules:s.rules,homeOnly:s.languages.filter(l=>l.homeOnly).map(l=>l.code)};}
 export function pathScope(path){
- const k=String(path).replace(/^\/+/, '').replace(/^(ru|en)(?:\/|$)/,'').split('/')[0].replace(/\.html$/,'');
+ const k=String(path).replace(/^\/+/, '').replace(/^(ru|en|es|de|fr|it)(?:\/|$)/,'').split('/')[0].replace(/\.html$/,'');
  return ['thoughts','topic','tag','topics'].includes(k)?'thoughts':['ideas','practice'].includes(k)?k:'site';
 }
 export function isLocaleVisible(p,locale,scope){
@@ -47,10 +48,10 @@ function apply(s,f){
  return cfg;
 }
 function languageClient(policy,scopeFor){
- if(Object.values(policy.locales).every(Boolean)&&!policy.rules.length)return;
+ if(Object.values(policy.locales).every(Boolean)&&!policy.rules.length&&!policy.homeOnly?.length)return;
  const update=()=>{for(const a of document.querySelectorAll('a[href],link[rel=alternate][hreflang]')){
-  try{const u=new URL(a.getAttribute('href'),location.href),code=u.pathname.match(/^\/(ru|en)(?:\/|$)/)?.[1];if(u.origin!==location.origin||!code)continue;
-   if(!policy.locales[code]||policy.rules.some(r=>r.code===code&&r.scope===scopeFor(u.pathname))){
+  try{const u=new URL(a.getAttribute('href'),location.href),code=u.pathname.match(/^\/(ru|en|es|de|fr|it)(?:\/|$)/)?.[1];if(u.origin!==location.origin||!code)continue;
+   if(!policy.locales[code]||policy.homeOnly?.includes(code)&&!/^\/[a-z]{2}\/?$/.test(u.pathname)||policy.rules.some(r=>r.code===code&&r.scope===scopeFor(u.pathname))){
     if(a.tagName==='LINK')a.remove();else{a.hidden=true;a.style.setProperty('display','none','important');a.setAttribute('aria-hidden','true');}
    }
   }catch{}
@@ -68,8 +69,8 @@ export async function languagePublic(request,db){
 const css='.language-settings{max-width:54rem}.language-panel{margin:.75rem 0;padding:clamp(.75rem,2vw,1.15rem);background:var(--panel);border:1px solid var(--edge);border-radius:.65rem}.language-panel h2{margin:0 0 .5rem;font-size:1.12rem}.language-panel p{margin:.35rem 0 .7rem}.language-list{padding:0;list-style:none;margin:.3rem 0}.language-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.45rem .85rem;padding:.55rem 0}.language-row+.language-row{border-top:1px solid var(--edge)}.language-row small{display:block}.language-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}.language-form label{display:grid;min-width:0;flex:1 1 9rem;font-size:.85rem;gap:.25rem}.language-panel :is(input,select,button){margin:0;min-height:42px;border:1px solid var(--edge);border-radius:.42rem;padding:.35rem .65rem;font:inherit;max-width:100%}.language-panel :is(input,select){width:100%}.language-panel button{width:auto;cursor:pointer}.language-error{color:#ffe1e9}.language-ok{color:#b9e3c9}';
 function page(s,msg,error){
  const form=(action,code='',scope='')=>'<form method="post" action="'+languageAdminPath+'" class="language-form"><input type=hidden name=revision value="'+esc(s.revision)+'"><input type=hidden name=action value="'+action+'">'+(code?'<input type=hidden name=code value="'+esc(code)+'">':'')+(scope?'<input type=hidden name=scope value="'+esc(scope)+'">':'');
- const rows=s.languages.map(l=>'<li class="language-row"><span><strong>'+esc(l.label)+'</strong> · <code>'+esc(l.code)+'</code><small>'+(l.code==='uk'?'Основна мова':!l.ready?'Підготовка · потрібні сторінки перекладу':l.enabled?'Увімкнено':'Вимкнено')+'</small></span>'+(l.code!=='uk'&&l.ready?form(l.enabled?'disable':'enable',l.code)+'<button type=submit>'+ (l.enabled?'Вимкнути':'Увімкнути')+'</button></form>':'')+'</li>').join('');
- const options=s.languages.filter(l=>l.ready&&l.code!=='uk').map(l=>'<option value="'+l.code+'">'+esc(l.label)+'</option>').join('');
+ const rows=s.languages.map(l=>'<li class="language-row"><span><strong>'+esc(l.label)+'</strong> · <code>'+esc(l.code)+'</code><small>'+(l.code==='uk'?'Основна мова':!l.ready?'Підготовка · потрібні сторінки перекладу':l.enabled?(l.homeOnly?'Увімкнено · лише візитка':'Увімкнено'):(l.homeOnly?'Вимкнено · лише візитка':'Вимкнено'))+'</small></span>'+(l.code!=='uk'&&l.ready?form(l.enabled?'disable':'enable',l.code)+'<button type=submit>'+ (l.enabled?'Вимкнути':'Увімкнути')+'</button></form>':'')+'</li>').join('');
+ const options=s.languages.filter(l=>l.ready&&!l.homeOnly&&l.code!=='uk').map(l=>'<option value="'+l.code+'">'+esc(l.label)+'</option>').join('');
  const sections=Object.entries(scopes).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
  const rules=s.rules.map(r=>'<li class="language-row"><span>'+esc(s.languages.find(l=>l.code===r.code)?.label)+' · '+esc(scopes[r.scope])+'</span>'+form('remove-rule',r.code,r.scope)+'<button type=submit>Прибрати правило</button></form></li>').join('');
  return '<div class="language-settings"><h1>Мови</h1><p>Вимкнення мови не видаляє переклади. Українська завжди доступна.</p>'+(error?'<p role=alert class="language-error">'+esc(error)+'</p>':msg?'<p role=status class="language-ok">'+esc(msg)+'</p>':'')+

@@ -23,7 +23,15 @@
       "/ru/*",
       "/en",
       "/en/*",
-      "/sitemap.xml"
+      "/sitemap.xml",
+      "/es",
+      "/es/*",
+      "/de",
+      "/de/*",
+      "/fr",
+      "/fr/*",
+      "/it",
+      "/it/*"
     ]
   },
   "main": "./workers/languages/edge.mjs",

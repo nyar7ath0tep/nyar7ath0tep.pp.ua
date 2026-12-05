@@ -26,6 +26,42 @@
       ],
       "active": null,
       "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/",
+        "/ru/",
+        "/en/"
+      ],
+      "active": null,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/",
+        "/ru/",
+        "/en/"
+      ],
+      "active": null,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/",
+        "/ru/",
+        "/en/"
+      ],
+      "active": null,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/",
+        "/ru/",
+        "/en/"
+      ],
+      "active": null,
+      "relativeNav": false
     }
   },
   "contacts": {

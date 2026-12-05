@@ -1,0 +1,178 @@
+{
+  "es": {
+    "native": "Español",
+    "locale": "es_ES",
+    "switcher": "Idioma de la tarjeta",
+    "role": [
+      "Filósofo",
+      "Psicólogo"
+    ],
+    "practice": "Práctica privada",
+    "summary": "Investigo cómo pensamos, damos sentido a la experiencia y construimos conocimiento.",
+    "fields": [
+      "Cultura del pensamiento",
+      "Arquitectura del sentido",
+      "Ingeniería del conocimiento"
+    ],
+    "a": [
+      "Sobre el autor",
+      "Contacto",
+      "Redes sociales",
+      "Publicaciones y proyectos",
+      "Perfiles en redes sociales",
+      "Ámbitos de práctica",
+      "Canales",
+      "RSS: Reflexiones (en ucraniano)"
+    ],
+    "heading": "Filosofía práctica",
+    "meta": "Un proyecto personal de filosofía práctica: ideas, ensayos y trabajo sobre la cultura del pensamiento, la arquitectura del sentido y la ingeniería del conocimiento.",
+    "portrait": "Retrato de",
+    "feed": "Reflexiones · Nyarłathøtep (en ucraniano)",
+    "nav": [
+      "Ir al contenido",
+      "Inicio de Nyarłathøtep",
+      "Abrir menú",
+      "Navegación principal",
+      "Perfil",
+      "Ideas",
+      "Práctica",
+      "Reflexiones",
+      "Citas",
+      "Contacto",
+      "Apoyo"
+    ],
+    "note": "Las demás secciones se abren en ucraniano."
+  },
+  "de": {
+    "native": "Deutsch",
+    "locale": "de_DE",
+    "switcher": "Sprache der Visitenkarte",
+    "role": [
+      "Philosoph",
+      "Psychologe"
+    ],
+    "practice": "Private Praxis",
+    "summary": "Ich erforsche, wie wir denken, Erfahrungen Sinn geben und Wissen aufbauen.",
+    "fields": [
+      "Denkkultur",
+      "Architektur des Sinns",
+      "Wissensengineering"
+    ],
+    "a": [
+      "Über den Autor",
+      "Kontakt",
+      "Soziale Medien",
+      "Veröffentlichungen und Projekte",
+      "Profile in sozialen Medien",
+      "Praxisbereiche",
+      "Kanäle",
+      "RSS: Gedanken (auf Ukrainisch)"
+    ],
+    "heading": "Praktische Philosophie",
+    "meta": "Ein persönliches Projekt zur praktischen Philosophie: Ideen, Essays und Praxis zu Denkkultur, Architektur des Sinns und Wissensengineering.",
+    "portrait": "Porträt von",
+    "feed": "Gedanken · Nyarłathøtep (auf Ukrainisch)",
+    "nav": [
+      "Zum Inhalt",
+      "Nyarłathøtep: Startseite",
+      "Menü öffnen",
+      "Hauptnavigation",
+      "Profil",
+      "Ideen",
+      "Praxis",
+      "Gedanken",
+      "Zitate",
+      "Kontakt",
+      "Unterstützung"
+    ],
+    "note": "Die übrigen Bereiche öffnen sich auf Ukrainisch."
+  },
+  "fr": {
+    "native": "Français",
+    "locale": "fr_FR",
+    "switcher": "Langue de la carte de visite",
+    "role": [
+      "Philosophe",
+      "Psychologue"
+    ],
+    "practice": "Pratique privée",
+    "summary": "J’étudie comment nous pensons, donnons du sens à nos expériences et construisons des connaissances.",
+    "fields": [
+      "Culture de la pensée",
+      "Architecture du sens",
+      "Ingénierie des connaissances"
+    ],
+    "a": [
+      "À propos de l’auteur",
+      "Contact",
+      "Réseaux sociaux",
+      "Publications et projets",
+      "Profils sur les réseaux sociaux",
+      "Domaines de pratique",
+      "Canaux",
+      "RSS : Réflexions (en ukrainien)"
+    ],
+    "heading": "Philosophie pratique",
+    "meta": "Un projet personnel de philosophie pratique : idées, essais et pratique autour de la culture de la pensée, de l’architecture du sens et de l’ingénierie des connaissances.",
+    "portrait": "Portrait de",
+    "feed": "Réflexions · Nyarłathøtep (en ukrainien)",
+    "nav": [
+      "Aller au contenu",
+      "Nyarłathøtep : accueil",
+      "Ouvrir le menu",
+      "Navigation principale",
+      "Profil",
+      "Idées",
+      "Pratique",
+      "Réflexions",
+      "Citations",
+      "Contact",
+      "Soutien"
+    ],
+    "note": "Les autres rubriques s’ouvrent en ukrainien."
+  },
+  "it": {
+    "native": "Italiano",
+    "locale": "it_IT",
+    "switcher": "Lingua del biglietto da visita",
+    "role": [
+      "Filosofo",
+      "Psicologo"
+    ],
+    "practice": "Pratica privata",
+    "summary": "Studio come pensiamo, diamo senso alle esperienze e costruiamo conoscenza.",
+    "fields": [
+      "Cultura del pensiero",
+      "Architettura del senso",
+      "Ingegneria della conoscenza"
+    ],
+    "a": [
+      "Informazioni sull’autore",
+      "Contatti",
+      "Social network",
+      "Pubblicazioni e progetti",
+      "Profili sui social network",
+      "Ambiti della pratica",
+      "Canali",
+      "RSS: Pensieri (in ucraino)"
+    ],
+    "heading": "Filosofia pratica",
+    "meta": "Un progetto personale di filosofia pratica: idee, saggi e attività su cultura del pensiero, architettura del senso e ingegneria della conoscenza.",
+    "portrait": "Ritratto di",
+    "feed": "Pensieri · Nyarłathøtep (in ucraino)",
+    "nav": [
+      "Vai al contenuto",
+      "Nyarłathøtep: pagina iniziale",
+      "Apri il menu",
+      "Navigazione principale",
+      "Profilo",
+      "Idee",
+      "Pratica",
+      "Pensieri",
+      "Citazioni",
+      "Contatti",
+      "Sostegno"
+    ],
+    "note": "Le altre sezioni si aprono in ucraino."
+  }
+}

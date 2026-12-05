@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import routes from '../site/routes.json';
+import { cardOnly, cardHead, cardSwitcher, localizedCard } from '../site/card-locales.mjs';
 import pickers from '../site/language-switchers.json';
 import { ideaRoutes, ideaEssay } from '../site/ideas.mjs';
 import IdeasIndex from '../components/ideas/IdeasIndex.astro';
@@ -23,11 +24,13 @@ const files = import.meta.glob('../content/pages/**/*.html', {
 });
 const { lang, page, config } = Astro.props;
 const home = page === '';
-const get = (part) => files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
-const head = get('head');
+const get = (part) => home && cardOnly.includes(lang)
+  ? localizedCard(files[`../content/pages/home/en.${part}.html`], part, lang)
+  : files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
+const head = home ? cardHead(get('head')) : get('head');
 const after = get('after');
 let pickerIndex = 0;
-const picker = pickers[`${lang}-${home ? 'home' : 'page'}`]
+const picker = home ? cardSwitcher(pickers, lang) : pickers[`${lang}-page`]
   .replaceAll('__URL__', () => config.links[pickerIndex++]);
 const index = page === 'ideas';
 const essay = page.startsWith('ideas/') ? ideaEssay(page.slice('ideas/'.length), lang) : undefined;

@@ -2,11 +2,11 @@
 import navigation from '../site/navigation.json';
 
 const { lang, home, relativeNav, active } = Astro.props;
-const { skip, logoLabel, toggle, navLabel, labels } = navigation[lang];
+const { skip, logoLabel, toggle, navLabel, labels, cardOnly } = navigation[lang];
 const base = relativeNav ? './' : '/';
 const homeUrl = lang === 'uk' ? base + 'index.html' : '/' + lang + '/';
 const logo = base + 'assets/images/logo.png';
 const menu = ['persona', 'ideas', 'practice', 'thoughts', 'quotes', 'contacts', 'support'];
-const href = (section) => lang === 'uk' ? base + section + '.html' : homeUrl + section + '/';
+const href = (section) => lang === 'uk' ? base + section + '.html' : cardOnly ? '/' + section : homeUrl + section + '/';
 ---
 <a class="skip-link" href="#main-content">{skip}</a><header class="site-header"><a class="logo" href={homeUrl} aria-label={logoLabel}><img src={logo} alt="" width="48" height="48"></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label={toggle}><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label={navLabel}>{home && navigation[lang].homeNote && <p class="card-locale-note">{navigation[lang].homeNote}</p>}{menu.map((section, index) => <a href={href(section)} aria-current={active === index ? 'page' : undefined}>{labels[index]}</a>)}</nav></header>
