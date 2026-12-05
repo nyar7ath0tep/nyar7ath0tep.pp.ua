@@ -1,4 +1,7 @@
-.thought-reader .thought-comments{width:min(100%,68ch);margin:clamp(1.6rem,5vw,3rem) auto 0;padding:clamp(.85rem,3vw,1.5rem);border:1px solid var(--line);border-radius:1rem;box-sizing:border-box;color:inherit}
+/* Match the article frame without putting the discussion inside it. */
+.thought-comments{width:100%;min-width:0;box-sizing:border-box;margin-block-start:clamp(.75rem,2vw,1.5rem);padding:clamp(22px,5vw,54px) clamp(14px,4vw,52px);border:1px solid var(--line);border-radius:var(--radius);color:inherit}
+.thought-comments-content{width:min(100%,46rem);margin-inline:auto;overflow-wrap:anywhere}
+.thought-comments-form :is(button,input,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .thought-comments h2{font:500 clamp(1.4rem,4vw,1.9rem)/1.15 Georgia,serif;margin:0 0 .7rem}.thought-comments-list{padding:0;list-style:none;margin:0 0 1rem}
 .thought-comments-list li{padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.thought-comments-list small{margin-inline-start:.7rem}.thought-comments-list p{white-space:pre-wrap;margin:.3rem 0}
 .thought-comments-form{display:grid;gap:.75rem}.thought-comments-form label{display:grid;gap:.25rem}.thought-comments-form :is(input,textarea){width:100%;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface,#12121e);color:inherit;font:inherit;box-sizing:border-box}.thought-comments-form textarea{resize:vertical}

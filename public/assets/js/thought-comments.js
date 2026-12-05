@@ -35,7 +35,8 @@
   }
   async function mount(){
     const reader=document.querySelector('.thought-reader');
-    if(!reader || waiting || reader.querySelector('.thought-comments')) return;
+    const articleFrame=reader?.closest('main.page-thoughts');
+    if(!articleFrame || waiting || reader.dataset.commentsMounted==='1') return;
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
     if(!reader.dataset.thoughtId && !slug) return;
     waiting=true;
@@ -56,7 +57,8 @@
       if(!Array.isArray(data.items)) return;
       if(!document.contains(reader) || reader.dataset.thoughtId!==id) return;
       const section=el('section','','thought-comments'), heading=el('h2',strings.title);
-      heading.id='thought-comments';section.setAttribute('aria-labelledby',heading.id);section.append(heading);
+      const inner=el('div','','thought-comments-content');
+      heading.id='thought-comments';section.setAttribute('aria-labelledby',heading.id);inner.append(heading);section.append(inner);
       if(data.items.length){
         const list=el('ol','','thought-comments-list');
         for(const item of data.items){
@@ -64,11 +66,10 @@
           if(['uk','ru','en'].includes(item.lang)) body.lang=item.lang;
           row.append(author,label,body);list.append(row);
         }
-        section.append(list);
-      }else section.append(el('p',strings.empty));
-      const prose=reader.querySelector('.reader-prose');
-      if(prose) prose.after(section);
-      else reader.append(section);
+        inner.append(list);
+      }else inner.append(el('p',strings.empty));
+      articleFrame.after(section);
+      reader.dataset.commentsMounted='1';
       if(!data.sitekey) return;
       const form=el('form','','thought-comments-form');
       const nameLabel=el('label',strings.name), bodyLabel=el('label',strings.body);
@@ -84,7 +85,7 @@
       send.type='submit';
       status.setAttribute('role','status');status.setAttribute('aria-atomic','true');status.hidden=true;
       controls.append(el('small',strings.hint),nameLabel,bodyLabel,check,send);
-      form.append(controls,status,again);section.append(form);
+      form.append(controls,status,again);inner.append(form);
       let widget, turnstile, phase='idle', attempt=0, verifyTimer;
 
       function show(state,message){
@@ -124,7 +125,7 @@
         try{
           turnstile=await loadTurnstile();
           if(current!==attempt||phase!=='check') return;
-          widget=turnstile.render(check,{sitekey:data.sitekey,action:'thought-comment',language:lang,
+          widget=turnstile.render(check,{sitekey:data.sitekey,action:'thought-comment',language:lang,theme:'dark',size:check.clientWidth<300?'compact':'normal',
             callback:value=>void submit(value,current),
             'expired-callback':()=>checkFailed(current),'error-callback':()=>checkFailed(current)});
         }catch{checkFailed(current);}
