@@ -1,0 +1,20 @@
+---
+import IdeaCard from './IdeaCard.astro';
+import { ideaIndex } from '../../site/ideas.mjs';
+
+const { lang, picker } = Astro.props;
+const { labels, collections } = ideaIndex(lang);
+const thoughts = lang === 'uk' ? '/thoughts' : '/' + lang + '/thoughts/';
+---
+<main id="main-content" class="section-content page-ideas">
+  <Fragment set:html={picker} />
+  <div class="content-width">
+    <header class="page-head"><h1>{labels.title}</h1><p class="ideas-page-intro" hidden></p></header>
+    {collections.map(c => <section class="idea-cycle" aria-labelledby={'cycle-' + c.id}>
+      <header class="cycle-head"><h2 class="cycle-title" id={'cycle-' + c.id}>{c.title}</h2><div class="cycle-deck">{c.deck}</div></header>
+      {c.intro && <IdeaCard idea={c.intro} {lang} prologue={c.prologue} />}
+      <ol class="idea-list">{c.cards.map((idea, i) => <li><IdeaCard {idea} {lang} number={String(i + 1).padStart(2, '0')} /></li>)}</ol>
+    </section>)}
+    <p class="site-next-link site-next-end"><a href={thoughts}>{labels.thoughts}{' '}<span aria-hidden="true">→</span></a></p>
+  </div>
+</main>

@@ -1,0 +1,118 @@
+{
+  "slug": "borotba-za-neisnuvannia",
+  "anchor": "idea-2",
+  "editorKey": "idea-2",
+  "translations": {
+    "uk": {
+      "title": "Боротьба за неіснування",
+      "teaser": "Що означає перестати бути?",
+      "blurb": "Коли щось зникає, чи справді воно припиняє існувати, чи лише перестає бути тим, чим було?",
+      "marker": "2 / 7 · Ідеї",
+      "subtitle": "Що означає перестати бути?",
+      "lead": "Зникнення речі не обов’язково означає, що від неї нічого не лишилося. Може зникнути саме той порядок, завдяки якому ми впізнавали її як цю річ.",
+      "sections": [
+        {
+          "heading": "Сліди й тотожність",
+          "paragraphs": [
+            "Коли будинок розібрано, цегла не щезає. Але назвати розібрану цеглу тим самим будинком уже не можна. Залишки не дорівнюють цілому, хоча зберігають частину його історії.",
+            "Те саме питання складніше поставити до звички, стосунку чи інституції. Ім’я може залишитися, коли практика вже зникла. Буває й навпаки: назву викреслили, а правила поведінки відтворюються під іншою назвою."
+          ]
+        },
+        {
+          "heading": "Проти чого спрямована боротьба",
+          "paragraphs": [
+            "Якщо йдеться про зміну, недостатньо оголосити, що щось припинилося. Потрібно назвати умову, яка дозволяла цьому існувати в колишньому вигляді. Інакше можна прибрати ознаку, за якою ми впізнавали явище, не зачепивши того, що його підтримувало.",
+            "У цьому сенсі «неіснування» тут не є місцем, куди річ переходить. Це межа певної форми: після неї вже не можна стверджувати, що та сама річ продовжує бути."
+          ]
+        },
+        {
+          "heading": "Де провести межу",
+          "paragraphs": [
+            "Не кожна зміна руйнує тотожність. Відремонтований будинок може залишитися будинком, а інституція після зміни назви може лишитися тією самою. Питання ідеї: за якою ознакою відрізнити перетворення від припинення?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Боротьба за неіснування | Ідеї · Nyarłathøtep",
+        "description": "Зникнення речі не обов’язково означає, що від неї нічого не лишилося. Може зникнути саме той порядок, завдяки якому ми впізнавали її як цю річ.",
+        "shareTitle": "Боротьба за неіснування",
+        "shareDescription": "Зникнення речі не обов’язково означає, що від неї нічого не лишилося. Може зникнути саме той порядок, завдяки якому ми впізнавали її як цю річ.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "ru": {
+      "title": "Борьба за несуществование",
+      "teaser": "Что значит перестать быть?",
+      "blurb": "Когда что-то исчезает, действительно ли оно перестаёт существовать или лишь перестаёт быть тем, чем было?",
+      "marker": "2 / 7 · Идеи",
+      "subtitle": "Что значит перестать быть?",
+      "lead": "Исчезновение вещи не обязательно означает, что от неё ничего не осталось. Может исчезнуть именно тот порядок, благодаря которому мы узнавали её как эту вещь.",
+      "sections": [
+        {
+          "heading": "Следы и тождество",
+          "paragraphs": [
+            "Когда дом разобрали, кирпичи не исчезают. Но назвать разобранные кирпичи тем же домом уже нельзя. Остатки не равны целому, хотя сохраняют часть его истории.",
+            "Тот же вопрос сложнее поставить к привычке, отношениям или институту. Имя может остаться, когда практика уже исчезла. Бывает и наоборот: название вычеркнули, а правила поведения воспроизводятся под другим именем."
+          ]
+        },
+        {
+          "heading": "Против чего направлена борьба",
+          "paragraphs": [
+            "Если речь о переменах, недостаточно объявить, что нечто прекратилось. Нужно назвать условие, позволявшее ему существовать в прежнем виде. Иначе можно убрать признак, по которому мы узнавали явление, не затронув то, что его поддерживало.",
+            "В этом смысле «несуществование» не место, куда переходит вещь. Это граница определённой формы: за ней уже нельзя утверждать, что та же вещь продолжает быть."
+          ]
+        },
+        {
+          "heading": "Где провести границу",
+          "paragraphs": [
+            "Не всякое изменение разрушает тождество. Отремонтированный дом может остаться домом, а институт после смены названия может остаться тем же. Вопрос идеи: по какому признаку отличить преобразование от прекращения?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Борьба за несуществование | Идеи · Nyarłathøtep",
+        "description": "Исчезновение вещи не обязательно означает, что от неё ничего не осталось. Может исчезнуть именно тот порядок, благодаря которому мы узнавали её как эту вещь.",
+        "shareTitle": "Борьба за несуществование",
+        "shareDescription": "Исчезновение вещи не обязательно означает, что от неё ничего не осталось. Может исчезнуть именно тот порядок, благодаря которому мы узнавали её как эту вещь.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "en": {
+      "title": "The Struggle for Nonexistence",
+      "teaser": "What does it mean to cease to be?",
+      "blurb": "When something disappears, does it really cease to exist, or does it only cease to be what it was?",
+      "marker": "2 / 7 · Ideas",
+      "subtitle": "What does it mean to cease to be?",
+      "lead": "The disappearance of a thing does not necessarily mean that nothing remains. What may disappear is the order that let us recognize it as this particular thing.",
+      "sections": [
+        {
+          "heading": "Traces and identity",
+          "paragraphs": [
+            "When a house is taken apart, the bricks do not vanish. But those bricks are no longer the same house. The remains are not the whole, even though they preserve part of its history.",
+            "The same question is harder to ask about a habit, a relationship, or an institution. A name can remain after the practice has disappeared. The reverse also happens: the name is erased, but the rules of behavior recur under a different one."
+          ]
+        },
+        {
+          "heading": "What the struggle is directed against",
+          "paragraphs": [
+            "If the aim is change, declaring that something has ended is not enough. We must identify the condition that let it persist in its former shape. Otherwise we may erase the sign by which we recognized it without touching what sustained it.",
+            "In this sense, “nonexistence” is not a place a thing goes. It is the boundary of a particular form: beyond it, we can no longer say the same thing continues to be."
+          ]
+        },
+        {
+          "heading": "Where to draw the line",
+          "paragraphs": [
+            "Not every change destroys identity. A renovated house may remain the same house, and an institution may survive a name change unchanged. The question is what distinguishes transformation from cessation."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "The Struggle for Nonexistence | Ideas · Nyarłathøtep",
+        "description": "The disappearance of a thing does not necessarily mean that nothing remains. What may disappear is the order that let us recognize it as this particular thing.",
+        "shareTitle": "The Struggle for Nonexistence",
+        "shareDescription": "The disappearance of a thing does not necessarily mean that nothing remains. What may disappear is the order that let us recognize it as this particular thing.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    }
+  }
+}

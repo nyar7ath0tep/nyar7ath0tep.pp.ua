@@ -1,0 +1,118 @@
+{
+  "slug": "efektyvne-nerobstvo",
+  "anchor": "idea-4",
+  "editorKey": "idea-4",
+  "translations": {
+    "uk": {
+      "title": "Ефективне неробство",
+      "teaser": "Коли бездіяльність стає рішенням?",
+      "blurb": "Коли відмова діяти дає кращий результат, а коли вона лише відкладає рішення?",
+      "marker": "4 / 7 · Ідеї",
+      "subtitle": "Коли бездіяльність стає рішенням?",
+      "lead": "Не кожна дія наближає результат, а не кожна пауза є втечею. Відмінність стає яснішою, якщо запитати, що саме має змінитися, поки ми чекаємо.",
+      "sections": [
+        {
+          "heading": "Ціна зайвого втручання",
+          "paragraphs": [
+            "Уявімо команду, яка щодня змінює спосіб роботи, але не залишає жодному способу часу проявити наслідки. Кожна зміна виглядає як активність; разом вони роблять причини результату незрозумілими. Невтручання на певний час тут зберігає можливість щось дізнатися.",
+            "Це не аргумент проти дії. Якщо затримка сама завдає шкоди або закриває важливу можливість, пауза може коштувати більше, ніж помилка від втручання."
+          ]
+        },
+        {
+          "heading": "Умова, за якої чекати перестають",
+          "paragraphs": [
+            "Свідома пауза має причину й ознаку завершення. Наприклад: не переробляти процес до наступного циклу, якщо немає збою, і змінити його одразу, якщо виникає визначена проблема. Без такої ознаки легко перетворити паузу на невизначене «потім».",
+            "Можна порівняти дві ціни: що стане гіршим від передчасної дії і що стане гіршим, якщо не діяти. Іноді після такого порівняння правильним кроком є не очікування, а найменша корисна дія."
+          ]
+        },
+        {
+          "heading": "Відмінність від відкладання",
+          "paragraphs": [
+            "Ефективне неробство не виправдовує відсутності рішення. Воно ставить під сумнів інше: чи потрібне втручання саме тепер, щоб отримати бажаний результат?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Ефективне неробство | Ідеї · Nyarłathøtep",
+        "description": "Не кожна дія наближає результат, а не кожна пауза є втечею. Відмінність стає яснішою, якщо запитати, що саме має змінитися, поки ми чекаємо.",
+        "shareTitle": "Ефективне неробство",
+        "shareDescription": "Не кожна дія наближає результат, а не кожна пауза є втечею. Відмінність стає яснішою, якщо запитати, що саме має змінитися, поки ми чекаємо.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "ru": {
+      "title": "Эффективное безделье",
+      "teaser": "Когда бездействие становится решением?",
+      "blurb": "Когда отказ действовать даёт лучший результат, а когда лишь откладывает решение?",
+      "marker": "4 / 7 · Идеи",
+      "subtitle": "Когда бездействие становится решением?",
+      "lead": "Не каждое действие приближает результат, и не каждая пауза означает бегство. Разница яснее, если спросить, что именно должно измениться, пока мы ждём.",
+      "sections": [
+        {
+          "heading": "Цена лишнего вмешательства",
+          "paragraphs": [
+            "Представим команду, которая каждый день меняет способ работы, но не даёт ни одному способу времени проявить последствия. Каждое изменение выглядит как активность; вместе они делают причины результата непонятными. Временное невмешательство сохраняет возможность узнать что-то.",
+            "Это не довод против действия. Если задержка сама причиняет вред или закрывает важную возможность, пауза может стоить дороже ошибки от вмешательства."
+          ]
+        },
+        {
+          "heading": "Когда пора перестать ждать",
+          "paragraphs": [
+            "У осознанной паузы есть причина и признак завершения. Например: не менять процесс до следующего цикла, если нет сбоя, но изменить его сразу, если возникла заранее определённая проблема. Без такого признака пауза легко становится неопределённым «потом».",
+            "Можно сравнить две цены: что ухудшится из-за преждевременного действия и что ухудшится, если не действовать. Иногда после такого сравнения правильный шаг не ожидание, а минимальное полезное действие."
+          ]
+        },
+        {
+          "heading": "Отличие от откладывания",
+          "paragraphs": [
+            "Эффективное безделье не оправдывает отсутствие решения. Оно ставит под сомнение другое: нужно ли вмешиваться именно сейчас, чтобы получить желаемый результат?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Эффективное безделье | Идеи · Nyarłathøtep",
+        "description": "Не каждое действие приближает результат, и не каждая пауза означает бегство. Разница яснее, если спросить, что именно должно измениться, пока мы ждём.",
+        "shareTitle": "Эффективное безделье",
+        "shareDescription": "Не каждое действие приближает результат, и не каждая пауза означает бегство. Разница яснее, если спросить, что именно должно измениться, пока мы ждём.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "en": {
+      "title": "Effective Idleness",
+      "teaser": "When does inaction become a decision?",
+      "blurb": "When does choosing not to act lead to a better outcome, and when does it merely postpone a decision?",
+      "marker": "4 / 7 · Ideas",
+      "subtitle": "When does inaction become a decision?",
+      "lead": "Not every action brings the result closer, and not every pause is an escape. The difference becomes clearer if we ask what exactly should change while we wait.",
+      "sections": [
+        {
+          "heading": "The cost of needless intervention",
+          "paragraphs": [
+            "Imagine a team that changes how it works every day without giving any one method time to show its effects. Each change looks like activity, but taken together they obscure what caused the result. A period of nonintervention preserves the chance to learn something.",
+            "This is not an argument against action. If delay itself causes harm or closes off an important opportunity, pausing may cost more than intervening badly."
+          ]
+        },
+        {
+          "heading": "When to stop waiting",
+          "paragraphs": [
+            "A deliberate pause has a reason and an end condition. For example: leave a process alone until the next cycle unless it fails, and change it immediately if a defined problem occurs. Without such a condition, a pause easily becomes an indefinite “later.”",
+            "Compare two costs: what would get worse if we acted too soon, and what would get worse if we did nothing. Sometimes the right step after that comparison is not to wait but to take the smallest useful action."
+          ]
+        },
+        {
+          "heading": "How it differs from procrastination",
+          "paragraphs": [
+            "Effective idleness does not excuse failing to decide. It questions something different: is intervention needed right now to get the result we want?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Effective Idleness | Ideas · Nyarłathøtep",
+        "description": "Not every action brings the result closer, and not every pause is an escape. The difference becomes clearer if we ask what exactly should change while we wait.",
+        "shareTitle": "Effective Idleness",
+        "shareDescription": "Not every action brings the result closer, and not every pause is an escape. The difference becomes clearer if we ask what exactly should change while we wait.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    }
+  }
+}

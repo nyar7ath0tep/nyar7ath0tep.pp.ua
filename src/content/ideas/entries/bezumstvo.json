@@ -1,0 +1,118 @@
+{
+  "slug": "bezumstvo",
+  "anchor": "idea-7",
+  "editorKey": "idea-7",
+  "translations": {
+    "uk": {
+      "title": "Безумство",
+      "teaser": "А що, як світ простіший за розум?",
+      "blurb": "А що, як Всесвіт простіший за уявлення, якими ми намагаємося його пояснити?",
+      "marker": "7 / 7 · Ідеї",
+      "subtitle": "А що, як світ простіший за розум?",
+      "lead": "Іноді модель стає складною тому, що складним є саме явище. Іноді складність виникає в нашому способі дивитися. Як розрізнити ці випадки?",
+      "sections": [
+        {
+          "heading": "Спочатку перевірити припущення",
+          "paragraphs": [
+            "Легко додавати нові пояснення, якщо попереднє не спрацювало. Але кожне нове припущення може маскувати старе, з якого й почалася помилка. Перш ніж будувати ще один рівень, варто запитати, чи потрібна конструкції її початкова умова.",
+            "Те, що здається очевидним спостерігачеві, пов’язане з його попереднім досвідом. Це не робить спостереження марним. Це означає, що в описі варто розрізняти те, що помічено, і те, що з поміченого виведено."
+          ]
+        },
+        {
+          "heading": "Простіше не завжди правдивіше",
+          "paragraphs": [
+            "Простий опис може бути виразним і хибним. Якщо він відкидає незручні факти, його простота нічого не варта. Корисне спрощення зберігає істотне: ті самі спостереження можна пояснити, роблячи менше неперевірених припущень.",
+            "Тому питання не в тому, як укоротити формулювання. Треба знайти пояснення, яке не лише коротше, а й дає зрозуміти, де саме воно могло б виявитися неправильним."
+          ]
+        },
+        {
+          "heading": "Що називає заголовок",
+          "paragraphs": [
+            "«Безумство» тут не медичний термін. Це назва для підозри: можливо, розум часом описує власну складність, приймаючи її за властивість світу. Лише зіставлення з тим, що він мав пояснити, дає цій підозрі вагу."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Безумство | Ідеї · Nyarłathøtep",
+        "description": "Іноді модель стає складною тому, що складним є саме явище. Іноді складність виникає в нашому способі дивитися. Як розрізнити ці випадки?",
+        "shareTitle": "Безумство",
+        "shareDescription": "Іноді модель стає складною тому, що складним є саме явище. Іноді складність виникає в нашому способі дивитися. Як розрізнити ці випадки?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "ru": {
+      "title": "Безумие",
+      "teaser": "А что, если мир проще разума?",
+      "blurb": "А что, если Вселенная проще представлений, которыми мы пытаемся её объяснить?",
+      "marker": "7 / 7 · Идеи",
+      "subtitle": "Что, если мир проще разума?",
+      "lead": "Иногда модель усложняется потому, что сложно само явление. Иногда сложность возникает в нашем способе смотреть. Как различить эти случаи?",
+      "sections": [
+        {
+          "heading": "Сначала проверить предположения",
+          "paragraphs": [
+            "Легко добавлять новые объяснения, если прежнее не сработало. Но каждое новое предположение может скрывать старое, с которого и началась ошибка. Прежде чем строить ещё один уровень, стоит спросить, нужна ли конструкции её исходная предпосылка.",
+            "То, что кажется наблюдателю очевидным, связано с его прошлым опытом. Это не делает наблюдение бесполезным. Это значит, что в описании стоит различать замеченное и выводы из него."
+          ]
+        },
+        {
+          "heading": "Проще не всегда значит правдивее",
+          "paragraphs": [
+            "Простое описание может быть ясным и ошибочным. Если оно отбрасывает неудобные факты, его простота ничего не стоит. Полезное упрощение сохраняет существенное: те же наблюдения объясняются меньшим числом непроверенных предположений.",
+            "Поэтому дело не в том, чтобы укоротить формулировку. Нужно объяснение, которое не только короче, но и показывает, в чём именно оно могло бы оказаться неверным."
+          ]
+        },
+        {
+          "heading": "Что означает заголовок",
+          "paragraphs": [
+            "«Безумие» здесь не медицинский термин. Это название для подозрения: возможно, разум порой описывает собственную сложность, принимая её за свойство мира. Вес этому подозрению даёт только сопоставление с тем, что разум должен был объяснить."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Безумие | Идеи · Nyarłathøtep",
+        "description": "Иногда модель усложняется потому, что сложно само явление. Иногда сложность возникает в нашем способе смотреть. Как различить эти случаи?",
+        "shareTitle": "Безумие",
+        "shareDescription": "Иногда модель усложняется потому, что сложно само явление. Иногда сложность возникает в нашем способе смотреть. Как различить эти случаи?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "en": {
+      "title": "Madness",
+      "teaser": "What if the world is simpler than the mind?",
+      "blurb": "What if the universe is simpler than the ideas we use to explain it?",
+      "marker": "7 / 7 · Ideas",
+      "subtitle": "What if the world is simpler than the mind?",
+      "lead": "Sometimes a model becomes complex because the phenomenon itself is complex. Sometimes the complexity comes from how we look at it. How can we tell the difference?",
+      "sections": [
+        {
+          "heading": "Check the assumptions first",
+          "paragraphs": [
+            "It is easy to add explanations when the previous one fails. But each new assumption may conceal the old one that caused the error. Before adding another layer, ask whether the construction needs its original premise.",
+            "What seems obvious to an observer is shaped by past experience. That does not make the observation useless. It means the account should distinguish what was noticed from what was inferred."
+          ]
+        },
+        {
+          "heading": "Simpler is not always truer",
+          "paragraphs": [
+            "A simple account can be clear and wrong. If it discards inconvenient facts, its simplicity is worth nothing. A useful simplification keeps what matters: it explains the same observations with fewer untested assumptions.",
+            "So the point is not to shorten the wording. We need an explanation that is not only shorter but also shows where exactly it could turn out to be wrong."
+          ]
+        },
+        {
+          "heading": "What the title refers to",
+          "paragraphs": [
+            "“Madness” is not a medical term here. It names a suspicion: perhaps the mind sometimes describes its own complexity and mistakes it for a property of the world. That suspicion carries weight only when tested against what the mind was meant to explain."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Madness | Ideas · Nyarłathøtep",
+        "description": "Sometimes a model becomes complex because the phenomenon itself is complex. Sometimes the complexity comes from how we look at it. How can we tell the difference?",
+        "shareTitle": "Madness",
+        "shareDescription": "Sometimes a model becomes complex because the phenomenon itself is complex. Sometimes the complexity comes from how we look at it. How can we tell the difference?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    }
+  }
+}

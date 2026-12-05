@@ -1,0 +1,118 @@
+{
+  "slug": "nikhto-velykyi",
+  "anchor": "idea-5",
+  "editorKey": "idea-5",
+  "translations": {
+    "uk": {
+      "title": "Ніхто Великий",
+      "teaser": "Що лишається від величі без імені?",
+      "blurb": "Що лишається від величі, якщо прибрати ім’я, статус і чужу оцінку?",
+      "marker": "5 / 7 · Ідеї",
+      "subtitle": "Що лишається від величі без імені?",
+      "lead": "Питання не в тому, чи варто відмовлятися від імені. Воно в тому, яка частина нашого судження про велич стосується вчинку, а яка — репутації того, хто його здійснив.",
+      "sections": [
+        {
+          "heading": "Уявний дослід",
+          "paragraphs": [
+            "Прочитай дві однакові думки. Під однією стоїть відоме ім’я, під іншою — нічого. Якщо вони здаються різними за силою, можна спробувати відокремити аргумент від довіри, яку приносить ім’я.",
+            "Довіра має сенс: досвід чи фах автора іноді важливі для оцінки. Але буває, що ім’я завершує оцінювання ще до того, як ми прочитали саму думку."
+          ]
+        },
+        {
+          "heading": "Велич як наслідок",
+          "paragraphs": [
+            "Гідний вчинок може мати наслідки, навіть коли ніхто не знає, хто його здійснив. І навпаки, гучне ім’я може пережити дію, за яку його запам’ятали. Якщо звести велич до того, наскільки людину помітили, ці випадки не відрізниш.",
+            "Ідея пропонує відняти ім’я, статус і захоплення, а потім подивитися, що саме залишилося: зроблена річ, інша можливість для людей, думка, яку можна застосувати без посилання на автора."
+          ]
+        },
+        {
+          "heading": "Чого це не скасовує",
+          "paragraphs": [
+            "Безіменність не є чеснотою сама по собі, а визнання не знецінює зробленого. Уявне віднімання потрібне як перевірка: чи є під репутацією щось, що має вагу незалежно від неї?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Ніхто Великий | Ідеї · Nyarłathøtep",
+        "description": "Питання не в тому, чи варто відмовлятися від імені. Воно в тому, яка частина нашого судження про велич стосується вчинку, а яка — репутації того, хто його здійснив.",
+        "shareTitle": "Ніхто Великий",
+        "shareDescription": "Питання не в тому, чи варто відмовлятися від імені. Воно в тому, яка частина нашого судження про велич стосується вчинку, а яка — репутації того, хто його здійснив.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "ru": {
+      "title": "Никто Великий",
+      "teaser": "Что остаётся от величия без имени?",
+      "blurb": "Что остаётся от величия, если убрать имя, статус и чужую оценку?",
+      "marker": "5 / 7 · Идеи",
+      "subtitle": "Что остаётся от величия без имени?",
+      "lead": "Вопрос не в том, стоит ли отказываться от имени. Вопрос в том, какая часть нашего суждения о величии относится к поступку, а какая — к репутации того, кто его совершил.",
+      "sections": [
+        {
+          "heading": "Мысленный эксперимент",
+          "paragraphs": [
+            "Прочитай две одинаковые мысли. Под одной стоит известное имя, под другой — ничего. Если их сила кажется разной, попробуй отделить аргумент от доверия, которое приносит имя.",
+            "Доверие имеет смысл: опыт или компетентность автора иногда важны для оценки. Но бывает, что имя завершает оценку ещё до того, как мы прочитали саму мысль."
+          ]
+        },
+        {
+          "heading": "Величие как следствие",
+          "paragraphs": [
+            "Достойный поступок может иметь последствия, даже если никто не знает, кто его совершил. И наоборот, громкое имя может пережить поступок, за который его запомнили. Если свести величие к тому, насколько человека заметили, эти случаи не различить.",
+            "Идея предлагает вычесть имя, статус и восхищение, а затем посмотреть, что осталось: сделанная вещь, новая возможность для людей или мысль, которую можно применить без ссылки на автора."
+          ]
+        },
+        {
+          "heading": "Чего это не отменяет",
+          "paragraphs": [
+            "Безымянность сама по себе не добродетель, а признание не обесценивает сделанное. Мысленное вычитание служит проверкой: есть ли за репутацией что-то, имеющее вес независимо от неё?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Никто Великий | Идеи · Nyarłathøtep",
+        "description": "Вопрос не в том, стоит ли отказываться от имени. Вопрос в том, какая часть нашего суждения о величии относится к поступку, а какая — к репутации того, кто его совершил.",
+        "shareTitle": "Никто Великий",
+        "shareDescription": "Вопрос не в том, стоит ли отказываться от имени. Вопрос в том, какая часть нашего суждения о величии относится к поступку, а какая — к репутации того, кто его совершил.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "en": {
+      "title": "Nobody the Great",
+      "teaser": "What remains of greatness without a name?",
+      "blurb": "What is left of greatness if you take away name, status, and the judgment of others?",
+      "marker": "5 / 7 · Ideas",
+      "subtitle": "What remains of greatness without a name?",
+      "lead": "The question is not whether to renounce a name. It is how much of our judgment about greatness concerns the act, and how much concerns the reputation of the person who did it.",
+      "sections": [
+        {
+          "heading": "A thought experiment",
+          "paragraphs": [
+            "Read two identical ideas. Put a famous name under one and nothing under the other. If they seem to differ in force, try separating the argument from the trust the name brings.",
+            "Trust has a point: an author’s experience or expertise sometimes matters to the assessment. But a name can settle the judgment before we have even read the idea."
+          ]
+        },
+        {
+          "heading": "Greatness as a consequence",
+          "paragraphs": [
+            "A worthwhile act can have consequences even if nobody knows who performed it. Conversely, a famous name can outlast the act it was remembered for. If greatness comes down to how much someone was noticed, these cases become indistinguishable.",
+            "The idea is to subtract the name, status, and admiration, then see what remains: something made, a new possibility for others, or a thought that can be used without invoking its author."
+          ]
+        },
+        {
+          "heading": "What this does not rule out",
+          "paragraphs": [
+            "Namelessness is not a virtue in itself, and recognition does not diminish the work. This act of subtraction is a test: is there something behind the reputation that carries weight independently of it?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Nobody the Great | Ideas · Nyarłathøtep",
+        "description": "The question is not whether to renounce a name. It is how much of our judgment about greatness concerns the act, and how much concerns the reputation of the person who did it.",
+        "shareTitle": "Nobody the Great",
+        "shareDescription": "The question is not whether to renounce a name. It is how much of our judgment about greatness concerns the act, and how much concerns the reputation of the person who did it.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    }
+  }
+}

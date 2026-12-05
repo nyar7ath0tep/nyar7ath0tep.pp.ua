@@ -6,7 +6,7 @@ const { lang, home, head, after, relativeNav, active } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
-<head><Fragment set:html={head} /></head>
+<head>{head && <Fragment set:html={head} />}<slot name="head" /></head>
 <body>
   <div class="site-shell">
     <SiteHeader {lang} {home} {relativeNav} {active} />

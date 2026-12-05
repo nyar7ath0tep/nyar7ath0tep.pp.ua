@@ -1,0 +1,54 @@
+{
+  "interface": {
+    "uk": {
+      "title": "Ідеї",
+      "thoughts": "Від ідей до есе й нотаток: «Думки»",
+      "breadcrumb": "Усі ідеї",
+      "pagination": "Навігація між ідеями"
+    },
+    "ru": {
+      "title": "Идеи",
+      "thoughts": "От идей к эссе и заметкам: «Мысли»",
+      "breadcrumb": "Все идеи",
+      "pagination": "Навигация между идеями"
+    },
+    "en": {
+      "title": "Ideas",
+      "thoughts": "From ideas to essays and notes: Thoughts",
+      "breadcrumb": "All ideas",
+      "pagination": "Navigate between ideas"
+    }
+  },
+  "collections": [
+    {
+      "id": "senseless-seven",
+      "labels": {
+        "uk": {
+          "title": "Без Глузда Сімка",
+          "deck": "Сім ідей, які ставлять під сумнів те, що здається очевидним.",
+          "prologue": "Пролог"
+        },
+        "ru": {
+          "title": "Бессмысленная семёрка",
+          "deck": "Семь идей, которые ставят под сомнение то, что кажется очевидным.",
+          "prologue": "Пролог"
+        },
+        "en": {
+          "title": "The Senseless Seven",
+          "deck": "Seven ideas that question what seems obvious.",
+          "prologue": "Prologue"
+        }
+      },
+      "entries": [
+        "kraplia-nedoskonalosti",
+        "borotba-za-neisnuvannia",
+        "piata-syla-vsesvitu",
+        "efektyvne-nerobstvo",
+        "nikhto-velykyi",
+        "kinets-svitu",
+        "bezumstvo"
+      ],
+      "prologue": "teoriia-nichoho"
+    }
+  ]
+}

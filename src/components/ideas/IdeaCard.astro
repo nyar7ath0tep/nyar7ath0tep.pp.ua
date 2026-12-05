@@ -1,0 +1,6 @@
+---
+import { ideaArticleLink } from '../../site/idea-paths.mjs';
+
+const { idea, lang, number, prologue } = Astro.props;
+---
+<details class={prologue ? 'origin' : undefined} id={idea.anchor}><summary>{number && <span class="entry-number">{number}</span>}<span>{prologue && <span class="cycle-prologue-label">{prologue}</span>}<a class="idea-longread-link" href={ideaArticleLink(idea.slug, lang)}><strong>{idea.title}</strong></a><small>{idea.teaser}</small></span><span class="expand" aria-hidden="true">+</span></summary><p>{idea.blurb}</p></details>

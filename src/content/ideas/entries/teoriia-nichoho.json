@@ -1,0 +1,124 @@
+{
+  "slug": "teoriia-nichoho",
+  "anchor": "idea-0",
+  "editorKey": "idea-0",
+  "translations": {
+    "uk": {
+      "title": "Теорія Нічого",
+      "teaser": "Небуття немає. Початок теорії й усього, що вона пояснює.",
+      "blurb": "Небуття немає. Якщо теорія претендує пояснити все, вона має виходити з того ж начала, з якого походить усе, що вона пояснює. Один із її методів: з’ясувати, без чого річ перестає бути собою. Наприклад, об’єкт без протонів не є атомом.",
+      "marker": "0 · Вихідна теза",
+      "subtitle": "Небуття немає",
+      "lead": "Теорія всього мала б починатися з того самого начала, з якого походить усе, що вона намагається пояснити. Це вимога до початку теорії, а не обіцянка, що одного речення вистачить для пояснення світу.",
+      "question": "Що може змінитися, а що має залишитися, щоб річ не перестала бути собою?",
+      "sections": [
+        {
+          "heading": "Не порожнеча",
+          "paragraphs": [
+            "«Небуття немає» не означає, що десь існує особливий предмет на ім’я Ніщо. Коли ми кажемо «нічого немає в кімнаті», зазвичай маємо на увазі відсутність того, що шукали, а не відсутність кімнати, простору чи самого спостереження. Абсолютне небуття не варто уявляти порожнім місцем: місце вже було б чимось.",
+            "Тут важливо не зробити з заперечення причину, яка нібито щось створила. Ідея починається з іншого питання: які можливості лишаються, коли те, чого не може бути, виключено?"
+          ]
+        },
+        {
+          "heading": "Визначати через неможливе",
+          "paragraphs": [
+            "Річ можна описувати переліком властивостей. Можна запитати інакше: без чого вона перестає бути собою? Для атома показовий приклад — ядро без протонів не є ядром атома жодного хімічного елемента. Спосіб відокремити атом від неатома не вичерпує його фізики, але дає необхідну межу.",
+            "Цей прийом корисний там, де перелік усіх допустимих варіантів був би довгим. Проте необхідна умова не обов’язково достатня: з того, що без певної ознаки річ неможлива, не випливає, що самої ознаки досить."
+          ]
+        },
+        {
+          "heading": "Від тези до теорії",
+          "paragraphs": [
+            "Фраза про небуття задає онтологічний початок. Визначення через неможливе задає метод роботи. Це різні твердження, і перше не доводить другого саме по собі. Відкрите завдання — показати, чи можна з такого початку послідовно вивести щось більше, ніж загальний спосіб ставити питання."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Теорія Нічого | Ідеї · Nyarłathøtep",
+        "description": "Теорія всього мала б починатися з того самого начала, з якого походить усе, що вона намагається пояснити. Це вимога до початку теорії, а не обіцянка, що одного речення…",
+        "shareTitle": "Теорія Нічого",
+        "shareDescription": "Що означає «небуття немає» і чому інколи простіше зрозуміти річ, почавши з того, чим вона не може бути.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/share/teoriia-nichoho.jpg",
+        "shareAlt": "Знак порожньої множини на темному тлі, обкладинка «Теорії Нічого»."
+      }
+    },
+    "ru": {
+      "title": "Теория Ничего",
+      "teaser": "Небытия нет. Начало теории и всего, что она объясняет.",
+      "blurb": "Небытия нет. Если теория претендует на объяснение всего, она должна исходить из того же начала, из которого происходит всё, что она объясняет. Один из её методов: выяснить, без чего вещь перестаёт быть собой. Например, объект без протонов не является атомом.",
+      "marker": "0 · Исходный тезис",
+      "subtitle": "Небытия нет",
+      "lead": "Теория всего должна начинаться с того же начала, из которого происходит всё, что она пытается объяснить. Это требование к началу теории, а не обещание, что одного предложения хватит для объяснения мира.",
+      "question": "Что может измениться, а что должно остаться, чтобы вещь не перестала быть собой?",
+      "sections": [
+        {
+          "heading": "Не пустота",
+          "paragraphs": [
+            "«Небытия нет» не означает, что где-то существует особый предмет по имени Ничто. Когда мы говорим «в комнате ничего нет», обычно имеем в виду отсутствие того, что искали, а не отсутствие комнаты, пространства или самого наблюдения. Абсолютное небытие не стоит представлять пустым местом: место уже было бы чем-то.",
+            "Здесь важно не превращать отрицание в причину, которая якобы что-то создала. Идея начинается с другого вопроса: какие возможности остаются, когда исключено то, чего не может быть?"
+          ]
+        },
+        {
+          "heading": "Определять через невозможное",
+          "paragraphs": [
+            "Вещь можно описать перечнем свойств. Можно спросить иначе: без чего она перестаёт быть собой? Для атома показателен такой пример: ядро без протонов не является ядром атома ни одного химического элемента. Способ отличить атом от неатома не исчерпывает его физику, но задаёт необходимую границу.",
+            "Этот приём полезен там, где перечень всех допустимых вариантов был бы длинным. Однако необходимое условие не обязательно достаточно: из того, что без определённого признака вещь невозможна, не следует, что самого признака достаточно."
+          ]
+        },
+        {
+          "heading": "От тезиса к теории",
+          "paragraphs": [
+            "Фраза о небытии задаёт онтологическое начало. Определение через невозможное задаёт метод работы. Это разные утверждения, и первое само по себе не доказывает второго. Открытая задача: показать, можно ли из такого начала последовательно вывести нечто большее, чем общий способ задавать вопросы."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Теория Ничего | Идеи · Nyarłathøtep",
+        "description": "Теория всего должна начинаться с того же начала, из которого происходит всё, что она пытается объяснить. Это требование к началу теории…",
+        "shareTitle": "Теория Ничего",
+        "shareDescription": "Что означает «небытия нет» и почему иногда проще понять вещь, начав с того, чем она не может быть.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/share/teoriia-nichoho.jpg",
+        "shareAlt": "Знак пустого множества на тёмном фоне, обложка «Теории Ничего»."
+      }
+    },
+    "en": {
+      "title": "Theory of Nothing",
+      "teaser": "There is no nonbeing. The starting point of the theory and of everything it explains.",
+      "blurb": "There is no nonbeing. If a theory claims to explain everything, it must begin where everything it explains begins. One of its methods is to ask what a thing cannot do without and still be itself. An object without protons, for instance, is not an atom.",
+      "marker": "0 · Starting thesis",
+      "subtitle": "There is no nonbeing",
+      "lead": "A theory of everything should begin where everything it seeks to explain begins. This is a requirement for the theory’s starting point, not a promise that one sentence can explain the world.",
+      "question": "What can change, and what must remain, for a thing to still be itself?",
+      "sections": [
+        {
+          "heading": "Not emptiness",
+          "paragraphs": [
+            "“There is no nonbeing” does not mean that somewhere there is a special object called Nothing. When we say “there’s nothing in the room,” we usually mean that what we were looking for is absent, not that the room, space, or the act of observing is absent. Absolute nonbeing should not be pictured as an empty place: a place would already be something.",
+            "The point is not to turn a negation into a cause that supposedly created something. The idea starts with a different question: what possibilities remain once we rule out what cannot be?"
+          ]
+        },
+        {
+          "heading": "Defining through impossibility",
+          "paragraphs": [
+            "You can describe a thing by listing its properties. Or you can ask what it cannot do without and still be itself. An atom is a useful example: a nucleus without protons is not the nucleus of an atom of any chemical element. This distinction does not exhaust the physics of atoms, but it draws a necessary boundary.",
+            "This approach is useful when a list of all the admissible cases would be long. But a necessary condition is not always sufficient: the fact that something cannot exist without a feature does not mean that feature is enough on its own."
+          ]
+        },
+        {
+          "heading": "From thesis to theory",
+          "paragraphs": [
+            "The statement about nonbeing gives us an ontological starting point. Defining through impossibility gives us a method. These are different claims, and the first does not by itself prove the second. The open task is to show whether this starting point can yield anything more than a general way of asking questions."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Theory of Nothing | Ideas · Nyarłathøtep",
+        "description": "A theory of everything should begin where everything it seeks to explain begins. This is a requirement for the theory’s starting point…",
+        "shareTitle": "Theory of Nothing",
+        "shareDescription": "What “there is no nonbeing” means and why it can be easier to understand something by starting with what it cannot be.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/share/teoriia-nichoho.jpg",
+        "shareAlt": "The empty-set symbol on a dark background, cover for the Theory of Nothing."
+      }
+    }
+  }
+}

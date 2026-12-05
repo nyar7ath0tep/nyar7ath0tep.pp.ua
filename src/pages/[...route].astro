@@ -2,9 +2,13 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import routes from '../site/routes.json';
 import pickers from '../site/language-switchers.json';
+import { ideaRoutes, ideaEssay } from '../site/ideas.mjs';
+import IdeasIndex from '../components/ideas/IdeasIndex.astro';
+import IdeaEssay from '../components/ideas/IdeaEssay.astro';
+import IdeaHead from '../components/ideas/IdeaHead.astro';
 
 export function getStaticPaths() {
-  return Object.entries(routes).flatMap(([page, translations]) =>
+  return Object.entries({ ...routes, ...ideaRoutes }).flatMap(([page, translations]) =>
     Object.entries(translations).map(([lang, config]) => ({
       params: { route: [lang === 'uk' ? '' : lang, page].filter(Boolean).join('/') || undefined },
       props: { lang, page, config },
@@ -22,11 +26,14 @@ const home = page === '';
 const get = (part) => files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
 const head = get('head');
 const after = get('after');
-let index = 0;
+let pickerIndex = 0;
 const picker = pickers[`${lang}-${home ? 'home' : 'page'}`]
-  .replaceAll('__URL__', () => config.links[index++]);
-const main = get('main').replace('<!--language-switcher-->', () => picker);
+  .replaceAll('__URL__', () => config.links[pickerIndex++]);
+const index = page === 'ideas';
+const essay = page.startsWith('ideas/') ? ideaEssay(page.slice('ideas/'.length), lang) : undefined;
+const main = !(index || essay) ? get('main').replace('<!--language-switcher-->', () => picker) : undefined;
 ---
 <SiteLayout {lang} {home} {head} {after} relativeNav={config.relativeNav} active={config.active}>
-  <Fragment set:html={main} />
+  <Fragment slot="head">{essay && <IdeaHead idea={essay} {lang} />}</Fragment>
+  {index ? <IdeasIndex {lang} {picker} /> : essay ? <IdeaEssay idea={essay} {lang} {picker} /> : <Fragment set:html={main} />}
 </SiteLayout>

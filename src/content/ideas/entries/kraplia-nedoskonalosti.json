@@ -1,0 +1,118 @@
+{
+  "slug": "kraplia-nedoskonalosti",
+  "anchor": "idea-1",
+  "editorKey": "idea-1",
+  "translations": {
+    "uk": {
+      "title": "Крапля недосконалості",
+      "teaser": "Як кривизна задає міру.",
+      "blurb": "А що, як кривизна не порушує готовий порядок, а задає, що в ньому вважати рівним? Це філософська гіпотеза про гіперсиметрію: те, що на одному рівні виглядає як відхилення, на іншому може визначати саму симетрію.",
+      "marker": "1 / 7 · Ідеї",
+      "subtitle": "Коли кривизна задає міру",
+      "lead": "Можливо, відхилення не завжди псує готовий порядок. Іноді воно дає точку відліку, відносно якої порядок уперше стає помітним.",
+      "sections": [
+        {
+          "heading": "Що вважати рівним",
+          "paragraphs": [
+            "Проведи на папері дві лінії. Якщо міряти відстань між ними, виявиться, що їхня форма має відношення одна до одної. Але зміни спосіб вимірювання, і те саме відношення може описуватися інакше. Отже, оцінка «рівне чи криве» потребує не лише об’єкта, а й правила порівняння.",
+            "Ідея гіперсиметрії ставить це правило на передній план. Те, що на одному рівні є порушенням симетрії, на іншому може бути частиною умови, яка визначає саму симетрію."
+          ]
+        },
+        {
+          "heading": "Коли дефект стає орієнтиром",
+          "paragraphs": [
+            "Уявімо візерунок із багатьох однакових фігур. Без мітки важко описати, з якої саме фігури почати відлік. Одна відмінна фігура порушує повтор, але дає початок координат. Вона не зробила візерунок симетричнішим; вона змінила те, які відношення в ньому можна назвати однозначно.",
+            "Це аналогія, а не доказ. Її цінність у тому, що можна відрізнити випадковий дефект від відмінності, без якої певне правило не формулюється."
+          ]
+        },
+        {
+          "heading": "Що треба показати",
+          "paragraphs": [
+            "Для строгого викладу знадобляться принаймні два рівні опису: на першому щось відхиляється від правила, на другому можна точно вказати, як це відхилення задає правило. Інакше «гіперсиметрія» лишається метафорою, а не властивістю, яку можна перевірити."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Крапля недосконалості | Ідеї · Nyarłathøtep",
+        "description": "Можливо, відхилення не завжди псує готовий порядок. Іноді воно дає точку відліку, відносно якої порядок уперше стає помітним.",
+        "shareTitle": "Крапля недосконалості",
+        "shareDescription": "Можливо, відхилення не завжди псує готовий порядок. Іноді воно дає точку відліку, відносно якої порядок уперше стає помітним.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "ru": {
+      "title": "Капля несовершенства",
+      "teaser": "Как кривизна задаёт меру.",
+      "blurb": "А что, если кривизна не нарушает готовый порядок, а задаёт, что в нём считать ровным? Это философская гипотеза о гиперсимметрии: то, что на одном уровне выглядит как отклонение, на другом может определять саму симметрию.",
+      "marker": "1 / 7 · Идеи",
+      "subtitle": "Когда кривизна задаёт меру",
+      "lead": "Возможно, отклонение не всегда портит готовый порядок. Иногда оно даёт точку отсчёта, относительно которой порядок впервые становится заметным.",
+      "sections": [
+        {
+          "heading": "Что считать ровным",
+          "paragraphs": [
+            "Проведи на бумаге две линии. Если измерять расстояние между ними, окажется, что их формы связаны друг с другом. Но измени способ измерения, и то же отношение может описываться иначе. Значит, оценка «ровное или кривое» требует не только объекта, но и правила сравнения.",
+            "Идея гиперсимметрии выводит это правило на первый план. То, что на одном уровне нарушает симметрию, на другом может быть частью условия, которое определяет саму симметрию."
+          ]
+        },
+        {
+          "heading": "Когда дефект становится ориентиром",
+          "paragraphs": [
+            "Представим узор из множества одинаковых фигур. Без метки трудно объяснить, с какой фигуры начать отсчёт. Одна отличающаяся фигура нарушает повтор, но задаёт начало координат. Она не сделала узор симметричнее; она изменила то, какие отношения можно назвать в нём однозначно.",
+            "Это аналогия, а не доказательство. Она позволяет отличить случайный дефект от различия, без которого определённое правило нельзя сформулировать."
+          ]
+        },
+        {
+          "heading": "Что нужно показать",
+          "paragraphs": [
+            "Для строгого изложения нужны как минимум два уровня описания: на первом что-то отклоняется от правила, на втором можно точно указать, как отклонение задаёт это правило. Иначе «гиперсимметрия» остаётся метафорой, а не проверяемым свойством."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Капля несовершенства | Идеи · Nyarłathøtep",
+        "description": "Возможно, отклонение не всегда портит готовый порядок. Иногда оно даёт точку отсчёта, относительно которой порядок впервые становится заметным.",
+        "shareTitle": "Капля несовершенства",
+        "shareDescription": "Возможно, отклонение не всегда портит готовый порядок. Иногда оно даёт точку отсчёта, относительно которой порядок впервые становится заметным.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "en": {
+      "title": "A Drop of Imperfection",
+      "teaser": "How curvature sets the measure.",
+      "blurb": "What if curvature doesn’t disrupt a pre-existing order, but determines what counts as straight within it? This is a philosophical hypothesis about hypersymmetry: what looks like a deviation at one level may define symmetry at another.",
+      "marker": "1 / 7 · Ideas",
+      "subtitle": "When curvature sets the measure",
+      "lead": "Perhaps a deviation does not always spoil an existing order. Sometimes it supplies a point of reference against which the order first becomes visible.",
+      "sections": [
+        {
+          "heading": "What counts as straight",
+          "paragraphs": [
+            "Draw two lines on paper. Measure the distance between them and you find their shapes are related. Change how you measure and the same relation may be described differently. Judging what is straight or curved therefore requires not just the object but a rule for comparison.",
+            "Hypersymmetry puts that rule in the foreground. What breaks symmetry at one level may be part of the condition that defines symmetry at another."
+          ]
+        },
+        {
+          "heading": "When a defect becomes a reference point",
+          "paragraphs": [
+            "Imagine a pattern of identical figures. Without a mark it is hard to say which figure to count from. A single different figure breaks the repetition but provides an origin. It does not make the pattern more symmetrical; it changes which relations can be specified unambiguously.",
+            "This is an analogy, not a proof. It lets us distinguish an accidental defect from a difference without which a particular rule cannot be stated."
+          ]
+        },
+        {
+          "heading": "What needs to be shown",
+          "paragraphs": [
+            "A rigorous account needs at least two levels of description: one where something departs from a rule, and another where we can specify how that departure sets the rule. Otherwise “hypersymmetry” remains a metaphor rather than a testable property."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "A Drop of Imperfection | Ideas · Nyarłathøtep",
+        "description": "Perhaps a deviation does not always spoil an existing order. Sometimes it supplies a point of reference against which the order first becomes visible.",
+        "shareTitle": "A Drop of Imperfection",
+        "shareDescription": "Perhaps a deviation does not always spoil an existing order. Sometimes it supplies a point of reference against which the order first becomes visible.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+---
+import { ideaArticleLink, ideaLanguages, ideaPath } from '../../site/idea-paths.mjs';
+import css from '../../site/idea-essay.css?raw';
+
+const { idea, lang } = Astro.props;
+const { seo, slug, editorKey } = idea;
+const origin = Astro.site.origin;
+const canonical = origin + ideaPath(slug, lang);
+const detailedShare = Boolean(seo.shareAlt);
+const cardUrl = detailedShare ? canonical : origin + ideaArticleLink(slug, lang);
+const socialLocale = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_GB' }[lang];
+const styles = '\n' + (idea.question ? css.replace('.idea-essay .essay-section{', '.idea-essay .essay-question{margin:.75rem 0 0;color:#e8cefa;line-height:1.55}\n.idea-essay .essay-section{') : css);
+const editorVersion = editorKey === 'idea-0' ? 'locale-editor1' : 'editor1';
+---
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910"><meta name="description" content={seo.description}>
+<title>{seo.title}</title><link rel="canonical" href={canonical}>
+{ideaLanguages.map(target => <link rel="alternate" hreflang={target} href={origin + ideaPath(slug, target)} />)}
+<link rel="alternate" hreflang="x-default" href={origin + ideaPath(slug, 'uk')}>
+<meta property="og:type" content="article">
+<meta property="og:title" content={seo.shareTitle}>
+<meta property="og:description" content={seo.shareDescription}>
+<meta property="og:url" content={cardUrl}>
+{detailedShare && <Fragment><meta property="og:site_name" content="Nyarłathøtep"><meta property="og:locale" content={socialLocale}></Fragment>}
+<meta property="og:image" content={seo.shareImage}>
+{detailedShare && <Fragment>
+  <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content={seo.shareAlt}>
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={seo.shareTitle}><meta name="twitter:description" content={seo.shareDescription}><meta name="twitter:image" content={seo.shareImage}><meta name="twitter:image:alt" content={seo.shareAlt}>
+</Fragment>}
+<link rel="icon" href="/assets/images/logo.png" type="image/png"><link rel="stylesheet" href="/assets/css/style.css?v=page-language-picker2"><link rel="stylesheet" href="/assets/css/sections.css">
+<script is:inline defer src="/assets/js/navigation.js?v=page-language-picker2"></script>
+<style is:inline set:html={styles}></style>
+<script is:inline defer src={'/assets/js/idea-essay-content.js?v=' + editorVersion}></script>
+<style is:inline>.idea-essay [hidden]{display:none!important}.idea-essay :is(.essay-lead,.essay-section p){white-space:pre-line}</style>
