@@ -6,8 +6,7 @@
     "node": ">=22.23.4"
   },
   "dependencies": {
-    "astro": "7.4.14",
-    "tinymce": "8.11.1"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "parse5": "8.1.1",
@@ -15,7 +14,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/preserve-urls.mjs && node scripts/check-ideas.mjs && node scripts/build-gutenberg-assets.mjs && node scripts/build-gutenberg-v3.mjs && node scripts/build-tinymce-lab-assets.mjs",
+    "build": "astro build && node scripts/preserve-urls.mjs && node scripts/check-ideas.mjs",
     "preview": "astro preview"
   }
 }
