@@ -133,7 +133,14 @@
 /* Networks wrap naturally; contact channels keep their own row. */
 #social-links {
     width: min(100%, 660px);
-    margin: 12px auto;
+    --card-network-spacing: clamp(18px, 3vw, 28px);
+    margin: var(--card-network-spacing) auto;
+}
+#social-links + #practice {
+    padding-block-start: 0;
+}
+#social-links + #practice .services {
+    margin-block-start: 0;
 }
 #social-links .card-network-row {
     display: flex;
