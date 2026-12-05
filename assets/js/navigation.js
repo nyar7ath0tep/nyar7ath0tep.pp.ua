@@ -88,7 +88,7 @@ const cardInterface = {
   const nav=document.getElementById('main-navigation');
   if(!nav||location.protocol!=='https:')return;
   const keys=new Set(['activity','persona','ideas','practice','thoughts','quotes','contacts','support']);
-  const localizedSections = new Set(["persona","contacts","support","practice","ideas","quotes"]);
+  const localizedSections = new Set(["persona","contacts","support","practice","ideas","quotes","activity","thoughts","topics"]);
   const localePrefix = cardLanguage==='ru'||cardLanguage==='en'?'/'+cardLanguage:'';
   const targetPath = path => localePrefix && path.startsWith(localePrefix+'/') ? path.slice(localePrefix.length) : path;
   const menuHref = u => {
@@ -327,11 +327,32 @@ const cardInterface = {
     }
   });
 })();
+
 ;(() => {
-  const main = document.querySelector('.site-shell > main');
-  if (!main || main.querySelector(':scope > .card-language-switcher')) return;
-  // Dynamic public pages use the same markup as the static site shell.
-  const previous = main.parentElement.querySelector(':scope > .card-language-switcher');
-  if (previous) main.prepend(previous);
-  else main.insertAdjacentHTML('afterbegin', "<nav class=\"card-language-switcher\" aria-label=\"Мовні версії візитки\">\n                <a href=\"/\" lang=\"uk\" hreflang=\"uk\" aria-label=\"Українська\" title=\"Візитка українською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#005bbb\" d=\"M0 0h30v20H0z\"/><path fill=\"#ffd500\" d=\"M0 10h30v10H0z\"/></svg></a>\n                <a href=\"/ru/\" lang=\"ru\" hreflang=\"ru\" aria-label=\"Русский\" title=\"Візитка російською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#fff\" d=\"M0 0h30v20H0z\"/><path fill=\"#1749ad\" d=\"M0 6.67h30v6.66H0z\"/><path fill=\"#d52b1e\" d=\"M0 13.33h30V20H0z\"/></svg></a>\n                <a href=\"/en/\" lang=\"en\" hreflang=\"en\" aria-label=\"English\" title=\"Візитка англійською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#012169\" d=\"M0 0h30v20H0z\"/><path stroke=\"#fff\" stroke-width=\"5\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#c8102e\" stroke-width=\"2\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#fff\" stroke-width=\"7\" d=\"M15 0v20M0 10h30\"/><path stroke=\"#c8102e\" stroke-width=\"4\" d=\"M15 0v20M0 10h30\"/></svg></a>\n            </nav>");
+ const main=document.querySelector('.site-shell > main');
+ if(!main)return;
+ let picker=main.querySelector(':scope > .card-language-switcher');
+ if(!picker){
+  const previous=main.parentElement.querySelector(':scope > .card-language-switcher');
+  if(previous){main.prepend(previous);picker=previous;}
+  else{main.insertAdjacentHTML('afterbegin',"<nav class=\"card-language-switcher\" aria-label=\"Мовні версії візитки\">\n                <a href=\"/\" lang=\"uk\" hreflang=\"uk\" aria-label=\"Українська\" title=\"Візитка українською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#005bbb\" d=\"M0 0h30v20H0z\"/><path fill=\"#ffd500\" d=\"M0 10h30v10H0z\"/></svg></a>\n                <a href=\"/ru/\" lang=\"ru\" hreflang=\"ru\" aria-label=\"Русский\" title=\"Візитка російською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#fff\" d=\"M0 0h30v20H0z\"/><path fill=\"#1749ad\" d=\"M0 6.67h30v6.66H0z\"/><path fill=\"#d52b1e\" d=\"M0 13.33h30V20H0z\"/></svg></a>\n                <a href=\"/en/\" lang=\"en\" hreflang=\"en\" aria-label=\"English\" title=\"Візитка англійською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#012169\" d=\"M0 0h30v20H0z\"/><path stroke=\"#fff\" stroke-width=\"5\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#c8102e\" stroke-width=\"2\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#fff\" stroke-width=\"7\" d=\"M15 0v20M0 10h30\"/><path stroke=\"#c8102e\" stroke-width=\"4\" d=\"M15 0v20M0 10h30\"/></svg></a>\n            </nav>");picker=main.querySelector(':scope > .card-language-switcher');}
+ }
+ const shared=location.pathname.replace(/^\/(ru|en)(?=\/|$)/,'').replace(/\/$/,'');
+ const item=shared.match(/^\/(thoughts|topic|tag)\/([a-z0-9-]+)$/);
+ const query=new URLSearchParams(location.search);
+ if(!item&&!['/thoughts','/topics','/activity'].includes(shared))return;
+ const lang=document.documentElement.lang;
+ const labels={en:'Page language',ru:'Язык страницы',uk:'Мова сторінки'};
+ picker.setAttribute('aria-label',labels[lang]||labels.uk);
+ for(const a of picker.querySelectorAll('a[hreflang]')){
+  const code=a.hreflang, q=new URLSearchParams(query);
+  if(code!=='uk'&&code!=='ru'&&code!=='en')continue;
+  if(item&&item[1]==='thoughts'&&code!=='uk'){q.set('slug',item[2]);a.href='/'+code+'/thoughts/?'+q;}
+  else if(item&&code!=='uk'){q.set('kind',item[1]);q.set('term',item[2]);a.href='/'+code+'/topics/?'+q;}
+  else if(!item&&code==='uk'&&shared==='/thoughts'&&q.has('slug')){const slug=q.get('slug');if(/^[a-z0-9-]+$/.test(slug)){q.delete('slug');a.href='/thoughts/'+slug+(q.size?'?'+q:'');}}
+  else if(!item&&code==='uk'&&shared==='/topics'&&['topic','tag'].includes(q.get('kind'))&&/^[a-z0-9-]+$/.test(q.get('term')||'')){const p='/'+q.get('kind')+'/'+q.get('term');q.delete('kind');q.delete('term');a.href=p+(q.size?'?'+q:'');}
+  else {a.href=code==='uk'?shared+(q.size?'?'+q:''):'/'+code+shared+'/'+(q.size?'?'+q:'');}
+  a.title=a.getAttribute('aria-label')||code;
+  if(code===lang)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
 })();

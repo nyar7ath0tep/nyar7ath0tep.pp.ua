@@ -15,14 +15,14 @@ const languages = {
     "locale": "ru_RU",
     "name": "Русский",
     "label": "Язык визитки",
-    "note": "Некоторые разделы пока на украинском."
+    "note": "Если у записи пока нет перевода, доступен украинский оригинал."
   },
   "en": {
     "path": "/en/",
     "locale": "en_GB",
     "name": "English",
     "label": "Visiting card language",
-    "note": "Some sections are still in Ukrainian."
+    "note": "Posts without a translation are shown in the original Ukrainian."
   }
 };
 const flags = {
@@ -332,7 +332,7 @@ function renderLocales(ukrainian) {
         entry.inLanguage = code;
         return open+'\n'+JSON.stringify(graph,null,2)+'\n'+close;
       });
-    page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
+    page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes|activity|thoughts|topics)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     page = page.replace(/<a hreflang="uk" href="\/(ru|en)\//g,'<a href="/$1/');
     page = page.replace(/href="\/(practice\/(?:kultura-dumky|arkhitektura-sensu|inzheneriia-znannia))"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     result[code] = page;

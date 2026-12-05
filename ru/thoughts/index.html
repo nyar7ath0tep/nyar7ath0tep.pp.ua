@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="Эссе, наблюдения и рабочие заметки Ньярлатхотепа.">
+<title>Мысли | Nyarłathøtep</title>
+<link rel="canonical" href="https://nyar7ath0tep.pp.ua/ru/thoughts/">
+    <link rel="alternate" hreflang="uk" href="https://nyar7ath0tep.pp.ua/thoughts">
+    <link rel="alternate" hreflang="ru" href="https://nyar7ath0tep.pp.ua/ru/thoughts/">
+    <link rel="alternate" hreflang="en" href="https://nyar7ath0tep.pp.ua/en/thoughts/">
+    <link rel="alternate" hreflang="x-default" href="https://nyar7ath0tep.pp.ua/thoughts">
+<link rel="icon" href="/assets/images/logo.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/style.css?v=page-language-picker2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Мысли | Nyarłathøtep">
+<meta property="og:description" content="Эссе, наблюдения и рабочие заметки Ньярлатхотепа.">
+<meta property="og:url" content="https://nyar7ath0tep.pp.ua/ru/thoughts/">
+<meta property="og:image" content="https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg">
+<script defer src="/assets/js/navigation.js?v=full-locale1"></script>
+<script defer src="/assets/js/thought-taxonomy.js?v=reader1"></script>
+<link rel="stylesheet" href="/assets/css/sections.css">
+
+<style>
+/* Public journal only: keep the site header and existing content nodes. */
+.page-thoughts{--journal-fg:#f4eff8;--journal-text:#cec3d8;--journal-accent:#d2b4f5;--journal-line:rgba(205,171,247,.24);--journal-panel:#181421}
+.page-thoughts .content-width{display:grid;grid-template-columns:minmax(0,1fr) minmax(13.75rem,.62fr);gap:clamp(.8rem,2.5vw,1.45rem);width:min(100%,59rem);margin-inline:auto}
+.page-thoughts .page-head{grid-column:1/-1;margin:0;padding-bottom:clamp(1.2rem,3vw,2.25rem);border-bottom:1px solid var(--journal-line)}
+.page-thoughts .page-head h1{margin-block:.28em .4em}
+.page-thoughts .page-head > p:not(.kicker){color:var(--journal-text);line-height:1.65;max-width:60ch}
+.page-thoughts .feature{grid-area:2 / 1;min-width:0;margin:0;padding:clamp(1.1rem,3vw,1.8rem);border:1px solid var(--journal-line);border-radius:16px;background:linear-gradient(145deg,#1c1629,#12101a);overflow:hidden}
+.page-thoughts .feature img{display:block;width:100%;height:clamp(10rem,22vw,18rem);object-fit:cover;object-position:center;border-radius:10px;filter:saturate(.72);margin:0 0 1.1rem}
+.page-thoughts .feature h2{max-width:25ch;margin:.2em 0 .55em;color:var(--journal-fg);font-family:Georgia,serif;font-size:clamp(1.65rem,4.2vw,2.6rem);line-height:1.07;text-wrap:balance}
+.page-thoughts .feature p:not(.kicker),.page-thoughts .essay > p,.page-thoughts #published-thoughts article p{color:var(--journal-text);line-height:1.72;max-width:66ch}
+.page-thoughts .feature > p:last-child{margin-bottom:0}
+.page-thoughts .feature .kicker,.page-thoughts time{color:var(--journal-accent)}
+.page-thoughts .essay{grid-column:1;min-width:0;margin:0;padding:0 1rem;border:1px solid var(--journal-line);border-radius:11px;background:#15121c}
+.page-thoughts .essay summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;list-style:none;cursor:pointer}
+.page-thoughts .essay summary::-webkit-details-marker{display:none}
+.page-thoughts .essay summary .expand{color:var(--journal-accent)}
+.page-thoughts .essay[open] summary .expand{transform:rotate(45deg)}
+.page-thoughts .essay[open] summary{border-bottom:1px solid var(--journal-line)}
+.page-thoughts #published-thoughts{grid-area:2 / 2;align-self:start;min-width:0;margin:0;padding:1rem 1.15rem;border:1px solid var(--journal-line);border-radius:13px;background:var(--journal-panel);overflow-wrap:anywhere}
+.page-thoughts #published-thoughts[hidden]{display:none}
+.page-thoughts #published-thoughts h2{margin:.1rem 0 .7rem;color:var(--journal-fg);font-size:1.18rem}
+.page-thoughts #published-thoughts article+article{border-top:1px solid var(--journal-line);margin-top:.9rem;padding-top:.9rem}
+.page-thoughts .blog-links{grid-column:2;grid-row:3 / span 2;align-self:start;min-width:0;border:1px solid var(--journal-line);border-radius:13px;padding:1rem 1.15rem;margin:0;background:#13111a}
+.page-thoughts .blog-links h2{margin:0 0 .75rem;font-size:1rem}
+.page-thoughts .blog-links ul{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.page-thoughts .blog-links li{margin:0}
+.page-thoughts .blog-links a{display:inline-flex;align-items:center;min-height:42px;padding:.3rem .65rem;border:1px solid var(--journal-line);border-radius:20px;text-decoration:none}
+.page-thoughts a{color:var(--journal-accent);text-underline-offset:.23em}
+.page-thoughts :is(a,summary):focus-visible{outline:2px solid var(--journal-accent);outline-offset:4px}
+@supports selector(:has(*)){
+ .page-thoughts .content-width:not(:has(#published-thoughts:not([hidden]))) .feature{grid-column:1/-1}
+}
+@media(max-width:720px){
+ .page-thoughts .content-width{display:flex;flex-direction:column}
+ .page-thoughts .feature img{min-height:10rem}
+ .page-thoughts .essay summary{min-height:48px}
+}
+
+/* Reading edition: current writing first; older material and outlets follow. */
+.section-content.page-thoughts .content-width {
+  display:flex; flex-direction:column; width:100%; max-width:53rem;
+  gap:clamp(1rem,3vw,1.75rem); align-items:stretch;
+}
+.page-thoughts .page-head h1 {
+  font-size:clamp(3rem,8vw,5rem); letter-spacing:-.045em; line-height:.96;
+}
+.page-thoughts #published-thoughts {
+  width:100%; align-self:stretch; padding:clamp(1.2rem,4.5vw,2.8rem);
+  border-top-color:#c8b2e38a; border-radius:clamp(.85rem,2vw,1.2rem);
+  background:linear-gradient(140deg,#21192c,#14121c 67%);
+}
+.page-thoughts #published-thoughts article:first-of-type h2 {
+  font-family:Georgia,serif; font-size:clamp(1.85rem,5vw,3.3rem);
+  line-height:1.08; letter-spacing:-.025em; text-wrap:balance; max-width:25ch;
+}
+.page-thoughts #published-thoughts article p { font-size:clamp(.99rem,2vw,1.12rem); }
+.page-thoughts #published-thoughts article + article { margin-top:1.45rem; padding-top:1.45rem; }
+.page-thoughts .feature { width:100%; }
+.page-thoughts #published-thoughts:not([hidden]) + .feature img { height:clamp(10rem,23vw,15rem); }
+.page-thoughts .blog-links { width:100%; align-self:stretch; background:transparent; }
+
+/* Single-post reading view. Keep independent of the journal index. */
+.page-thoughts .thought-reader {
+  max-width:48rem; margin-inline:auto; padding:clamp(.4rem,4vw,2rem) clamp(0rem,3vw,1rem) 3rem;
+}
+.page-thoughts .reader-back { display:inline-block; margin-bottom:clamp(1.7rem,6vw,3.5rem); padding:.45rem 0; }
+.page-thoughts .thought-reader time { display:block; margin-bottom:.7rem; }
+.page-thoughts .thought-reader h1 {
+  font:600 clamp(2.45rem,7vw,5rem)/1.04 Georgia,serif; letter-spacing:-.04em; text-wrap:balance;
+  max-width:23ch; margin-bottom:clamp(1.6rem,5vw,3rem);
+}
+.page-thoughts .reader-prose {
+  max-width:66ch; border-top:1px solid var(--journal-line); padding-top:clamp(1.25rem,4vw,2.1rem); 
+  color:var(--journal-text); font:400 clamp(1.08rem,2.4vw,1.28rem)/1.82 Georgia,serif;
+}
+.page-thoughts .reader-prose p { margin-bottom:1.2em; }
+
+/* Illustrated reading edition, desktop and mobile. */
+.page-thoughts .thought-reader { max-width:57rem; padding-bottom:clamp(2.5rem,8vw,5.5rem); }
+.page-thoughts .thought-reader .reader-deck {
+ color:var(--journal-accent); font-size:.82rem; letter-spacing:.07em; margin-bottom:.9rem;
+}
+.page-thoughts .thought-reader .reader-cover {
+ display:block; width:100%; height:auto; aspect-ratio:2.15;
+ object-fit:cover; object-position:center; filter:saturate(.72); border-radius:.35rem;
+ border:1px solid var(--journal-line); margin:0 0 clamp(1.3rem,4vw,2.6rem);
+}
+.page-thoughts .thought-reader .reader-cover:not([hidden]) + .reader-prose {
+ border-top:0; padding-top:0;
+}
+.page-thoughts .reader-related {
+ max-width:66ch; margin-top:clamp(1.8rem,6vw,3.4rem);
+ padding-top:1rem; border-top:1px solid var(--journal-line);
+}
+@media(max-width:600px) {
+ .page-thoughts .thought-reader .reader-cover { aspect-ratio:1.55; }
+ .page-thoughts .thought-reader { padding-inline:0; }
+}
+
+.page-thoughts .reader-demo { margin-top:clamp(2rem,6vw,3.6rem); padding-top:1.2rem; border-top:1px solid var(--journal-line); }
+.page-thoughts .reader-demo-label { color:var(--journal-accent); font-size:.75rem; letter-spacing:.08em; }
+.page-thoughts .reader-prose h2,.page-thoughts .reader-prose h3 { color:var(--journal-fg); text-wrap:balance; }
+.page-thoughts .reader-prose h2 { font:600 clamp(1.65rem,4vw,2.5rem)/1.15 Georgia,serif; margin:1.45em 0 .55em; }
+.page-thoughts .reader-prose h3 { font:600 clamp(1.28rem,3vw,1.62rem)/1.25 Georgia,serif; margin:1.35em 0 .5em; }
+.page-thoughts .reader-prose :is(ul,ol) { margin:0 0 1.3em; padding-inline-start:1.6em; }
+.page-thoughts .reader-prose li + li { margin-top:.4em; }
+.page-thoughts .reader-prose li::marker { color:var(--journal-accent); }
+.page-thoughts .reader-prose blockquote { margin:1.6em 0; padding:.65em .9em; border-inline-start:2px solid var(--journal-accent); background:#1c1724; }
+.page-thoughts .reader-prose blockquote p { margin:0; }
+.page-thoughts .reader-prose a { text-decoration:underline; }
+.page-thoughts .reader-prose hr{border:0;border-top:1px solid var(--journal-line);margin:1.8em 0;}
+/* Feed covers crop to 3:2; article images keep their own proportions. */
+.section-content.page-thoughts .content-width{max-width:48rem}
+.page-thoughts #published-thoughts:not([hidden]){display:grid;gap:clamp(.9rem,2.6vw,1.45rem);padding:0;border:0;background:none}
+.page-thoughts #published-thoughts .thought-card{margin:0;padding:0;min-width:0;overflow:hidden;border:1px solid var(--journal-line);border-radius:clamp(.85rem,2vw,1.2rem);background:linear-gradient(140deg,#21192c,#14121c 67%)}
+.page-thoughts #published-thoughts .thought-card-link{display:block;color:var(--journal-fg);text-decoration:none}
+.page-thoughts #published-thoughts .thought-card-link:focus-visible{outline-offset:-4px}
+.page-thoughts #published-thoughts .thought-card-content{display:grid;gap:.58rem;padding:clamp(1rem,3.6vw,1.75rem)}
+.page-thoughts #published-thoughts .thought-card-cover,.page-thoughts #city.feature>img,.page-thoughts #published-thoughts:not([hidden])+#city.feature>img{display:block;width:100%;aspect-ratio:3 / 2;height:auto;min-height:0;max-height:none;object-fit:cover;object-position:center}
+.page-thoughts #published-thoughts .thought-card-cover{border-bottom:1px solid var(--journal-line)}
+.page-thoughts #published-thoughts .thought-card h2,.page-thoughts #published-thoughts .thought-card:first-of-type h2{max-width:30ch;margin:0;font:600 clamp(1.45rem,4vw,2.25rem)/1.1 Georgia,serif;letter-spacing:-.018em;text-wrap:balance}
+.page-thoughts #published-thoughts .thought-card-link:hover h2,.page-thoughts #published-thoughts .thought-card-link:focus-visible h2{color:var(--journal-accent)}
+.page-thoughts #published-thoughts .thought-card-content p{margin:0}
+.page-thoughts .thought-card-more{color:var(--journal-accent);font-size:.9rem}
+
+/* thoughts-card-outline: main feed and search results only. */
+.page-thoughts #published-thoughts:not([hidden]){gap:clamp(.95rem,2.7vw,1.7rem)}
+.page-thoughts #published-thoughts .thought-card{
+ margin:0;padding:0;overflow:hidden;border:1px solid var(--journal-line);
+ border-radius:clamp(.65rem,1.9vw,1.05rem);background:none;
+}
+.page-thoughts #published-thoughts .thought-card-media{display:block;margin:0}
+.page-thoughts #published-thoughts .thought-card-media[hidden]{display:none}
+.page-thoughts #published-thoughts .thought-card-cover{border:0;border-bottom:1px solid var(--journal-line);border-radius:0}
+.page-thoughts #published-thoughts .thought-card-content{padding:clamp(.95rem,3vw,1.5rem);gap:.58rem}
+.page-thoughts #published-thoughts .thought-card-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem .75rem;font-size:.82rem;line-height:1.5}
+.page-thoughts #published-thoughts .thought-card-meta time{color:#cbb9d4;font-size:inherit}
+.page-thoughts #published-thoughts .thought-card-topic{font-weight:650;color:#e3c9ef;text-underline-offset:.18em}
+.page-thoughts #published-thoughts .thought-card-link{display:grid;gap:.56rem}
+.page-thoughts #published-thoughts .thought-card-link:focus-visible,.page-thoughts #published-thoughts .thought-card-topic:focus-visible{outline:2px solid #e6c8f7;outline-offset:4px}
+.page-thoughts #published-thoughts .thought-card-more{margin-top:.12rem;justify-self:end;text-align:end}
+
+.page-thoughts .thought-reader .reader-cover{width:auto;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;filter:none;margin-inline:auto}
+.page-thoughts .thought-reader .reader-cover[hidden]{display:none}
+/* Open article: full-bleed cover with the article's heading over it. */
+.page-thoughts .thought-reader{width:100%;max-width:62rem;margin-inline:auto;padding:0 0 clamp(1.8rem,6vw,3.5rem)}
+.page-thoughts .reader-masthead{position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--journal-line);border-radius:clamp(.65rem,2vw,1rem);background:linear-gradient(150deg,#21192b,#15121c)}
+.page-thoughts .reader-masthead.has-cover{min-height:clamp(20rem,53vw,39rem);background:#121017}
+.page-thoughts .reader-masthead .reader-cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;border:0;border-radius:0;margin:0;z-index:-2}
+.page-thoughts .reader-masthead.has-cover::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,6,13,0) 18%,rgba(8,6,13,.54) 55%,rgba(8,6,13,.95) 100%);pointer-events:none}
+.page-thoughts .reader-masthead-text{width:100%;padding:clamp(1rem,4vw,3rem);color:#f9f3ff}
+.page-thoughts .reader-masthead-text h1{margin:0;max-width:24ch;overflow-wrap:anywhere;color:inherit;font-size:clamp(2rem,6.8vw,4.65rem)}
+.page-thoughts .has-cover .reader-masthead-text{text-shadow:0 2px 15px #09060c}
+.page-thoughts .reader-masthead-text :is(time,.reader-deck){margin:0 0 .65rem;color:#e9d8fb}
+.page-thoughts .thought-reader .reader-prose,.page-thoughts .thought-reader .reader-related{width:min(100%,68ch);margin-inline:auto;padding-inline:clamp(.25rem,2vw,1.25rem)}
+.page-thoughts .thought-reader .reader-prose{margin-block-start:clamp(1.25rem,4vw,2.5rem);padding-top:0;border-top:0}
+@media(max-width:520px){.page-thoughts .reader-masthead.has-cover{min-height:clamp(16rem,84vw,23rem)}}
+/* Cover touches the inner edge of the site's main frame, not a second card. */
+main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padding-inline:0;overflow:hidden}
+.page-thoughts.reader-cover-flush>.thought-reader{max-width:none}
+.page-thoughts.reader-cover-flush .reader-masthead.has-cover{border:0;border-radius:0}
+.page-thoughts.reader-cover-flush .reader-masthead-text{max-width:62rem;margin-inline:auto}
+.page-thoughts.reader-cover-flush .thought-reader :is(.reader-prose,.reader-related){width:min(68ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)))}
+/* Reading typography only; leave feed cards and cover geometry as-is. */
+.page-thoughts .thought-reader .reader-prose{
+  --prose-accent:#dfc1f6;--prose-soft:#d4c9df;
+  max-width:65ch;margin-block-start:clamp(1.65rem,5vw,3.65rem);
+  color:var(--prose-soft);font:400 clamp(1.08rem,1.6vw,1.27rem)/1.76 Georgia,'Times New Roman',serif;
+  overflow-wrap:anywhere;
+}
+.page-thoughts .reader-prose :is(p,ul,ol,blockquote){margin-block:0 1.05em}
+.page-thoughts .reader-prose p:first-child{margin-block-start:0}
+.page-thoughts .reader-prose>p:first-child{color:#eee5f4}
+.page-thoughts .reader-prose h2{font-size:clamp(1.55rem,3.5vw,2.18rem);line-height:1.16;letter-spacing:-.026em;margin:1.6em 0 .52em}
+.page-thoughts .reader-prose h3{font-size:clamp(1.3rem,2.7vw,1.7rem);line-height:1.23;letter-spacing:-.016em;margin:1.4em 0 .44em}
+.page-thoughts .reader-prose :is(h2,h3):first-child{margin-block-start:0}
+.page-thoughts .reader-prose :is(ul,ol){padding-inline-start:1.45em}
+.page-thoughts .reader-prose li{padding-inline-start:.14em;margin:0}
+.page-thoughts .reader-prose li+li{margin-top:.32em}
+.page-thoughts .reader-prose li::marker{color:var(--prose-accent)}
+.page-thoughts .reader-prose blockquote{
+  margin-block:1.35em;padding:.75em 1em;border-inline-start:3px solid #b491d2;
+  border-radius:0 .55rem .55rem 0;background:#21192c;color:#f0e4f6;font-style:italic;
+}
+.page-thoughts .reader-prose blockquote p{margin:0}
+.page-thoughts .reader-prose blockquote p+p{margin-block-start:.65em}
+.page-thoughts .reader-prose a:not(.button){color:var(--prose-accent);text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:.07em}
+.page-thoughts .reader-prose a:not(.button):hover{color:#f5dcff;text-decoration-thickness:.12em}
+.page-thoughts .reader-prose strong{color:#f2eafa}
+.page-thoughts .reader-prose hr{height:1px;border:0;margin:2em auto;width:min(9rem,42%);background:linear-gradient(90deg,transparent,#a784c2,transparent)}
+.page-thoughts .reader-prose :last-child{margin-block-end:0}
+@media(max-width:520px){
+ .page-thoughts .thought-reader .reader-prose{line-height:1.72}
+ .page-thoughts .reader-prose blockquote{padding:.65em .78em}
+}
+/* Optional editorial deck; appears only when the author writes one. */
+.page-thoughts .thought-reader .reader-lead{
+ width:min(100% - 2rem,65ch);max-width:65ch;margin:clamp(1.5rem,4vw,2.75rem) auto 0;
+ color:#eee3f7;font:400 clamp(1.2rem,2.5vw,1.55rem)/1.48 Georgia,'Times New Roman',serif;
+ overflow-wrap:anywhere;
+}
+.page-thoughts .reader-lead p{margin:0}
+.page-thoughts .reader-lead p+p{margin-top:.62em}
+.page-thoughts .thought-reader .reader-lead+.reader-prose{margin-block-start:clamp(.95rem,3vw,1.8rem)}
+/* Images inserted between paragraphs and featured lines in the reader. */
+.page-thoughts .reader-prose .reader-inline-photo{margin:clamp(1.35rem,4vw,2.4rem) 0}
+.page-thoughts .reader-prose .reader-inline-photo img{display:block;width:100%;height:auto;max-width:100%;border-radius:.55rem}
+.page-thoughts .reader-prose .reader-pull{color:#e6c8f7;font-size:clamp(1.45rem,3.6vw,2.08rem);line-height:1.28;margin:clamp(1.45rem,4vw,2.6rem) 0;text-wrap:balance}
+/* Thoughts taxonomy controls and article terms. */
+/* thoughts-journal-controls: only the feed introduction and form. */
+.page-thoughts .thoughts-journal-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title topics" "intro intro";align-items:center;gap:.15rem 1rem;padding-bottom:clamp(.9rem,2.6vw,1.5rem)}
+.page-thoughts .thoughts-journal-head h1{grid-area:title;min-width:0;margin:.16em 0}
+.page-thoughts .thoughts-journal-head p{grid-area:intro;min-width:0;margin:.15rem 0 0}
+.page-thoughts .thoughts-all-topics{grid-area:topics;display:inline-flex;gap:.4em;align-items:center;min-height:2.75rem;color:#e6c8f7;white-space:nowrap;text-underline-offset:.2rem}
+.page-thoughts .thought-tax-filter{display:grid;gap:.65rem;margin:0 0 1.4rem}
+.page-thoughts .thought-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:end}
+.page-thoughts .thought-filter-row{display:flex;align-items:end;flex-wrap:wrap;gap:.45rem .7rem}
+.page-thoughts .thought-filter-row label{max-width:16rem}
+.page-thoughts .thought-filter-row select{width:100%}
+.page-thoughts .thought-search-row button{background:#ddc8e9;color:#1c1425;border-color:#ddc8e9;font-weight:700}
+@media(max-width:440px){
+ .page-thoughts .thought-filter-row label{flex:1 1 7.5rem;min-width:0;max-width:none}
+}
+@media(max-width:560px){
+ .page-thoughts .thoughts-journal-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "intro" "topics";gap:.3rem}
+ .page-thoughts .thoughts-all-topics{justify-self:start}
+}
+.page-thoughts .thought-tax-filter[hidden]{display:none}
+.page-thoughts .thought-tax-filter label{display:grid;flex:1 1 11rem;gap:.3rem;color:#e6d6ed;font-size:.9rem}
+.page-thoughts .thought-tax-filter :is(input,select,button){min-height:2.65rem;max-width:100%;padding:.4rem .7rem;border:1px solid #745483;border-radius:.45rem;background:#201628;color:#f7ebfb;font:inherit}
+.page-thoughts .thought-tax-filter .thought-search-field{min-width:0}
+.page-thoughts .thought-tax-filter input[type="search"]{width:100%;box-sizing:border-box}
+.page-thoughts .thought-tax-filter :is(input,select,button,a):focus-visible{outline:2px solid #e6c8f7;outline-offset:3px}
+.page-thoughts .thought-tax-filter a{padding:.55rem 0;color:#e6c8f7}
+.page-thoughts .thought-taxonomy{display:grid;gap:.5rem;color:#e6d6ed;font-size:.88rem}
+.page-thoughts .thought-reader > .thought-taxonomy{width:min(calc(100% - 2rem),62ch);margin:1.5rem auto 2rem;padding-top:1rem;border-top:1px solid #553d60}
+.page-thoughts .thought-card > .thought-taxonomy{padding:0 1rem .95rem}
+.page-thoughts .thought-tax-group{display:flex;align-items:center;flex-wrap:wrap;gap:.38rem .6rem}
+.page-thoughts .thought-tax-group a{border:1px solid #6a4f78;border-radius:.4rem;color:#eacff5;padding:.22rem .48rem;text-underline-offset:.16em}
+/* List cards show topics only; open articles keep their tags. */
+.page-thoughts .thought-card .thought-tax-group:has(a[href^="/tag/"]){display:none}
+
+/* Editorial hierarchy for the open article only. */
+.page-thoughts .thought-reader > :is(.reader-topicline,.reader-tagline){
+ width:min(65ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)));
+ padding-inline:clamp(.25rem,2vw,1.25rem);
+ font:400 clamp(1.08rem,1.6vw,1.27rem)/1.35 Georgia,serif;
+}
+.page-thoughts .thought-reader > .reader-topicline{margin:clamp(.85rem,3vw,1.6rem) auto 0}
+.page-thoughts .thought-reader > .reader-topicline + .reader-lead{margin-top:clamp(.75rem,2.2vw,1.35rem)}
+.page-thoughts .thought-reader > .reader-topicline + .reader-prose{margin-top:clamp(.85rem,2.8vw,1.5rem)}
+.page-thoughts .thought-reader > .reader-topicline a{
+ border:0;border-radius:0;padding:.1rem 0;color:#e6c8f7;text-decoration:none;
+}
+.page-thoughts .thought-reader > .reader-topicline a:hover{text-decoration:underline}
+.page-thoughts .thought-reader > .reader-tagline{margin:clamp(1.5rem,4.5vw,2.7rem) auto 2rem;padding-top:.95rem;border-top-color:#4b3b54}
+.page-thoughts .thought-reader :is(.reader-topicline,.reader-tagline .thought-tax-group) > span{
+ font:650 .68rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4aecf;
+}
+.page-thoughts .thought-reader :is(.reader-topicline,.reader-tagline) a{font:500 .82rem/1.5 system-ui,sans-serif}
+.page-thoughts .thought-reader .reader-tagline a{color:#d6c2df;border-color:#584464;padding:.22rem .46rem}
+.page-thoughts .thought-tax-group a:focus-visible,.page-thoughts .thought-tax-group a:hover{border-color:#d7acec}
+
+</style>
+</head>
+<body><div class="site-shell">
+<a class="skip-link" href="#main-content">К содержанию</a><header class="site-header"><a class="logo" href="/ru/" aria-label="Nyarłathøtep: визитка"><img src="/assets/images/logo.png" alt="" width="48" height="48"></a><button type="button" id="nav-toggle" class="nav-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Открыть меню"><span class="nav-bars" aria-hidden="true"></span></button><nav class="menu" id="main-navigation" aria-label="Основная навигация"><a href="/ru/activity/">Главное</a><a href="/ru/persona/">Персона</a><a href="/ru/ideas/">Идеи</a><a href="/ru/practice/">Практика</a><a href="/ru/thoughts/" aria-current="page">Мысли</a><a href="/ru/quotes/">Цитаты</a><a href="/ru/contacts/">Контакты</a><a href="/ru/support/">Поддержка</a></nav></header>
+<main id="main-content" class="section-content page-thoughts">
+            <nav class="card-language-switcher" aria-label="Язык страницы">
+                <a href="/thoughts" lang="uk" hreflang="uk" aria-label="Українська" title="Украинская версия"><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false"><path fill="#005bbb" d="M0 0h30v20H0z"/><path fill="#ffd500" d="M0 10h30v10H0z"/></svg></a>
+                <a href="/ru/thoughts/" lang="ru" hreflang="ru" aria-label="Русский" title="Русская версия" aria-current="page"><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#1749ad" d="M0 6.67h30v6.66H0z"/><path fill="#d52b1e" d="M0 13.33h30V20H0z"/></svg></a>
+                <a href="/en/thoughts/" lang="en" hreflang="en" aria-label="English" title="Английская версия"><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="2" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a>
+            </nav>
+<div class="content-width"><header class="page-head thoughts-journal-head"><h1>Мысли</h1><p>Эссе, наблюдения и рабочие заметки.</p><a class="thoughts-all-topics" href="/ru/topics/">Все темы <span aria-hidden="true">→</span></a></header><form id="thought-tax-filter" class="thought-tax-filter" action="/ru/thoughts/" method="get" aria-label="Поиск и фильтры записей" hidden></form><section id="published-thoughts" aria-label="Опубликованные записи" hidden></section><p id="thoughts-feed-status" role="status" hidden></p></div></main>
+
+<template id="city-legacy-source"><article class="feature" id="city"><img src="/assets/images/editorial-street.webp" alt="Мокрая улица под фонарями"><p class="kicker">Полевые заметки · вступление</p><h2>Город, увиденный изнутри</h2><p>Город для меня не декорация. Важно, как он меняет маршрут, поведение и то, на что хватает внимания. В полевой заметке есть и событие, и позиция, с которой я его увидел.</p><a href="/thoughts?post=city">Читать полностью ↗</a></article></template>
+
+<template id="city-reading-demo">
+<section class="reader-demo" aria-label="Демонстрация оформления">
+  <p class="kicker reader-demo-label">ДЕМО · Пример оформления</p>
+  <h2>Знакомый город, незнакомый маршрут</h2>
+  <p>После дождя знакомая дорога к реке выглядит иначе. Днём ищешь кратчайший путь, а вечером идёшь за светом. Замечаешь, где скользко, где слышна вода и у какого фонаря можно остановиться, не мешая другим.</p>
+  <p>Изменился не только вид. Изменилось то, на что я обращаю внимание. Утром эта улица могла бы показаться пустой. Вечером различаю тёмные окна, редкие машины и следы под оградой.</p>
+  <h3>Что стоит записать</h3>
+  <ul>
+    <li><strong>Место.</strong> Где я замедлил шаг и что было рядом.</li>
+    <li><strong>Деталь.</strong> Какой звук, отблеск или запах остался в памяти.</li>
+    <li><strong>Разницу.</strong> Что я действительно видел, а что додумал уже дома.</li>
+  </ul>
+  <blockquote><p>В заметке важно оставить место не только для события, но и для сомнения в своём выводе.</p></blockquote>
+  <h2>Как проверить первое впечатление</h2>
+  <p>Одной прогулки мало, чтобы решить, что улица всегда тихая. Возможно, я просто вышел позже обычного. На следующий день можно вернуться туда же и увидеть, что совпадает, а что было случайным.</p>
+  <ol>
+    <li>Пройти тот же участок в другое время суток.</li>
+    <li>Записать три детали, прежде чем перечитывать первую заметку.</li>
+    <li>Сопоставить записи и сохранить расхождения в тексте.</li>
+  </ol>
+  <p>Такой способ записывать наблюдения я бы связал с <a href="/ru/persona/#gonzo">философским гонзо</a>: не скрывать, откуда смотришь, и не выдавать впечатление за единственно верное описание. А вопрос о границах самого описания ведёт к <a href="/ru/ideas/#idea-0">«Теории Ничего»</a>.</p>
+</section>
+</template>
+<script>
+(async()=>{
+ const box=document.getElementById('published-thoughts'),main=document.querySelector('.page-thoughts');
+ const list=box?.parentElement;if(!box||!main||!list)return;
+ const viewParams=new URLSearchParams(location.search);
+ const id=viewParams.get('post'), slug=viewParams.get('slug');
+ const single=id!==null||slug!==null;
+ const localeQuery='lang='+document.documentElement.lang;
+ const ptr=/^[a-z0-9_-]{1,100}$/i;
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+ const datetime=new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeZone:'Europe/Kyiv'});
+ const date=(item)=>{const t=make('time',datetime.format(new Date(item.published_at)),'kicker');t.dateTime=item.published_at;return t;};
+ const posthref=(item)=>typeof item.slug==='string'&&item.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)?'/ru/thoughts/?slug='+encodeURIComponent(item.slug):'/ru/thoughts/?post='+encodeURIComponent(item.id);
+ const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
+ let reader,heading,masthead,mastText,readerImage;
+ function mountCover(src,alt=''){
+  readerImage?.remove();masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');readerImage=null;
+  if(!src)return;
+  const img=make('img','','reader-cover');img.alt=alt;img.decoding='async';img.fetchPriority='high';
+  img.addEventListener('error',()=>{if(readerImage===img){img.remove();readerImage=null;masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');}},{once:true});
+  readerImage=img;masthead.prepend(img);masthead.classList.add('has-cover');main.classList.add('reader-cover-flush');img.src=src;
+ }
+ if(single){
+  reader=make('section','','thought-reader');masthead=make('header','','reader-masthead');mastText=make('div','','reader-masthead-text');
+  heading=make('h1','Загружаем запись…');mastText.append(heading);masthead.append(mastText);reader.append(masthead);main.prepend(reader);list.hidden=true;
+ }
+
+ if(reader&&id==='city'){
+  const source=document.getElementById('city-legacy-source')?.content.querySelector('#city');
+  if(!source){heading.textContent='Запись не найдена';return;}
+  const deck=make('p','','reader-deck');
+  const prose=make('div','','reader-prose'), related=make('div','','reader-related');
+  const link=make('a','0 · Теория Ничего');link.href='/ideas#idea-0';related.append(link);
+  heading.before(deck);reader.append(prose,related);
+  const sync=()=>{
+   heading.textContent=source.querySelector('h2')?.textContent||'Город, увиденный изнутри';
+   document.title=heading.textContent+' | Мысли';
+   deck.textContent=source.querySelector('p.kicker')?.textContent||'';
+   const img=source.querySelector('img');
+   if(img?.src&&img.src!==readerImage?.src)mountCover(img.src,img.alt||'');
+   const text=[...source.querySelectorAll('p:not(.kicker)')].map(p=>p.textContent).join('\n');
+   prose.replaceChildren(...text.split(/\r?\n/).filter(t=>t.trim()).map(t=>make('p',t)));
+   const demo=document.getElementById('city-reading-demo');if(demo?.content)prose.append(demo.content.cloneNode(true));
+  };
+  sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['src','alt']});return;
+ }
+ const formatThought=(function(target,text,rich,postId){
+ target.replaceChildren();
+ const make=(tag)=>document.createElement(tag);
+ const rawLines=String(text||'').split(/\r?\n/);
+ if(!rich){for(const l of rawLines){if(!l.trim())continue;const p=make('p');p.textContent=l;target.append(p);}return;}
+ const decor=(parent,s)=>{
+  const tone=/\*\*([^*\n]+)\*\*|_([^_\n]+)_|\+\+([^+\n]+)\+\+|~~([^~\n]+)~~/g;let p=0;
+  for(const m of s.matchAll(tone)){parent.append(document.createTextNode(s.slice(p,m.index)));p=m.index+m[0].length;
+   const n=make(m[1]!==undefined?'strong':m[2]!==undefined?'em':m[3]!==undefined?'u':'s');n.textContent=m[1]??m[2]??m[3]??m[4];parent.append(n);}
+  parent.append(document.createTextNode(s.slice(p)));
+ };
+ const inline=(parent,line)=>{
+  const matches=/\[([^\]\n]{1,150})\]\(([^()\s]{1,600})\)/g;let last=0;
+  for(const m of line.matchAll(matches)){
+   decor(parent,line.slice(last,m.index));last=m.index+m[0].length;
+   try{
+    const href=m[2];
+    if(!/^https:\/\//i.test(href)&&!/^\/(?![\/\\])/.test(href))throw 0;
+    const u=new URL(href,location.origin);
+    if(u.protocol!=='https:'||u.username||u.password)throw 0;
+    const a=make('a');a.href=u.href;decor(a,m[1]);parent.append(a);
+   }catch{parent.append(document.createTextNode(m[0]));}
+  }
+  decor(parent,line.slice(last));
+ };
+ let p=[],list=null,quote=null,photo=null;
+ const flush=()=>{if(!p.length)return;const n=make('p');inline(n,p.join(' '));target.append(n);p=[];};
+ for(const raw of rawLines){
+  let line=raw.trim();
+  const style=/^::photo-style (full|medium|small) (left|center|right)$/.exec(line);
+  if(style){
+   if(photo){
+    photo.style.width={full:'100%',medium:'75%',small:'50%'}[style[1]];
+    photo.style.marginInlineStart=style[2]==='left'?'0':'auto';
+    photo.style.marginInlineEnd=style[2]==='right'?'0':'auto';
+   }
+   photo=null;continue;
+  }
+  photo=null;
+  const embedded=/^::photo ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(line);
+  if(embedded){
+   flush();list=null;quote=null;
+   if(postId){const figure=make('figure'),img=make('img');figure.className='reader-inline-photo';img.alt='';img.loading='lazy';img.decoding='async';img.src='/api/site-content/thought-inline-photo/'+encodeURIComponent(postId)+'/'+embedded[1];img.addEventListener('error',()=>figure.remove(),{once:true});figure.append(img);target.append(figure);photo=figure;}
+   continue;
+  }
+  const pull=/^::pull (.+)$/.exec(line);
+  if(pull){flush();list=null;quote=null;const el=make('p');el.className='reader-pull';inline(el,pull[1]);target.append(el);continue;}
+  if(line==='---'){flush();list=null;quote=null;target.append(make('hr'));continue;}
+  const aligned=/^::(left|center|right)\s+(.+)/.exec(line);
+  if(aligned){flush();list=null;quote=null;line=aligned[2];
+   const head=/^(#{2,3})\s+(.+)/.exec(line), n=make(head?'h'+head[1].length:'p');
+   n.style.textAlign=aligned[1];inline(n,head?head[2]:line);target.append(n);continue;
+  }
+  if(!line){flush();list=null;quote=null;continue;}
+  if(/^>\s+/.test(line)){flush();list=null;if(!quote){quote=make("blockquote");target.append(quote);}const n=make("p");inline(n,line.replace(/^>\s+/,""));quote.append(n);continue;}quote=null;
+  const heading=/^(#{2,3})\s+(.+)/.exec(line);
+  const bullet=/^(-|\*|\d+\.)\s+(.+)/.exec(line);
+  if(heading){flush();list=null;const n=make('h'+heading[1].length);inline(n,heading[2]);target.append(n);}
+  else if(bullet){flush();const tag=/^\d/.test(bullet[1])?'ol':'ul';if(list?.localName!==tag){list=make(tag);target.append(list);}const li=make('li');inline(li,bullet[2]);list.append(li);}
+  else{list=null;p.push(line);}
+ }
+ flush();
+});
+ const selected=new URLSearchParams(location.search);
+ const query=!single?(selected.get('q')||'').trim().slice(0,120):'';
+ const filters=new URLSearchParams();
+ if(!single)for(const kind of ['topic','tag']){
+  const val=selected.get(kind);if(val?.trim())filters.set(kind,val);
+ }
+ const isTerm=t=>t&&typeof t.key==='string'&&typeof t.label==='string'&&t.key.length<=128&&t.label.length<=128;
+ function termsCard(post,{includeTags=true}={}){
+  const group=make('div','','thought-taxonomy');
+  for(const [label,kind,terms] of [['Темы','topic',post.topics],['Теги','tag',includeTags?post.tags:null]]){
+   if(!Array.isArray(terms)||!terms.some(isTerm))continue;
+   const row=make('div','','thought-tax-group');row.append(make('span',label+':'));
+   for(const t of terms.filter(isTerm)){const a=make('a',t.label);a.href=typeof t.slug==='string'&&t.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)?'/ru/topics/?kind='+kind+'&term='+encodeURIComponent(t.slug):'/ru/thoughts/?'+new URLSearchParams([[kind,t.key]]).toString();row.append(a);}
+   group.append(row);
+  }
+  return group.childNodes.length?group:null;
+ }
+ function showFilters(facets){
+  const form=document.getElementById('thought-tax-filter');
+  if(!form)return;
+  const fields=[['topic','Тема','Все темы',facets?.topics],['tag','Тег','Все теги',facets?.tags]];
+  const searchLabel=make('label','Поиск в «Мыслях»','thought-search-field');
+  const input=make('input');input.type='search';input.name='q';input.maxLength=120;
+  input.placeholder='Заголовок, текст или тема';input.value=query;
+  const searchRow=make('div','','thought-search-row'), filterRow=make('div','','thought-filter-row');
+  const submit=make('button','Найти');submit.type='submit';
+  searchLabel.append(input);searchRow.append(searchLabel,submit);form.append(searchRow);
+  const hasTerms=filters.size||fields.some(([, , ,v])=>Array.isArray(v)&&v.some(isTerm));
+  for(const [name,label,empty,options] of hasTerms?fields:[]){
+   const select=make('select'),wrapper=make('label',label);
+   select.name=name;
+   const option=(v,l)=>{const o=make('option',l);o.value=v;select.append(o);};
+   option('',empty);
+   const list=Array.isArray(options)?options.filter(isTerm):[];
+   for(const term of list)option(term.key,term.label);
+   const chosen=filters.get(name);
+   if(chosen&&!list.some(term=>term.key===chosen))option(chosen,chosen);
+   select.value=chosen||'';
+   wrapper.append(select);filterRow.append(wrapper);
+  }
+  if(filters.size||query){const reset=make('a','Сбросить');reset.href='/ru/thoughts/';filterRow.append(reset);}
+  if(filterRow.childNodes.length)form.append(filterRow);
+  form.hidden=false;
+ }
+ let data,ok=false;
+ const searchParams=new URLSearchParams(filters);if(query)searchParams.set('q',query);
+ const search=slug!==null?'?slug='+encodeURIComponent(slug)+'&'+localeQuery:id!==null?'?id='+encodeURIComponent(id)+'&'+localeQuery:'?'+localeQuery+(searchParams.size?'&'+searchParams.toString():'');
+ for(const endpoint of ['/api/site-content/thought-articles'+search,...[]]){
+  try{const r=await fetch(endpoint,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items)&&(!query||typeof data.search_limited==='boolean');if(ok)break;}}catch{}
+ }
+ const items=ok?data.items.filter(isPost).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)||a.id.localeCompare(b.id)):[];
+ if(reader){
+  const post=slug!==null?items.find(p=>p.slug===slug):ptr.test(id)?items.find(p=>p.id===id):null;
+  if(!post){heading.textContent=ok?'Запись не найдена':'Не удалось загрузить запись';return;}
+  heading.textContent=post.title;if(post.content_locale==='uk')reader.lang='uk';document.title=post.title+' | Мысли';
+  heading.before(date(post));
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id)mountCover(post.image_url);
+  const leadText=typeof post.lead==='string'?post.lead.trim().slice(0,400):'';
+  if(leadText){const lead=make('div','','reader-lead');for(const paragraph of leadText.split(/\r?\n+/))if(paragraph.trim())lead.append(make('p',paragraph.trim()));reader.append(lead);}
+  const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1,post.id);
+  reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);document.dispatchEvent(new Event('thought:rendered'));return;
+ }
+ showFilters(data?.facets);
+ const fragment=document.createDocumentFragment();
+ for(const [i,post] of items.entries()){
+  const card=make('article','','thought-card'), a=make('a','','thought-card-link'), body=make('div','','thought-card-content');
+  if(post.content_locale==='uk')card.lang='uk'; const heading=make('h2',post.title);heading.id='thought-title-'+post.id;
+  a.href=posthref(post);a.setAttribute('aria-labelledby',heading.id);
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id){
+   const media=make('a','','thought-card-media');media.href=a.href;media.tabIndex=-1;media.setAttribute('aria-hidden','true');
+   const img=make('img','','thought-card-cover');img.alt='';img.decoding='async';img.loading=i===0?'eager':'lazy';
+   img.addEventListener('error',()=>{media.hidden=true;},{once:true});img.src=post.image_url;
+   media.append(img);card.append(media);
+  }
+  const meta=make('div','','thought-card-meta');
+  meta.append(date(post));
+  const topic=Array.isArray(post.topics)?post.topics.find(isTerm):null;
+  if(topic){
+   const link=make('a',topic.label,'thought-card-topic');
+   link.href=typeof topic.slug==='string'&&topic.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic.slug)?'/ru/topics/?kind=topic&term='+encodeURIComponent(topic.slug):'/ru/thoughts/?'+new URLSearchParams({topic:topic.key});
+   meta.append(link);
+  }
+  a.append(heading);
+  const rendered=make('div');formatThought(rendered,post.body,post.format===1);
+  const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
+  if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;a.append(make('p',piece));}
+  const more=make('span','Читать полностью →','thought-card-more');more.setAttribute('aria-hidden','true');a.append(more);
+  body.append(meta,a);card.append(body);fragment.append(card);
+ }
+ const status=document.getElementById('thoughts-feed-status');
+ if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
+ if(status&&(query||!items.length)){
+  if(query)box.before(status);
+  status.textContent=!ok?(query?'Не удалось выполнить поиск. Попробуйте ещё раз.':'Не удалось загрузить записи. Попробуйте обновить страницу.')
+   :query?(data.search_limited?'Показано результатов: '+items.length+'. Попробуйте уточнить запрос.':items.length?'Найдено записей: '+items.length+'.':'Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.')
+   :filters.size?'По этим темам и тегам записей нет.':'Пока нет опубликованных записей.';
+  status.hidden=false;
+ }
+})();</script>
+<footer class="site-footer"><p>© <time id="year" datetime="2026">2026</time> Nyarłathøtep</p></footer>
+</div></body></html>
