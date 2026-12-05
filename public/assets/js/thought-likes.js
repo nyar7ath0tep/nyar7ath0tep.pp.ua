@@ -11,11 +11,11 @@
   const countFormat=new Intl.NumberFormat(language);
   const el=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
   const shareText={
-    uk:['Поділитися','Поділитися поштою','Посилання скопійовано.','Скопіюйте посилання','Дії із записом'],
-    ru:['Поделиться','Отправить по почте','Ссылка скопирована.','Скопируйте ссылку','Действия с записью'],
-    en:['Share','Share by email','Link copied.','Copy the link','Post actions'],
+    uk:['Поділитися','Поділитися поштою','Посилання скопійовано.','Скопіювати посилання','Вибрати застосунок','Посилання для копіювання','Не вдалося відкрити меню поширення.'],
+    ru:['Поделиться','Отправить по почте','Ссылка скопирована.','Скопировать ссылку','Выбрать приложение','Ссылка для копирования','Не удалось открыть меню отправки.'],
+    en:['Share','Share by email','Link copied.','Copy link','Choose an app','Link to copy','Could not open the share menu.'],
   }[language];
-  const [shareLabel,emailLabel,copied,copyLink,groupLabel]=shareText;
+  const [shareLabel,emailLabel,copied,copyLink,appLabel,copyFieldLabel,shareError]=shareText;
   const paths={
     like:'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z',
     share:'M8 12.7l8-4.4m-8 5 8 4.4M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13-6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM21 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
@@ -55,35 +55,52 @@
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
     if(!main||!prose||(!reader.dataset.thoughtId&&!slug))return;
     reader.dataset.likesMounted='1';
-    const wrap=el('div','thought-likes'),group=el('div','thought-action-group'),status=el('span','thought-like-status');
-    const button=control('button','like',like),share=control('button','share',shareLabel),email=control('a','email',emailLabel);
-    const count=el('span','thought-like-count'), field=el('input','thought-share-link');
+    const wrap=el('div','thought-likes'),status=el('span','thought-like-status');
+    const button=control('button','like',like),count=el('span','thought-like-count');
     const title=(reader.querySelector('h1')?.textContent||document.title).replace(/\s+/g,' ').trim().slice(0,220);
-    const url=shareURL();
-    email.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);
+    const url=shareURL(), payload={title,url};
     button.setAttribute('aria-pressed','false');count.hidden=true;button.append(count);
-    field.type='url';field.readOnly=true;field.hidden=true;field.value=url;field.setAttribute('aria-label',copyLink);
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
-    group.setAttribute('role','group');group.setAttribute('aria-label',groupLabel);
-    group.append(button,share,email);wrap.append(status,field,group);main.append(wrap);
+    wrap.append(button,status);main.append(wrap);
 
-    share.addEventListener('click',async()=>{
-      status.textContent='';field.hidden=true;
-      try{
-        const payload={title,url};
-        if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(payload))){
-          await navigator.share(payload);
-          return;
-        }
-      }catch(error){if(error.name==='AbortError')return;}
-      try{
-        await navigator.clipboard.writeText(url);
-        status.textContent=copied;
-      }catch{
-        status.textContent=copyLink;
-        field.hidden=false;field.focus();field.select();
-      }
+    let shelf=main.nextElementSibling;
+    if(!shelf?.matches('.thought-reader-footer')){
+      shelf=el('div','page-thoughts thought-reader-footer');
+      shelf.append(el('div','thought-reader-actions'));
+      main.after(shelf);
+    }
+    const menu=el('details','thought-share-menu'),summary=control('summary','share',shareLabel);
+    const panel=el('div','thought-share-panel'),copy=el('button','thought-share-option');
+    const native=el('button','thought-share-option'),email=el('a','thought-share-option');
+    const field=el('input','thought-share-link'),notice=el('span','thought-share-notice');
+    summary.removeAttribute('title');
+    summary.append(shareLabel);
+    copy.type=native.type='button';copy.textContent=copyLink;native.textContent=appLabel;email.textContent=emailLabel;
+    email.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);
+    field.type='url';field.readOnly=true;field.hidden=true;field.value=url;field.setAttribute('aria-label',copyFieldLabel);
+    notice.setAttribute('role','status');notice.setAttribute('aria-atomic','true');
+    try{
+      if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(payload)))panel.append(native);
+    }catch{}
+    panel.append(copy,email,field,notice);menu.append(summary,panel);
+    shelf.querySelector('.thought-reader-actions').append(menu);
+    function resetShare(){notice.textContent='';field.hidden=true;}
+    function showCopyField(){notice.textContent=copyFieldLabel;field.hidden=false;field.focus();field.select();}
+    copy.addEventListener('click',async()=>{
+      resetShare();
+      try{await navigator.clipboard.writeText(url);notice.textContent=copied;}
+      catch{showCopyField();}
     });
+    native.addEventListener('click',async()=>{
+      resetShare();
+      try{await navigator.share(payload);menu.open=false;summary.focus();}
+      catch(error){if(error.name!=='AbortError')notice.textContent=shareError;}
+    });
+    menu.addEventListener('toggle',()=>{if(!menu.open)resetShare();});
+    menu.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&menu.open){event.preventDefault();menu.open=false;summary.focus();}
+    });
+    document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.open=false;});
 
     let endpoint,current,busy=false,loading;
     function update(){
@@ -116,7 +133,7 @@
     void loadState();
     button.addEventListener('click',async()=>{
       if(busy)return;
-      busy=true;button.setAttribute('aria-busy','true');status.textContent='';field.hidden=true;
+      busy=true;button.setAttribute('aria-busy','true');status.textContent='';
       try{
         if(!current)await loadState();
         if(!current||!document.contains(reader)){status.textContent=retry;return;}

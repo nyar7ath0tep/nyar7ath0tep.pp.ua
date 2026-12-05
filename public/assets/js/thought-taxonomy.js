@@ -36,13 +36,16 @@
   }
   if (footer.childElementCount) {
    footer.classList.add('reader-tagline');
-   const shelf = document.createElement('div');
-   shelf.className = 'page-thoughts thought-reader-footer';
-   const row = document.createElement('div');
-   row.className = 'thought-reader-actions';
-   row.append(footer);
-   shelf.append(row);
-   main.after(shelf);
+   let shelf = main.nextElementSibling;
+   if (!shelf?.matches('.thought-reader-footer')) {
+    shelf = document.createElement('div');
+    shelf.className = 'page-thoughts thought-reader-footer';
+    const row = document.createElement('div');
+    row.className = 'thought-reader-actions';
+    shelf.append(row);
+    main.after(shelf);
+   }
+   shelf.querySelector('.thought-reader-actions').prepend(footer);
   } else {
    footer.remove();
   }
