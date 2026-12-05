@@ -150,12 +150,13 @@
   const panel = document.createElement('nav');
   panel.id = 'header-socials';
   panel.className = 'header-socials';
-  panel.setAttribute('aria-label', 'Профілі в соціальних мережах');
+  panel.setAttribute('aria-label', 'Соцмережі, публікації та канали');
   panel.hidden = true;
   const content = document.createElement('div');
   const platformMarks = {
     facebook: 'f', instagram: 'IG', threads: '@', x: '𝕏', tiktok: '♪', youtube: '▶',
     pinterest: 'P', tumblr: 't', medium: 'M', substack: 'S', blogger: 'B', github: 'GH',
+    telegram: '➤', viber: 'Vi', whatsapp: 'WA',
   };
   const publishing = new Set(['medium', 'substack', 'blogger', 'github']);
   const initial = [
@@ -206,28 +207,37 @@
     [
       "Tumblr",
       "https://www.tumblr.com/nyar7ath0tep"
-    ]
+    ],
+    ["Telegram","https://t.me/nyar7ath0tep"],
+    ["Viber","https://nyar7ath0tep.online/viber"],
+    ["WhatsApp","https://nyar7ath0tep.online/whatsapp"]
   ];
   const channelNames = new Set(['telegram', 'viber', 'whatsapp']);
+  const rssLink = "/api/site-content/rss.xml";
+  const rssIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function render(profiles) {
     const seen = new Set();
     const groups = [
       { title: 'Соцмережі', links: [] },
       { title: 'Публікації та проєкти', links: [] },
+      { title: 'Канали', links: [] },
     ];
-    for (const [label, href, platform = label] of profiles) {
+    for (const [label, href, platform = label] of [...profiles, ['RSS: Думки', rssLink, 'rss']]) {
       if (typeof label !== 'string' || !label.trim() || typeof href !== 'string') continue;
+      const isRss = href === rssLink && platform === 'rss';
       let url;
-      try { url = new URL(href); } catch { continue; }
-      if (url.protocol !== 'https:' || url.username || url.password || seen.has(url.href)) continue;
+      try { url = isRss ? new URL(href, location.origin) : new URL(href); } catch { continue; }
+      if ((!isRss && url.protocol !== 'https:') || url.username || url.password || seen.has(url.href)) continue;
       seen.add(url.href);
       const link = document.createElement('a');
-      link.href = url.href;
-      const key = String(platform || label).trim().toLowerCase();
+      link.href = isRss ? rssLink : url.href;
+      const labelKey = label.trim().toLowerCase();
+      const key = channelNames.has(labelKey) ? labelKey : String(platform || label).trim().toLowerCase();
       const mark = document.createElement('span');
       mark.className = 'header-social-mark';
       mark.setAttribute('aria-hidden', 'true');
-      mark.textContent = Object.hasOwn(platformMarks, key) ? platformMarks[key] : [...label.trim().toUpperCase()][0];
+      if (isRss) mark.innerHTML = rssIcon;
+      else mark.textContent = Object.hasOwn(platformMarks, key) ? platformMarks[key] : [...label.trim().toUpperCase()][0];
       const name = document.createElement('span');
       name.textContent = label;
       const arrow = document.createElement('span');
@@ -237,7 +247,8 @@
       link.append(mark, name, arrow);
       const li = document.createElement('li');
       li.append(link);
-      groups[publishing.has(key) ? 1 : 0].links.push(li);
+      const groupIndex = isRss || channelNames.has(key) ? 2 : publishing.has(key) ? 1 : 0;
+      groups[groupIndex].links.push(li);
     }
     const sections = groups.filter((group) => group.links.length).map((group) => {
       const section = document.createElement('section');
@@ -248,11 +259,6 @@
       section.append(title, list);
       return section;
     });
-    if (!sections.length) {
-      const empty = document.createElement('p');
-      empty.textContent = 'Профілі не додано';
-      sections.push(empty);
-    }
     content.replaceChildren(...sections);
   }
   render(initial);
@@ -274,8 +280,7 @@
       .then((data) => {
         if (data?.mode !== 'managed' || !Array.isArray(data.items)) return;
         const rows = data.items
-          .filter((item) => item && !channelNames.has(String(item.body || '').trim().toLowerCase())
-            && !channelNames.has(String(item.title || '').trim().toLowerCase()))
+          .filter(Boolean)
           .map((item) => [item.title, item.link, item.body]);
         const replace = () => render(rows);
         // Never replace the link a keyboard user is currently on.
