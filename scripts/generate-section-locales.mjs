@@ -768,11 +768,6 @@ const dictionary={
       "How we work through it"
     ],
     [
-      "Наприклад",
-      "Например",
-      "An example"
-    ],
-    [
       "З чим можна піти",
       "С чем можно уйти",
       "What you can take away"
@@ -808,11 +803,6 @@ const dictionary={
       "That reveals where the argument needs more precision, not prettier wording."
     ],
     [
-      "Команда хоче зробити продукт «відкритим». Виявляється, це може означати відкритий код, вільний доступ або прозорий спосіб прийняття рішень. Розділивши ці значення, можна домовитися, що саме має бути відкритим зараз, а що поки не входить у задум.",
-      "Команда хочет сделать продукт «открытым». Оказывается, это может означать открытый код, свободный доступ или прозрачный способ принятия решений. Разделив эти значения, можно договориться, что именно должно быть открыто сейчас, а что пока не входит в замысел.",
-      "A team wants its product to be “open.” That might mean open-source code, free access, or transparent decision-making. Once the meanings are separated, the team can agree on what should be open now and what is outside the scope for the time being."
-    ],
-    [
       "З картою понять: визначеннями, зв’язками й явно позначеними суперечностями. Вона допомагає вирішити, що треба переписати, про що домовитися, а що залишити відкритим.",
       "С картой понятий: определениями, связями и явно обозначенными противоречиями. Она помогает решить, что переписать, о чём договориться, а что оставить открытым.",
       "A concept map with definitions, relationships, and explicit contradictions. It helps you decide what to rewrite, what to agree on, and what to leave open."
@@ -826,6 +816,31 @@ const dictionary={
       "Вкладені ромби на темному тлі, обкладинка «Архітектури сенсу».",
       "Вложенные ромбы на тёмном фоне, обложка «Архитектуры смысла».",
       "Nested diamonds on a dark background, cover for Architecture of Meaning."
+    ],
+    [
+      "Приклад розбору власного проєкту",
+      "Пример разбора собственного проекта",
+      "Sample written review: this website"
+    ],
+    [
+      "<strong>Запит.</strong> Як спростити авторський сайт, не втративши його задуму?",
+      "<strong>Запрос.</strong> Как упростить авторский сайт, не потеряв его замысел?",
+      "<strong>Brief.</strong> How can this website be simplified without losing what makes it an author’s site?"
+    ],
+    [
+      "<strong>Критерій.</strong> У кожного розділу має бути своє завдання. Якщо два розділи потрібні читачеві для одного й того самого, варто залишити той, що веде до мети напряму.",
+      "<strong>Критерий.</strong> У каждого раздела своя задача. Если два раздела нужны читателю для одного и того же, стоит оставить тот, который ведёт к цели напрямую.",
+      "<strong>Criterion.</strong> Each section should serve a distinct purpose. If two sections meet the same reader need, keep the one that does it more directly."
+    ],
+    [
+      "<strong>Рішення.</strong> Візитка знайомить з автором, а <a href=\"/thoughts\">«Думки»</a> ведуть до повних текстів. Окрема стрічка «Головне» дублювала шлях до читання, тож її прибрано. Старі посилання на стрічку ведуть на візитку.",
+      "<strong>Решение.</strong> Визитка знакомит с автором, а <a href=\"/thoughts\">«Мысли»</a> ведут к полным текстам. Отдельная лента «Главное» дублировала путь к чтению, поэтому её убрали. Старые ссылки на ленту ведут на визитку.",
+      "<strong>Recommendation.</strong> The home page introduces the author; <a href=\"/thoughts\">Thoughts</a> leads to the full pieces. The separate activity feed duplicated that route, so it was removed. Old feed links now go to the home page."
+    ],
+    [
+      "<strong>Перевірка.</strong> З візитки можна відкрити «Думки» й перейти до повного тексту. Старе посилання на стрічку відкриває візитку тією ж мовою.",
+      "<strong>Проверка.</strong> С визитки можно открыть «Мысли» и перейти к полному тексту. Старая ссылка на ленту открывает визитку на том же языке.",
+      "<strong>Check.</strong> From the home page, readers can open Thoughts and choose a piece to read in full. An old feed link takes them to the home page in the same language."
     ]
   ],
   "practice/inzheneriia-znannia": [
