@@ -127,17 +127,26 @@
    const card=mk('article','panel activity-card');const body=typeof item.body==='string'?item.body:'';
    const image=href(item.image_url);if(image){const img=mk('img','activity-photo');img.alt='';img.referrerPolicy='no-referrer';img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});img.src=image;card.append(img);}
    const demo=item.title.startsWith('ДЕМО · ');
-   const meta=mk('p','activity-meta kicker',demo?'ДЕМО':item.pinned?'Закріплено':'Запис автора');
+   const link=href(item.link), target=link?new URL(link):null;
+   const path=target?.origin===location.origin?target.pathname.replace(/\.html$/, '').replace(/\/$/, ''):'';
+   const thought=/^\/thoughts\/[a-z0-9-]+$/.test(path)||(path==='/thoughts'&&target.searchParams.has('post'));
+   const idea=path.startsWith('/ideas/'), practice=path.startsWith('/practice/');
+   const kind=thought?'Нова думка':idea?'Ідея':practice?'Практика':'Нотатка';
+   card.dataset.feedChannel='site';
+   const meta=mk('p','activity-meta kicker','Сайт · '+kind+(demo?' · ДЕМО':'')+(item.pinned?' · Закріплено':''));
    const ms=Date.parse(item.published_at);if(Number.isFinite(ms)){const time=mk('time','',formatter.format(ms));time.dateTime=new Date(ms).toISOString();meta.append(' · ',time);}
    card.append(meta,mk('h2','',demo?item.title.slice('ДЕМО · '.length):item.title));
    for(const line of body.split(/\r?\n/))if(line.trim())card.append(mk('p','activity-body',line));
-   const link=href(item.link);if(link){const a=mk('a','activity-link','Відкрити ↗');a.href=link;card.append(a);}
+   if(link){
+    const label=thought||path==='/thoughts'?'Читати в «Думках»':idea||path==='/ideas'?'Перейти до «Ідей»':practice||path==='/practice'?'Перейти до «Практики»':target.origin===location.origin?'Відкрити на сайті':'Відкрити на '+target.hostname+' ↗';
+    const a=mk('a','activity-link',label);a.href=link;card.append(a);
+   }
    list.append(card);
   }
   if(list.children.length)(root.querySelector('.source-tabs') || header).after(list);
  }
  if(mode==='manual'){for(const s of ['.filters','#activity-status','#activity-list','#activity-example']){const n=root.querySelector(s);if(n)n.hidden=true;}}
- else{const script=mk('script');script.src='/assets/js/activity.js?v=publishing1';document.head.append(script);}
+ else{const script=mk('script');script.src='/assets/js/activity.js?v=source-labels1';document.head.append(script);}
 })();
 </script>
 <script>(()=>{const main=document.querySelector('main.page-activity');const list=document.querySelector('#activity-list');if(!main||!list)return;const observe=()=>{if(list.querySelector('article')){main.dataset.feedImported='true';watch.disconnect();}};const watch=new MutationObserver(observe);watch.observe(list,{childList:true});observe();})();</script>
@@ -156,6 +165,8 @@
   return '';
  }
  const src=(card,isImport)=>{
+  const channel=card.dataset.feedChannel;
+  if(channel==='site'||(isImport&&Object.hasOwn(domains,channel)))return channel;
   const meta=(card.querySelector('.activity-meta')?.firstChild?.textContent||'').split('·',1)[0].trim().toLowerCase();
   if(meta==='демо')return 'site';
   if(isImport){if(Object.hasOwn(aliases,meta))return aliases[meta];if(Object.hasOwn(domains,meta))return meta;}

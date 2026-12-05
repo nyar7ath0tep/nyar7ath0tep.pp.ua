@@ -11,6 +11,11 @@
     } catch {}
     return null;
   };
+  const sourceNames=Object.freeze({blogger:'Blogger',medium:'Medium',substack:'Substack',github:'GitHub',facebook:'Facebook',x:'X',twitter:'X','x (twitter)':'X',instagram:'Instagram',threads:'Threads',tiktok:'TikTok',youtube:'YouTube',pinterest:'Pinterest',tumblr:'Tumblr'});
+  function sourceInfo(source) {
+    const raw=String(source||'').trim().slice(0,70), key=raw.toLowerCase();
+    return { channel:key==='twitter'||key==='x (twitter)'?'x':key, label:Object.hasOwn(sourceNames,key)?sourceNames[key]:raw };
+  }
   const dt = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeZone: 'Europe/Kyiv' });
   const sample = document.querySelector('#activity-example');
   const controls = document.querySelector('.filters');
@@ -26,14 +31,16 @@
     for (const p of items) {
       const card = document.createElement('article'); card.className = 'panel activity-card';
       const meta = document.createElement('div'); meta.className = 'activity-meta kicker';
-      meta.append(String(p.source || 'Nyarłathøtep').slice(0,70) + ' · ');
+      const source=sourceInfo(p.source);
+      if(source.channel)card.dataset.feedChannel=source.channel;
+      meta.append((source.label||'Зовнішнє джерело') + ' · Анонс · ');
       const time = document.createElement('time'); time.dateTime = new Date(p.when).toISOString(); time.textContent = dt.format(p.when); meta.append(time); card.append(meta);
       if (p.title) { const h = document.createElement('h2'); h.textContent = String(p.title).slice(0,220); card.append(h); }
       if (p.text) { const body = document.createElement('p'); body.className = 'activity-body'; body.textContent = String(p.text).slice(0,10000); card.append(body); }
       const image = allowed(p.image,true);
       if (image) { const img = document.createElement('img'); img.className = 'activity-photo'; img.src = image; img.alt = typeof p.alt === 'string' ? p.alt : ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.addEventListener('error', () => img.remove(), { once: true }); card.append(img); }
       const link = allowed(p.url);
-      if (link) { const a = document.createElement('a'); a.className = 'activity-link'; a.href = link; a.textContent = 'Оригінал публікації ↗'; card.append(a); }
+      if (link) { const a = document.createElement('a'); a.className = 'activity-link'; a.href = link; a.textContent = source.label ? 'Відкрити в '+source.label+' ↗' : 'Відкрити оригінал ↗'; card.append(a); }
       const canonical = allowed(p.article_url, true);
       if (canonical) {
         const u = new URL(canonical);
@@ -42,7 +49,7 @@
           const more = document.createElement('a');
           more.className = 'activity-link';
           more.href = card.dataset.editorialUrl;
-          more.textContent = 'Читати на сайті';
+          more.textContent = 'Читати в «Думках»';
           card.append(more);
         }
       }
