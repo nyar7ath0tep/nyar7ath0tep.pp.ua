@@ -14,5 +14,6 @@ const { lang, home, head, after, relativeNav, active } = Astro.props;
     <SiteFooter {home} />
   </div>
   {after && <Fragment set:html={after} />}
+<script is:inline src="/api/site-content/languages.js" defer></script>
 </body>
 </html>
