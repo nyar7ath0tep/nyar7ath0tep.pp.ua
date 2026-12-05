@@ -1,0 +1,30 @@
+
+.page-support .support-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:end;min-block-size:clamp(16rem,38vw,25rem);margin:0 0 clamp(1.4rem,4vw,2.25rem);padding:clamp(1rem,4vw,3rem);border:1px solid var(--line);border-radius:var(--radius);background:#181522}
+.page-support .support-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100c17f0 0%,#100c1780 52%,#100c1720 100%),linear-gradient(0deg,#100c17bd,transparent 74%),url("/assets/images/support-lighthouse.webp") center 56%/cover}
+.page-support .support-hero h1{margin:.28rem 0 .6rem;line-height:1.03}
+.page-support .support-hero p:not(.kicker){max-width:33ch;margin:0;color:#eee5f6;font-size:clamp(1rem,2.2vw,1.17rem)}
+.support-impact{margin-bottom:clamp(1.5rem,5vw,2.8rem)}
+.support-impact h2,.support-payments h2{margin:0 0 .7rem}
+.support-impact ul{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:0;padding:0;list-style:none}
+.support-impact li{flex:1 1 10rem;padding:.65rem 0 0;border-top:1px solid var(--line);color:var(--muted)}
+.support-payments{margin-bottom:1.5rem}
+.support-payments .kicker{margin-bottom:.35rem}
+.support-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.support-method{min-width:0;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.support-glyph{display:inline-grid;place-items:center;min-inline-size:2.1rem;min-block-size:2.1rem;border-radius:.5rem;background:#2a2037;color:var(--accent);font-weight:750;margin-bottom:.4rem}
+.support-method h3{margin:0 0 .2rem}
+.support-method p{margin:.35rem 0;color:var(--muted)}
+.support-crypto{grid-column:1/-1}
+.support-crypto summary{cursor:pointer;line-height:1.55}
+.support-crypto summary .support-glyph{margin:0 .35rem 0 0}
+.support-method-title{font-size:1.08rem;font-weight:700}
+.support-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.7rem 0}
+.support-selectors label{display:grid;gap:.2rem;min-width:0;font-size:.86rem}
+.support-selectors select,.support-wallet button{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:.48rem;background:var(--bg);color:var(--text);font:inherit}
+.support-wallet button{width:auto;margin:.55rem .5rem .2rem 0;cursor:pointer}
+.support-wallet code{display:block;padding:.5rem;overflow-wrap:anywhere;color:var(--accent);background:var(--bg)}
+.support-bank-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.support-network-warning{font-size:.84rem}
+.page-support [hidden]{display:none!important}
+@media(max-width:560px){.support-method-grid{grid-template-columns:minmax(0,1fr)}.page-support .support-hero::before{background-position:62% center}}
+@media(max-width:360px){.support-selectors{grid-template-columns:minmax(0,1fr)}}
