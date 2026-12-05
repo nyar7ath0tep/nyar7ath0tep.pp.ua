@@ -423,16 +423,6 @@ const dictionary={
       "Від ідей до есе й нотаток: «Думки»",
       "От идей к эссе и заметкам: «Мысли»",
       "From ideas to essays and notes: Thoughts"
-    ],
-    [
-      "Перейти до ідеї",
-      "Перейти к идее",
-      "Jump to an idea"
-    ],
-    [
-      "Сім ідей",
-      "Семь идей",
-      "Seven ideas"
     ]
   ],
   "quotes": [
