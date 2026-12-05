@@ -60,7 +60,9 @@
         }
         section.append(list);
       }else section.append(el('p',strings.empty));
-      reader.append(section);
+      const prose=reader.querySelector('.reader-prose');
+      if(prose) prose.after(section);
+      else reader.append(section);
       if(!data.sitekey) return;
       const form=el('form','','thought-comments-form');
       const nameLabel=el('label',strings.name), bodyLabel=el('label',strings.body);
