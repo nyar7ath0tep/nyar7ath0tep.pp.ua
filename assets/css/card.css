@@ -130,28 +130,22 @@
     .card-language-switcher a { inline-size: 44px; min-block-size: 40px; }
 }
 
-/* One scrollable row for the 12 networks. Channels keep their own row. */
+/* Networks wrap naturally; contact channels keep their own row. */
 #social-links {
     width: min(100%, 660px);
     margin: 12px auto;
-    overflow-x: auto;
-    scroll-padding-inline: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line) transparent;
 }
 #social-links .card-network-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    inline-size: max-content;
+    justify-content: center;
     gap: clamp(3px, 1.1vw, 7px);
-    margin-inline: auto;
     padding: 4px;
 }
+/* Keep distinct groups in the source for the shared link settings. */
 #social-links :is(.publication-links, .profile-links) {
-    flex: none;
-    flex-wrap: nowrap;
-    inline-size: max-content;
-    margin: 0;
+    display: contents;
 }
 :is(#social-links .publication-links, #social-links .profile-links, #channels) > a {
     border: 1px solid rgb(199 165 255 / .2);
