@@ -3,3 +3,8 @@
 .thought-comments-list li{padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.thought-comments-list small{margin-inline-start:.7rem}.thought-comments-list p{white-space:pre-wrap;margin:.3rem 0}
 .thought-comments-form{display:grid;gap:.75rem}.thought-comments-form label{display:grid;gap:.25rem}.thought-comments-form :is(input,textarea){width:100%;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface,#12121e);color:inherit;font:inherit;box-sizing:border-box}.thought-comments-form textarea{resize:vertical}
 .thought-comments-form .button{justify-self:start}.thought-comments-form .button:disabled{opacity:.55}.thought-comments-form small,.thought-comments-list small{color:var(--muted)}.thought-comments-form [role=status]{margin:0;min-height:1.3em}
+.thought-comments-controls{display:grid;gap:.75rem}
+.thought-comments-form [hidden]{display:none!important}
+.thought-comments-form .thought-comments-status{margin:0;padding:.75rem .9rem;border:1px solid #74618a;border-radius:.55rem;background:#231b30;color:#f4eaff}
+.thought-comments-form .thought-comments-status[data-state=success]{border-color:#518477;background:#182e29;color:#daf4e9}
+.thought-comments-form .thought-comments-status[data-state=error]{border-color:#a46778;background:#331f2b;color:#ffe2ea}
