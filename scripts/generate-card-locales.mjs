@@ -15,14 +15,14 @@ const languages = {
     "locale": "ru_RU",
     "name": "Русский",
     "label": "Язык визитки",
-    "note": "Остальные разделы пока на украинском."
+    "note": "Некоторые разделы пока на украинском."
   },
   "en": {
     "path": "/en/",
     "locale": "en_GB",
     "name": "English",
     "label": "Visiting card language",
-    "note": "The other sections are currently in Ukrainian."
+    "note": "Some sections are still in Ukrainian."
   }
 };
 const flags = {
@@ -332,6 +332,8 @@ function renderLocales(ukrainian) {
         entry.inLanguage = code;
         return open+'\n'+JSON.stringify(graph,null,2)+'\n'+close;
       });
+    page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
+    page = page.replace(/<a hreflang="uk" href="\/(ru|en)\//g,'<a href="/$1/');
     result[code] = page;
   }
   return result;

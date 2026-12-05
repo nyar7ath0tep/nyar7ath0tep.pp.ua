@@ -86,11 +86,19 @@ const cardInterface = {
   const nav=document.getElementById('main-navigation');
   if(!nav||location.protocol!=='https:')return;
   const keys=new Set(['activity','persona','ideas','practice','thoughts','quotes','contacts','support']);
+  const localizedSections = new Set(["persona","contacts","support","practice","ideas","quotes"]);
+  const localePrefix = cardLanguage==='ru'||cardLanguage==='en'?'/'+cardLanguage:'';
+  const targetPath = path => localePrefix && path.startsWith(localePrefix+'/') ? path.slice(localePrefix.length) : path;
+  const menuHref = u => {
+    if(!localePrefix || u.origin!==location.origin || u.pathname.startsWith(localePrefix+'/'))return u;
+    const key=u.pathname.replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'');
+    return localizedSections.has(key)?new URL(localePrefix+'/'+key+'/'+u.search+u.hash,location.origin):u;
+  };
   const links=new Map();
   for(const anchor of nav.querySelectorAll(':scope > a[href]')){
     try{
       const u=new URL(anchor.href);
-      const key=u.pathname.replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'');
+      const key=targetPath(u.pathname).replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'');
       if(u.origin===location.origin&&keys.has(key)&&!links.has(key))links.set(key,anchor);
     }catch{}
   }
@@ -117,8 +125,9 @@ const cardInterface = {
       for(const item of data.items){
         const anchor=links.get(item.key);
         if(!anchor)continue;
-        const dest=item.href===undefined?new URL(anchor.href):parseTarget(item.href);
-        if(!dest)return;
+        const rawTarget=item.href===undefined?new URL(anchor.href):parseTarget(item.href);
+        if(!rawTarget)return;
+        const dest=menuHref(rawTarget);
         targets.set(item.key,dest);
         if(item.visible&&dest.origin===location.origin&&route(dest.pathname)===route(location.pathname)&&(!dest.search||dest.search===location.search)&&(!dest.hash||dest.hash===location.hash)){
           current.push({key:item.key,specificity:Number(Boolean(dest.search))+Number(Boolean(dest.hash))});
@@ -134,7 +143,7 @@ const cardInterface = {
         if(item.href!==undefined)anchor.href=dest.href;
         if(active===item.key)anchor.setAttribute('aria-current','page');
         else if(active||!sameOriginal)anchor.removeAttribute('aria-current');
-        if(!document.querySelector('.card-locale-note')&&anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
+        if(!localePrefix&&anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
         nav.append(anchor);
       }
     }).catch(()=>{});
