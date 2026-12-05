@@ -334,6 +334,7 @@ function renderLocales(ukrainian) {
       });
     page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     page = page.replace(/<a hreflang="uk" href="\/(ru|en)\//g,'<a href="/$1/');
+    page = page.replace(/href="\/(practice\/(?:kultura-dumky|arkhitektura-sensu|inzheneriia-znannia))"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     result[code] = page;
   }
   return result;

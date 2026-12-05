@@ -62,6 +62,16 @@ const common=[
     "Підтримка",
     "Поддержка",
     "Support"
+  ],
+  [
+    "Навігація між ідеями",
+    "Навигация между идеями",
+    "Navigate between ideas"
+  ],
+  [
+    "Інші напрями практики",
+    "Другие направления практики",
+    "Other areas of practice"
   ]
 ];
 const languageLabels={
@@ -229,68 +239,6 @@ const dictionary={
       "Скопіюйте адресу вручну.",
       "Скопируйте адрес вручную.",
       "Copy the address manually."
-    ]
-  ],
-  "support": [
-    [
-      "Як підтримати авторський проєкт Н’ярлатхотепа.",
-      "Как поддержать авторский проект Ньярлатхотепа.",
-      "How to support Nyarłathøtep’s independent project."
-    ],
-    [
-      "ДОНАТИ",
-      "ДОНАТЫ",
-      "DONATIONS"
-    ],
-    [
-      "Підтримайте роботу над текстами й сайтом.",
-      "Поддержите работу над текстами и сайтом.",
-      "Support the writing and the work that goes into this site."
-    ],
-    [
-      "Посилання для донату",
-      "Ссылка для доната",
-      "Donation link"
-    ],
-    [
-      "Посилання ще не додано.",
-      "Ссылка пока не добавлена.",
-      "No link has been added yet."
-    ],
-    [
-      "СПОСІБ",
-      "СПОСОБ",
-      "METHOD"
-    ],
-    [
-      "Банківський переказ",
-      "Банковский перевод",
-      "Bank transfer"
-    ],
-    [
-      "Реквізити ще не додано.",
-      "Реквизиты пока не добавлены.",
-      "Transfer details have not been added yet."
-    ],
-    [
-      "Поки що можна",
-      "Пока можно",
-      "In the meantime, you can"
-    ],
-    [
-      "зв’язатися з автором",
-      "связаться с автором",
-      "contact the author"
-    ],
-    [
-      "або поділитися",
-      "или поделиться",
-      "or share"
-    ],
-    [
-      "ідеями проєкту",
-      "идеями проекта",
-      "the ideas behind the project"
     ]
   ],
   "practice": [
@@ -538,6 +486,411 @@ const dictionary={
       "Следующая цитата",
       "Next quote"
     ]
+  ],
+  "support": [
+    [
+      "Як підтримати авторський проєкт Н’ярлатхотепа.",
+      "Как поддержать авторский проект Ньярлатхотепа.",
+      "How to support Nyarłathøtep’s independent project."
+    ],
+    [
+      "ДОНАТИ",
+      "ДОНАТЫ",
+      "DONATIONS"
+    ],
+    [
+      "Підтримайте роботу над текстами й сайтом.",
+      "Поддержите работу над текстами и сайтом.",
+      "Support the writing and the work that goes into this site."
+    ],
+    [
+      "Поки що можна",
+      "Пока можно",
+      "In the meantime, you can"
+    ],
+    [
+      "зв’язатися з автором",
+      "связаться с автором",
+      "contact the author"
+    ],
+    [
+      "або поділитися",
+      "или поделиться",
+      "or share"
+    ],
+    [
+      "ідеями проєкту",
+      "идеями проекта",
+      "the ideas behind the project"
+    ]
+  ],
+  "ideas/teoriia-nichoho": [
+    [
+      "Теорія всього мала б починатися з того самого начала, з якого походить усе, що вона намагається пояснити. Це вимога до початку теорії, а не обіцянка, що одного речення…",
+      "Теория всего должна начинаться с того же начала, из которого происходит всё, что она пытается объяснить. Это требование к началу теории…",
+      "A theory of everything should begin where everything it seeks to explain begins. This is a requirement for the theory’s starting point…"
+    ],
+    [
+      "Теорія Нічого",
+      "Теория Ничего",
+      "Theory of Nothing"
+    ],
+    [
+      "0 · Вихідна теза",
+      "0 · Исходный тезис",
+      "0 · Starting thesis"
+    ],
+    [
+      "Усі ідеї",
+      "Все идеи",
+      "All ideas"
+    ],
+    [
+      "Крапля недосконалості",
+      "Капля несовершенства",
+      "A Drop of Imperfection"
+    ],
+    [
+      "Теорія всього мала б починатися з того самого начала, з якого походить усе, що вона намагається пояснити. Це вимога до початку теорії, а не обіцянка, що одного речення вистачить для пояснення світу.",
+      "Теория всего должна начинаться с того же начала, из которого происходит всё, что она пытается объяснить. Это требование к началу теории, а не обещание, что одного предложения хватит для объяснения мира.",
+      "A theory of everything should begin where everything it seeks to explain begins. This is a requirement for the theory’s starting point, not a promise that one sentence can explain the world."
+    ],
+    [
+      "Не порожнеча",
+      "Не пустота",
+      "Not emptiness"
+    ],
+    [
+      "«Небуття немає» не означає, що десь існує особливий предмет на ім’я Ніщо. Коли ми кажемо «нічого немає в кімнаті», зазвичай маємо на увазі відсутність того, що шукали, а не відсутність кімнати, простору чи самого спостереження.",
+      "«Небытия нет» не означает, что где-то существует особый предмет по имени Ничто. Когда мы говорим «в комнате ничего нет», обычно имеем в виду отсутствие того, что искали, а не отсутствие комнаты, пространства или самого наблюдения.",
+      "“There is no nonbeing” does not mean that somewhere there is a special object called Nothing. When we say “there’s nothing in the room,” we usually mean that what we were looking for is absent, not that the room, space, or the act of observing is absent."
+    ],
+    [
+      "Абсолютне небуття не варто уявляти порожнім місцем: місце вже було б чимось.",
+      "Абсолютное небытие не стоит представлять пустым местом: место уже было бы чем-то.",
+      "Absolute nonbeing should not be pictured as an empty place: a place would already be something."
+    ],
+    [
+      "Тут важливо не зробити з заперечення причину, яка нібито щось створила. Ідея починається з іншого питання: які можливості лишаються, коли те, чого не може бути, виключено?",
+      "Здесь важно не превращать отрицание в причину, которая якобы что-то создала. Идея начинается с другого вопроса: какие возможности остаются, когда исключено то, чего не может быть?",
+      "The point is not to turn a negation into a cause that supposedly created something. The idea starts with a different question: what possibilities remain once we rule out what cannot be?"
+    ],
+    [
+      "Визначати через неможливе",
+      "Определять через невозможное",
+      "Defining through impossibility"
+    ],
+    [
+      "Річ можна описувати переліком властивостей. Можна запитати інакше: без чого вона перестає бути собою? Для атома показовий приклад — ядро без протонів не є ядром атома жодного хімічного елемента. Спосіб відокремити атом від неатома не вичерпує його фізики, але дає необхідну межу.",
+      "Вещь можно описать перечнем свойств. Можно спросить иначе: без чего она перестаёт быть собой? Для атома показателен такой пример: ядро без протонов не является ядром атома ни одного химического элемента. Способ отличить атом от неатома не исчерпывает его физику, но задаёт необходимую границу.",
+      "You can describe a thing by listing its properties. Or you can ask what it cannot do without and still be itself. An atom is a useful example: a nucleus without protons is not the nucleus of an atom of any chemical element. This distinction does not exhaust the physics of atoms, but it draws a necessary boundary."
+    ],
+    [
+      "Цей прийом корисний там, де перелік усіх допустимих варіантів був би довгим. Проте необхідна умова не обов’язково достатня: з того, що без певної ознаки річ неможлива, не випливає, що самої ознаки досить.",
+      "Этот приём полезен там, где перечень всех допустимых вариантов был бы длинным. Однако необходимое условие не обязательно достаточно: из того, что без определённого признака вещь невозможна, не следует, что самого признака достаточно.",
+      "This approach is useful when a list of all the admissible cases would be long. But a necessary condition is not always sufficient: the fact that something cannot exist without a feature does not mean that feature is enough on its own."
+    ],
+    [
+      "Від тези до теорії",
+      "От тезиса к теории",
+      "From thesis to theory"
+    ],
+    [
+      "Фраза про небуття задає онтологічний початок. Визначення через неможливе задає метод роботи. Це різні твердження, і перше не доводить другого саме по собі. Відкрите завдання — показати, чи можна з такого початку послідовно вивести щось більше, ніж загальний спосіб ставити питання.",
+      "Фраза о небытии задаёт онтологическое начало. Определение через невозможное задаёт метод работы. Это разные утверждения, и первое само по себе не доказывает второго. Открытая задача: показать, можно ли из такого начала последовательно вывести нечто большее, чем общий способ задавать вопросы.",
+      "The statement about nonbeing gives us an ontological starting point. Defining through impossibility gives us a method. These are different claims, and the first does not by itself prove the second. The open task is to show whether this starting point can yield anything more than a general way of asking questions."
+    ],
+    [
+      "Небуття немає",
+      "Небытия нет",
+      "There is no nonbeing"
+    ],
+    [
+      "Що означає «небуття немає» і чому інколи простіше зрозуміти річ, почавши з того, чим вона не може бути.",
+      "Что означает «небытия нет» и почему иногда проще понять вещь, начав с того, чем она не может быть.",
+      "What “there is no nonbeing” means and why it can be easier to understand something by starting with what it cannot be."
+    ],
+    [
+      "Знак порожньої множини на темному тлі, обкладинка «Теорії Нічого».",
+      "Знак пустого множества на тёмном фоне, обложка «Теории Ничего».",
+      "The empty-set symbol on a dark background, cover for the Theory of Nothing."
+    ],
+    [
+      "Теорії Нічого",
+      "Теории Ничего",
+      "Theory of Nothing"
+    ]
+  ],
+  "practice/kultura-dumky": [
+    [
+      "Усі напрями практики",
+      "Все направления практики",
+      "All areas of practice"
+    ],
+    [
+      "НАПРЯМ ПРАКТИКИ",
+      "НАПРАВЛЕНИЕ ПРАКТИКИ",
+      "AREA OF PRACTICE"
+    ],
+    [
+      "Культура думки",
+      "Культура мысли",
+      "Culture of Thought"
+    ],
+    [
+      "Архітектура сенсу",
+      "Архитектура смысла",
+      "Architecture of Meaning"
+    ],
+    [
+      "Інженерія знання",
+      "Инженерия знания",
+      "Knowledge Engineering"
+    ],
+    [
+      "З чим можна прийти",
+      "С чем можно прийти",
+      "What you can bring"
+    ],
+    [
+      "Як відбувається розбір",
+      "Как проходит разбор",
+      "How we work through it"
+    ],
+    [
+      "Наприклад",
+      "Например",
+      "An example"
+    ],
+    [
+      "З чим можна піти",
+      "С чем можно уйти",
+      "What you can take away"
+    ],
+    [
+      "Обговорити запит",
+      "Обсудить запрос",
+      "Discuss your question"
+    ],
+    [
+      "Формат і умови обговорюємо за запитом.",
+      "Формат и условия обсуждаем по запросу.",
+      "We’ll discuss the format and terms when you get in touch."
+    ],
+    [
+      "Від розмитого занепокоєння до запитання, з яким можна працювати.",
+      "От смутного беспокойства к вопросу, с которым можно работать.",
+      "Turn a vague concern into a question you can work with."
+    ],
+    [
+      "З рішенням, яке давно відкладається. Із суперечкою, в якій усі наводять аргументи, але незрозуміло, про що сперечаються. Або з думкою, яка здається переконливою, доки не спробуєш назвати її підстави.",
+      "С решением, которое давно откладывается. Со спором, в котором все приводят аргументы, но неясно, о чём спорят. Или с мыслью, которая кажется убедительной, пока не попробуешь назвать её основания.",
+      "A decision you’ve been putting off. An argument in which everyone has reasons but nobody is sure what the dispute is about. Or an idea that seems convincing until you try to say what it rests on."
+    ],
+    [
+      "Не потрібно приносити готове формулювання. Можна почати з того, що сталося, які висновки ти вже зробив і що в цих висновках викликає сумнів.",
+      "Не нужно приносить готовую формулировку. Можно начать с того, что произошло, какие выводы ты уже сделал и что в них вызывает сомнение.",
+      "You don’t need to have a question ready. Start with what happened, what you’ve already concluded, and what makes you doubt those conclusions."
+    ],
+    [
+      "Спочатку відділяємо спостереження від оцінок. Далі дивимося, що в запитанні вже прийнято за істину, які є альтернативні пояснення і що могло б змінити висновок.",
+      "Сначала отделяем наблюдения от оценок. Затем смотрим, что в вопросе уже принято за истину, какие есть альтернативные объяснения и что могло бы изменить вывод.",
+      "First we separate observations from judgments. Then we look at what the question takes for granted, what other explanations fit, and what might change the conclusion."
+    ],
+    [
+      "Не зводимо розмову до поради «зроби так»: важливо зрозуміти, за якими критеріями ти сам зможеш обрати.",
+      "Мы не сводим разговор к совету «сделай так»: важно понять, по каким критериям ты сам сможешь выбрать.",
+      "The conversation doesn’t boil down to “do this.” The point is to find criteria you can use to make your own choice."
+    ],
+    [
+      "Запитання «Чи варто кидати проєкт?» може змішувати дві різні речі: чи цінна сама мета і чи підходить теперішній спосіб роботи. Якщо їх розвести, з’являється третій варіант: не відмовлятися від мети, але перевірити інший спосіб дістатися до неї.",
+      "Вопрос «Стоит ли бросать проект?» может смешивать две вещи: ценна ли сама цель и подходит ли нынешний способ работы. Если их разделить, появится третий вариант: не отказываться от цели, а попробовать другой способ её достичь.",
+      "“Should I quit this project?” can conflate two questions: is the goal worthwhile, and is the current way of working right for it? Separate them and a third option appears: keep the goal and try a different way to reach it."
+    ],
+    [
+      "З точнішим запитанням, переліком явних припущень і наступним кроком: що перевірити, про що поговорити або за якими ознаками приймати рішення.",
+      "С более точным вопросом, списком явных предположений и следующим шагом: что проверить, о чём поговорить или по каким признакам принять решение.",
+      "A more precise question, a list of explicit assumptions, and a next step: what to check, what to discuss, or what signs to base a decision on."
+    ]
+  ],
+  "practice/arkhitektura-sensu": [
+    [
+      "Усі напрями практики",
+      "Все направления практики",
+      "All areas of practice"
+    ],
+    [
+      "НАПРЯМ ПРАКТИКИ",
+      "НАПРАВЛЕНИЕ ПРАКТИКИ",
+      "AREA OF PRACTICE"
+    ],
+    [
+      "Культура думки",
+      "Культура мысли",
+      "Culture of Thought"
+    ],
+    [
+      "Архітектура сенсу",
+      "Архитектура смысла",
+      "Architecture of Meaning"
+    ],
+    [
+      "Інженерія знання",
+      "Инженерия знания",
+      "Knowledge Engineering"
+    ],
+    [
+      "З чим можна прийти",
+      "С чем можно прийти",
+      "What you can bring"
+    ],
+    [
+      "Як відбувається розбір",
+      "Как проходит разбор",
+      "How we work through it"
+    ],
+    [
+      "Наприклад",
+      "Например",
+      "An example"
+    ],
+    [
+      "З чим можна піти",
+      "С чем можно уйти",
+      "What you can take away"
+    ],
+    [
+      "Обговорити запит",
+      "Обсудить запрос",
+      "Discuss your question"
+    ],
+    [
+      "Формат і умови обговорюємо за запитом.",
+      "Формат и условия обсуждаем по запросу.",
+      "We’ll discuss the format and terms when you get in touch."
+    ],
+    [
+      "Розібрати, як пов’язані поняття, коли слова вже є, а спільного розуміння ще немає.",
+      "Разобраться, как связаны понятия, когда слова уже есть, а общего понимания ещё нет.",
+      "Work out how the concepts relate when people already share the words but not the meaning."
+    ],
+    [
+      "З ідеєю проєкту, чернеткою тексту або дискусією, де учасники вживають однакові слова в різних значеннях. Наприклад, усі згодні, що потрібна «свобода», але один говорить про відсутність заборон, а інший — про наявність реального вибору.",
+      "С идеей проекта, черновиком текста или дискуссией, где участники употребляют одни и те же слова в разных значениях. Например, все согласны, что нужна «свобода», но один говорит об отсутствии запретов, а другой — о наличии реального выбора.",
+      "A project idea, a draft, or a discussion in which people use the same words to mean different things. Everyone may agree that “freedom” matters, for instance, while one person means the absence of restrictions and another means having a real choice."
+    ],
+    [
+      "Виписуємо ключові поняття й дивимося, яку роботу кожне виконує у твоєму міркуванні. Де визначення описує явище, а де воно лише відділяє своє від чужого? Який висновок перестає працювати, якщо змінити одне припущення?",
+      "Выписываем ключевые понятия и смотрим, какую работу каждое выполняет в твоём рассуждении. Где определение описывает явление, а где только отделяет своё от чужого? Какой вывод перестаёт работать, если изменить одно предположение?",
+      "We list the key concepts and look at what each one does in your reasoning. Where does a definition describe a phenomenon, and where does it merely draw a line between what belongs and what doesn’t? Which conclusion stops holding if you change one assumption?"
+    ],
+    [
+      "Так виявляються місця, де аргумент потребує уточнення, а не красивішої фрази.",
+      "Так становятся видны места, где аргументу нужно уточнение, а не более красивая фраза.",
+      "That reveals where the argument needs more precision, not prettier wording."
+    ],
+    [
+      "Команда хоче зробити продукт «відкритим». Виявляється, це може означати відкритий код, вільний доступ або прозорий спосіб прийняття рішень. Розділивши ці значення, можна домовитися, що саме має бути відкритим зараз, а що поки не входить у задум.",
+      "Команда хочет сделать продукт «открытым». Оказывается, это может означать открытый код, свободный доступ или прозрачный способ принятия решений. Разделив эти значения, можно договориться, что именно должно быть открыто сейчас, а что пока не входит в замысел.",
+      "A team wants its product to be “open.” That might mean open-source code, free access, or transparent decision-making. Once the meanings are separated, the team can agree on what should be open now and what is outside the scope for the time being."
+    ],
+    [
+      "З картою понять: визначеннями, зв’язками й явно позначеними суперечностями. Вона допомагає вирішити, що треба переписати, про що домовитися, а що залишити відкритим.",
+      "С картой понятий: определениями, связями и явно обозначенными противоречиями. Она помогает решить, что переписать, о чём договориться, а что оставить открытым.",
+      "A concept map with definitions, relationships, and explicit contradictions. It helps you decide what to rewrite, what to agree on, and what to leave open."
+    ],
+    [
+      "Як розібратися у зв’язках між поняттями, коли слова вже є, а спільного розуміння ще немає.",
+      "Как разобраться в связях между понятиями, когда слова уже есть, а общего понимания ещё нет.",
+      "How to make sense of the relationships between concepts when people share the words but not the meaning."
+    ],
+    [
+      "Вкладені ромби на темному тлі, обкладинка «Архітектури сенсу».",
+      "Вложенные ромбы на тёмном фоне, обложка «Архитектуры смысла».",
+      "Nested diamonds on a dark background, cover for Architecture of Meaning."
+    ]
+  ],
+  "practice/inzheneriia-znannia": [
+    [
+      "Усі напрями практики",
+      "Все направления практики",
+      "All areas of practice"
+    ],
+    [
+      "НАПРЯМ ПРАКТИКИ",
+      "НАПРАВЛЕНИЕ ПРАКТИКИ",
+      "AREA OF PRACTICE"
+    ],
+    [
+      "Культура думки",
+      "Культура мысли",
+      "Culture of Thought"
+    ],
+    [
+      "Архітектура сенсу",
+      "Архитектура смысла",
+      "Architecture of Meaning"
+    ],
+    [
+      "Інженерія знання",
+      "Инженерия знания",
+      "Knowledge Engineering"
+    ],
+    [
+      "З чим можна прийти",
+      "С чем можно прийти",
+      "What you can bring"
+    ],
+    [
+      "Як відбувається розбір",
+      "Как проходит разбор",
+      "How we work through it"
+    ],
+    [
+      "Наприклад",
+      "Например",
+      "An example"
+    ],
+    [
+      "З чим можна піти",
+      "С чем можно уйти",
+      "What you can take away"
+    ],
+    [
+      "Обговорити запит",
+      "Обсудить запрос",
+      "Discuss your question"
+    ],
+    [
+      "Формат і умови обговорюємо за запитом.",
+      "Формат и условия обсуждаем по запросу.",
+      "We’ll discuss the format and terms when you get in touch."
+    ],
+    [
+      "Перетворити матеріали на систему, в якій видно, звідки взявся висновок і як його перевірити.",
+      "Превратить материалы в систему, в которой видно, откуда взялся вывод и как его проверить.",
+      "Turn your material into a system that shows where a conclusion came from and how to test it."
+    ],
+    [
+      "З нотатками, джерелами, таблицями, спостереженнями чи робочими гіпотезами. Цей напрям доречний, коли матеріал уже накопичився, але складно відтворити шлях від джерела до висновку або пояснити цей шлях комусь іншому.",
+      "С заметками, источниками, таблицами, наблюдениями или рабочими гипотезами. Это направление подходит, когда материал уже накопился, но трудно восстановить путь от источника до вывода или объяснить этот путь кому-то ещё.",
+      "Notes, sources, spreadsheets, observations, or working hypotheses. This is useful when you’ve gathered material but find it hard to retrace the path from source to conclusion or explain it to someone else."
+    ],
+    [
+      "Розділяємо джерела, власні спостереження, інтерпретації та гіпотези. Потім для важливих тверджень відновлюємо їхні підстави й фіксуємо, де є прогалина: бракує джерела, не збігаються визначення або дані допускають кілька пояснень.",
+      "Разделяем источники, собственные наблюдения, интерпретации и гипотезы. Затем для важных утверждений восстанавливаем их основания и отмечаем пробелы: не хватает источника, расходятся определения или данные допускают несколько объяснений.",
+      "We distinguish sources, personal observations, interpretations, and hypotheses. Then we trace the basis of important claims and mark the gaps: a missing source, incompatible definitions, or data that fit more than one explanation."
+    ],
+    [
+      "У нотатках про місто є спостереження, що ввечері одна вулиця здається менш безпечною. Перш ніж робити висновок про всю місцевість, можна виділити окремо маршрут, час, освітлення і власні враження. Тоді зрозуміло, що варто порівняти під час наступної прогулянки, а що лишається особистим досвідом.",
+      "В заметках о городе есть наблюдение: вечером одна улица кажется менее безопасной. Прежде чем делать вывод обо всей местности, можно отдельно выделить маршрут, время, освещение и собственные впечатления. Тогда понятно, что стоит сравнить во время следующей прогулки, а что остаётся личным опытом.",
+      "Your notes about a city say that one street feels less safe at night. Before drawing a conclusion about the whole area, separate the route, the time, the lighting, and your own impressions. That makes it clear what to compare on the next walk and what remains personal experience."
+    ],
+    [
+      "З упорядкованою схемою матеріалів, коротким переліком тверджень і способом їх перевірити. Важливо, щоб до цієї роботи можна було повернутися через місяць і зрозуміти не лише результат, а й підстави.",
+      "С упорядоченной схемой материалов, коротким списком утверждений и способом их проверить. Важно, чтобы к этой работе можно было вернуться через месяц и понять не только результат, но и его основания.",
+      "An organized map of the material, a short list of claims, and a way to test them. You should be able to return a month later and understand not only the result, but also what it rests on."
+    ]
   ]
 };
 function linkPath(page,code){return code==="uk"?"/"+page:"/"+code+"/"+page+"/"}
@@ -569,17 +922,19 @@ function translatePage(source,page,code,pages){
   .replace(new RegExp(wordChoices.join("|"),"gu"),text=>lookup.get(text))
   .replace(/<link rel="canonical" href="[^"]+">/,'<link rel="canonical" href="'+origin+own+'">')
   .replace(/<meta property="og:url" content="[^"]+">/,'<meta property="og:url" content="'+origin+own+'">')
+  .replace(/<meta property="og:locale" content="uk_UA">/,'<meta property="og:locale" content="'+(code==='ru'?'ru_RU':'en_GB')+'">')
   .replace(/<script[^>]+data-site-section="[^"]+"[^>]*><\/script>\r?\n?/g,"")
+  .replace(/<script[^>]+src="[^"]*idea-essay-content\.js[^"]*"[^>]*><\/script>\r?\n?/g,"")
   .replace(/((?:src|href)=")\.\/assets\//g,"$1/assets/")
-  .replace(/<a([^>]+)href="((?:\.\/|\/)[^"#?]+)"([^>]*)>/g,(all,before,target,after)=>{
+  .replace(/<a([^>]+)href="((?:\.\/|\/)[^"#?]+)(#[^"]+)?"([^>]*)>/g,(all,before,target,fragment='',after)=>{
     if(/\bhreflang=/.test(before+after))return all;
-    const route=target.replace(/^\.\//,"/").replace(/\.html$/,"").replace(/\/$/,"");
+    const route=target.replace(/^\.\//,"/").replace(/\/$/,"").replace(/\.html$/,"");
     if(route.startsWith("/assets/")||route.startsWith("/api/"))return all;
     const clean=route==="/index"||route===""?"/":route, path=clean.slice(1);
     const localized=clean==="/"?"/"+code+"/":pages.has(path)?linkPath(path,code):null;
-    if(localized)return "<a"+before+'href="'+localized+'"'+after+">";
+    if(localized)return "<a"+before+'href="'+localized+fragment+'"'+after+">";
     if(/^[a-z][a-z0-9/-]*$/.test(path)){
-      return "<a"+before+'href="'+clean+'"'+after+' hreflang="uk"'+(/\btitle=/.test(before+after)?"":' title="'+labels[7]+'"')+">";
+      return "<a"+before+'href="'+clean+fragment+'"'+after+' hreflang="uk"'+(/\btitle=/.test(before+after)?"":' title="'+labels[7]+'"')+">";
     }
     return all;
   });
