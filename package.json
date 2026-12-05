@@ -14,7 +14,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/preserve-urls.mjs && node scripts/check-ideas.mjs && node scripts/build-gutenberg-assets.mjs",
+    "build": "astro build && node scripts/preserve-urls.mjs && node scripts/check-ideas.mjs && node scripts/build-gutenberg-assets.mjs && node scripts/build-gutenberg-v3.mjs",
     "preview": "astro preview"
   }
 }

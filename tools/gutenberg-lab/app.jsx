@@ -24,9 +24,14 @@ import '@wordpress/components/build-style/style.css';
 import '@wordpress/block-editor/build-style/style.css';
 import '@wordpress/block-library/build-style/style.css';
 import '@wordpress/block-library/build-style/editor.css';
+import '@wordpress/block-editor/build-style/content.css';
+import '@wordpress/block-library/build-style/theme.css';
+import '@wordpress/interface/build-style/style.css';
+import {articleBlocks} from './post-source.mjs';
+import {previewStyles} from './preview-styles.mjs';
 import './style.css';
 setLocaleData({'':{lang:'uk',domain:'default'},'Paragraph':['Абзац'],'Heading':['Заголовок'],'Image':['Зображення'],'Gallery':['Галерея'],'Columns':['Колонки'],'Column':['Колонка'],'Block':['Блок'],'Add block':['Додати блок'],'Upload':['Завантажити'],'Media Library':['Медіатека'],'Insert from URL':['З URL'],'Move up':['Вгору'],'Move down':['Вниз'],'Block settings':['Налаштування блоку'],'Drag':['Перетягнути'],'Change text alignment':['Вирівнювання'],'Settings':['Налаштування'],'No block selected.':['Виберіть блок.'],'Preview':['Перегляд']},'default');
-const {cover}=JSON.parse(document.getElementById('gb-settings').value);
+const cfg=JSON.parse(document.getElementById('gb-settings').value);const {cover,postId,entries}=cfg;const initialLang=['uk','ru','en'].includes(cfg.lang)?cfg.lang:'uk';
 const app=document.getElementById('gb-root');
 const allowed=['paragraph','heading','image','gallery','columns','column','quote','list','list-item','separator','buttons','button','spacer','group','table'].map(x=>'core/'+x);
 [block_paragraph,block_heading,block_image,block_gallery,block_columns,block_column,block_quote,block_list,block_list_item,block_separator,block_buttons,block_button,block_spacer,block_group,block_table,block_missing].forEach(register=>register());setDefaultBlockName('core/paragraph');setGroupingBlockName('core/group');setUnregisteredTypeHandlerName('core/missing');
@@ -36,8 +41,8 @@ const col=text=>createBlock('core/column',{},[paragraph(text)]);
 const columns=()=>createBlock('core/columns',{},[col('Перша колонка. Додайте текст або фото.'),col('Друга колонка. Її можна переставити або розширити.')]);
 const gallery=()=>createBlock('core/gallery',{columns:2},cover?[image(cover),image(cover)]:[]);
 const initial=()=>[createBlock('core/heading',{content:'Сторінка з блоків',level:2}),paragraph('Це пробна сторінка. Виберіть блок, щоб змінити його налаштування або перемістити вище чи нижче.'),columns(),gallery()];
-const storage='nyar-gutenberg-page-lab-v1';
-function read(lang){try{const raw=localStorage.getItem(storage+':'+lang);if(raw)return parse(raw);}catch{}return initial();}
+const storage=postId?'nyar-gutenberg-thought-v1:'+postId:'nyar-gutenberg-page-lab-v1';
+function read(lang){try{const raw=localStorage.getItem(storage+':'+lang);if(raw)return parse(raw);}catch{}return postId?articleBlocks(createBlock,entries?.[lang]??{}):initial();}
 function bytesToImage(file){
  return new Promise(async (resolve,reject)=>{
   try{
@@ -60,16 +65,16 @@ function LocalUpload({render,multiple,onSelect,allowedTypes,mode}) {
 addFilter('editor.MediaUpload','nyar/lab-media',()=>LocalUpload);
 const settings={allowedBlockTypes:allowed,hasFixedToolbar:false,mediaUpload,canUserUseUnfilteredHTML:false,codeEditingEnabled:false,enableOpenverseMediaCategory:false,disableCustomColors:false,__experimentalFeatures:{color:{custom:true},typography:{customFontSize:true}}};
 function App(){
- const [lang,setLang]=useState('uk'),[blocks,setBlocks]=useState(()=>read('uk')),[msg,setMsg]=useState(''),[view,setView]=useState(false),[sidebar,setSidebar]=useState(true);
+ const [lang,setLang]=useState(initialLang),[blocks,setBlocks]=useState(()=>read(initialLang)),[msg,setMsg]=useState(''),[view,setView]=useState(false),[sidebar,setSidebar]=useState(true);
  const save=()=>{try{localStorage.setItem(storage+':'+lang,serialize(blocks));setMsg('Пробну сторінку збережено в цьому браузері.');return true;}catch{setMsg('Не вдалося зберегти. Спробуйте менше фото.');return false;}};
  const switchLang=e=>{if(!save())return;const next=e.target.value;setLang(next);setBlocks(read(next));setMsg('Відкрито окрему копію цією мовою.');};
- return <><header className="gb-top"><a href="/admin/thoughts">← До редакції</a><div><h1>Пробна сторінка · Gutenberg</h1><p>Окрема копія. Публічний сайт не змінюється.</p></div></header>
+ return <><header className="gb-top"><a href={postId?'/admin/edit/'+postId:'/admin/thoughts'}>{postId?'← До запису':'← До редакції'}</a><div><h1>{postId?(entries?.[lang]?.title||'Пробна думка'):'Пробна сторінка · Gutenberg'}</h1><p>{postId?'Пробна копія цієї «Думки» в Gutenberg. Чернетки зберігаються окремо для кожної мови в цьому браузері.':'Окрема копія. Публічний сайт не змінюється.'}</p></div></header>
  <section className="gb-actions" aria-label="Дії зі сторінкою"><label>Мова <select aria-label="Мова сторінки" value={lang} onChange={switchLang}><option value="uk">Українська</option><option value="ru">Русский</option><option value="en">English</option></select></label>
  <button onClick={()=>setBlocks(b=>[...b,columns()])}>+ Колонки</button><button onClick={()=>setBlocks(b=>[...b,gallery()])}>+ Галерея</button>
  <button aria-pressed={sidebar} onClick={()=>setSidebar(!sidebar)}>Налаштування</button><button aria-pressed={view} onClick={()=>setView(!view)}>{view?'До редагування':'Передперегляд'}</button>
  <button className="gb-primary" onClick={save}>Зберегти копію</button><span role="status" className="gb-status">{msg}</span></section>
  <SlotFillProvider><BlockEditorProvider key={lang} value={blocks} onInput={setBlocks} onChange={setBlocks} settings={settings}>
-  {view?<article className="gb-paper gb-preview editor-styles-wrapper"><BlockPreview blocks={blocks} viewportWidth={850}/></article>:
+  {view?<article className="gb-paper gb-preview editor-styles-wrapper"><BlockPreview blocks={blocks} viewportWidth={850} additionalStyles={previewStyles}/></article>:
    <div className={'gb-workspace'+(sidebar?' gb-with-sidebar':'')}>
     <section className="gb-paper" aria-label="Блоки сторінки"><div className="gb-insert"><Inserter position="bottom right"/></div><BlockTools><div className="editor-styles-wrapper"><BlockList/></div></BlockTools><BlockBreadcrumb rootLabelText="Сторінка"/><BlockPopover/></section>
     {sidebar&&<aside className="gb-inspector"><h2>Налаштування блока</h2><BlockInspector/></aside>}
