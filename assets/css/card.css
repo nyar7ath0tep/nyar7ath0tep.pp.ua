@@ -91,45 +91,6 @@
     color: var(--accent);
 }
  
-/* Center the language picker above the visiting-card introduction. */
-.card-language-switcher {
-    display: flex;
-    inline-size: fit-content;
-    margin-inline: auto;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--panel);
-}
-.card-language-switcher a {
-    display: grid;
-    inline-size: 36px;
-    min-block-size: 32px;
-    place-items: center;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    opacity: .8;
-}
-.card-language-switcher svg { display: block; border-radius: 2px; }
-.card-language-switcher a[aria-current="page"] {
-    border-color: #866c97;
-    background: #2c233d;
-    opacity: 1;
-}
-.card-language-switcher a:hover,
-.card-language-switcher a:focus-visible { opacity: 1; }
-.card-language-switcher + #identity { padding-block-start: clamp(12px, 3vw, 24px); }
-.menu .card-locale-note {
-    flex: 1 0 100%;
-    margin: 0 0 .3rem;
-    color: var(--muted);
-    font-size: .83rem;
-}
-@media (pointer: coarse) {
-    .card-language-switcher a { inline-size: 44px; min-block-size: 40px; }
-}
-
 /* Networks wrap naturally; contact channels keep their own row. */
 #social-links {
     width: min(100%, 660px);

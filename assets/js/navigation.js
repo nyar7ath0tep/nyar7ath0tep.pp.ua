@@ -316,3 +316,9 @@ const cardInterface = {
     }
   });
 })();
+;(() => {
+  const main = document.querySelector('.site-shell > main');
+  if (!main || main.parentElement.querySelector(':scope > .card-language-switcher')) return;
+  // Server-rendered articles and archives share this public navigation script.
+  main.insertAdjacentHTML('afterend', "<nav class=\"card-language-switcher\" aria-label=\"Мовні версії візитки\">\n                <a href=\"/\" lang=\"uk\" hreflang=\"uk\" aria-label=\"Українська\" title=\"Візитка українською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#005bbb\" d=\"M0 0h30v20H0z\"/><path fill=\"#ffd500\" d=\"M0 10h30v10H0z\"/></svg></a>\n                <a href=\"/ru/\" lang=\"ru\" hreflang=\"ru\" aria-label=\"Русский\" title=\"Візитка російською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#fff\" d=\"M0 0h30v20H0z\"/><path fill=\"#1749ad\" d=\"M0 6.67h30v6.66H0z\"/><path fill=\"#d52b1e\" d=\"M0 13.33h30V20H0z\"/></svg></a>\n                <a href=\"/en/\" lang=\"en\" hreflang=\"en\" aria-label=\"English\" title=\"Візитка англійською\"><svg viewBox=\"0 0 30 20\" width=\"21\" height=\"14\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"#012169\" d=\"M0 0h30v20H0z\"/><path stroke=\"#fff\" stroke-width=\"5\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#c8102e\" stroke-width=\"2\" d=\"m0 0 30 20M30 0 0 20\"/><path stroke=\"#fff\" stroke-width=\"7\" d=\"M15 0v20M0 10h30\"/><path stroke=\"#c8102e\" stroke-width=\"4\" d=\"M15 0v20M0 10h30\"/></svg></a>\n            </nav>");
+})();
