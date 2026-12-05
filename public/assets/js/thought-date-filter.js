@@ -18,7 +18,28 @@
  const clearLink=(form)=>{const q=new URLSearchParams(new FormData(form));for(const k of [...keys,'date_page'])q.delete(k);for(const [k,v] of [...q])if(!v)q.delete(k);return path+(q.size?'?'+q:'');};
  const locale=lang==='uk'?'uk-UA':lang==='ru'?'ru':'en';
  const monthFormat=new Intl.DateTimeFormat(locale,{timeZone:'UTC',month:'long'});
- const selectionLabel=()=>when[0]+(when[1]?' · '+monthFormat.format(new Date(Date.UTC(2026,+when[1]-1,1))):'')+(when[2]?' · '+Number(when[2]):'');
+ const fullDate=new Intl.DateTimeFormat(locale,{timeZone:'Europe/Kyiv',year:'numeric',month:'long',day:'numeric'});
+ const dateNumbers=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'});
+ const archive=lang==='uk'?'/thoughts':'/'+lang+'/thoughts/';
+ function linkArticleDate(){
+  const time=document.querySelector('main.page-thoughts .thought-reader .reader-masthead time[datetime]');
+  if(!time||time.dataset.archiveLinks==='1')return;
+  const date=new Date(time.dateTime);if(!Number.isFinite(+date))return;
+  const numeric=Object.fromEntries(dateNumbers.formatToParts(date).map(p=>[p.type,p.value]));
+  const labels=[yearLabel,monthLabel,dayLabel];
+  const parts=fullDate.formatToParts(date).map(p=>{
+   const i=keys.indexOf(p.type);
+   if(i<0)return document.createTextNode(p.value);
+   const a=make('a',p.value,'thought-date-part');
+   a.href=archive+'?'+new URLSearchParams([[p.type,numeric[p.type]]]);
+   a.title=clearLabel+' · '+labels[i]+': '+p.value;
+   a.setAttribute('aria-label',a.title);a.dataset.datePart=p.type;
+   return a;
+  });
+  time.dataset.archiveLinks='1';time.replaceChildren(...parts);
+ }
+ document.addEventListener('thought:rendered',linkArticleDate);
+ const selectionLabel=()=>when.map((v,i)=>v?(i===1?monthFormat.format(new Date(Date.UTC(2026,+v-1,1))):i===2?dayLabel+' '+Number(v):v):'').filter(Boolean).join(' · ');
  function addNavigation(form){
   const n=Number(form.dataset.datePage)||1;
   if(n===1&&form.dataset.dateMore!=='true')return;
@@ -50,26 +71,29 @@
   if(!dates.length&&!dateSet)return;
   form.append(details);
   const unique=a=>[...new Set(a)].sort();
-  const choices=[unique(dates.map(x=>x.slice(0,4))).reverse(),unique(dates.filter(x=>x.startsWith(when[0]+'-')).map(x=>x.slice(5,7))),unique(dates.filter(x=>x.startsWith(when[0]+'-'+when[1]+'-')).map(x=>x.slice(8,10)))];
+  const pieces=dates.map(x=>x.split('-'));
+  const matches=(parts,ignore)=>when.every((v,i)=>!v||i===ignore||parts[i]===v);
+  const choices=keys.map((_,i)=>unique(pieces.filter(parts=>matches(parts,i)).map(parts=>parts[i])));
+  choices[0].reverse();
   const names=[[yearLabel,allYears],[monthLabel,allMonths],[dayLabel,allDays]];
-  const controls=[];
   for(let i=0;i<3;i++){
    const values=choices[i];
-   if(i&&!when[i-1]||!values.length&&!when[i])continue;
+   if(!values.length&&!when[i])continue;
    const label=make('label',names[i][0]), select=make('select');select.name=keys[i];
    select.add(new Option(names[i][1],''));
    if(when[i]&&!values.includes(when[i]))values.push(when[i]);
    for(const val of values)select.add(new Option(i===1?monthFormat.format(new Date(Date.UTC(2026,+val-1,1))):String(Number(val)),val));
    select.value=when[i];
-   controls[i]=select;label.append(select);row.append(label);
-   select.addEventListener('change',()=>{for(let later=i+1;later<3;later++){if(controls[later])controls[later].value='';}form.requestSubmit();});
+   label.append(select);row.append(label);
+   select.addEventListener('change',()=>form.requestSubmit());
   }
   if(dateSet){
    const clear=make('a',clearLabel,'thought-date-clear');clear.href=clearLink(form);row.append(clear);
-   if(!dates.some(d=>d.startsWith(when.filter(Boolean).join('-')))&&status.hidden){status.textContent=noDates;status.hidden=false;}
+   if(!pieces.some(parts=>matches(parts,-1))&&status.hidden){status.textContent=noDates;status.hidden=false;}
   }
  }
  function start(){
+  linkArticleDate();
   const form=document.getElementById('thought-tax-filter');if(!form)return;
   if(!form.hidden){mount(form);return;}
   const watcher=new MutationObserver(()=>{if(!form.hidden){watcher.disconnect();mount(form);}});
