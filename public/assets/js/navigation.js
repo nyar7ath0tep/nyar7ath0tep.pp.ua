@@ -364,4 +364,23 @@ const cardInterface = {
   a.title=a.getAttribute('aria-label')||code;
   if(code===lang)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
+
+ const articleKey=new URLSearchParams();
+ const articleSlug=item?.[1]==='thoughts'?item[2]:shared==='/thoughts'?query.get('slug'):null;
+ const postID=shared==='/thoughts'?query.get('post'):null;
+ if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(articleSlug||''))articleKey.set('slug',articleSlug);
+ else if(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(postID||''))articleKey.set('id',postID);
+ if(!articleKey.size)return;
+ for(const a of picker.querySelectorAll('a[hreflang]')){
+  const code=a.hreflang;
+  if(code==='uk'&&lang==='uk'&&item?.[1]==='thoughts')continue;
+  a.hidden=true;
+  const loc=new URLSearchParams(articleKey);
+  loc.set('lang',code);
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),7000);
+  fetch('/api/site-content/thought-articles?'+loc,{headers:{Accept:'application/json'},signal:controller.signal})
+   .then(r=>r.ok?r.json():null)
+   .then(data=>{if(data?.items?.some(p=>(code==='uk'?(!p.content_locale||p.content_locale==='uk'):p.content_locale===code)&&typeof p.body==='string'&&p.body.trim()))a.hidden=false;})
+   .catch(()=>{}).finally(()=>clearTimeout(timer));
+ }
 })();
