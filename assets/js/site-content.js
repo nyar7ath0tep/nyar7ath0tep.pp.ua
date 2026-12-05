@@ -57,7 +57,7 @@
    const target=document.querySelector(selectors[p.slot]);if(!target)continue;
    if(p.slot==='avatar'){if(p.link){const trial=new Image();trial.onload=()=>{target.src=p.link;};trial.src=p.link;}}
    else if(p.body){
-    const content=(p.slot==='name'||p.slot==='handle')?(target.querySelector(':scope > [data-identity-link]')||target):target;
+    const content=target.querySelector(':scope > [data-identity-link]')||target;
     content.textContent=p.body;
    }
   }
