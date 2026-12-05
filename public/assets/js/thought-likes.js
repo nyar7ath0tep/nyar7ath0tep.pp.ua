@@ -19,7 +19,7 @@
   function valid(data){return Number.isSafeInteger(data?.likes)&&data.likes>=0&&typeof data.liked==='boolean';}
   async function mount(){
     const reader=document.querySelector('.thought-reader');
-    if(!reader||requests.has(reader)||reader.querySelector('.thought-likes'))return;
+    if(!reader||requests.has(reader)||reader.dataset.likesMounted==='1')return;
     const prose=reader.querySelector('.reader-prose');
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
     if(!prose||(!reader.dataset.thoughtId&&!slug))return;
@@ -44,11 +44,11 @@
       icon.append(path);button.append(icon,count);button.type='button';
       status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
       wrap.append(status,button);
-      const tags=reader.querySelector(':scope > .reader-tagline, :scope > .thought-taxonomy');
-      if(tags){
-        const row=el('div','thought-reader-actions');
-        tags.before(row);row.append(tags,wrap,status);
-      }else prose.after(wrap);
+      const shelf=reader.closest('main.page-thoughts')?.nextElementSibling;
+      const row=shelf?.matches('.thought-reader-footer') && shelf.querySelector(':scope > .thought-reader-actions');
+      if(row)row.append(wrap,status);
+      else prose.after(wrap);
+      reader.dataset.likesMounted='1';
       function update(){
         button.setAttribute('aria-pressed',String(current.liked));
         button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));

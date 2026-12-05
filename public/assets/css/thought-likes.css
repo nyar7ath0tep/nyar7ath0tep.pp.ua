@@ -20,3 +20,14 @@
 .page-thoughts .thought-reader-actions .thought-tax-group a{max-width:100%;overflow-wrap:anywhere}
 .page-thoughts .thought-reader-actions > .thought-likes{display:block;width:auto;min-width:44px;margin:0;padding:0;justify-self:end}
 .page-thoughts .thought-reader-actions > .thought-like-status{grid-column:1 / -1;text-align:end}
+
+/* The footer is outside the article frame, without a second card or divider. */
+.page-thoughts.thought-reader-footer > .thought-reader-actions{
+ width:min(100%,62rem);margin:.45rem auto 0;padding:.2rem clamp(.35rem,2vw,1.25rem) 0;border-top:0
+}
+.thought-reader-footer .reader-tagline .thought-tax-group > span{
+ font:650 .68rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4aecf
+}
+.thought-reader-footer .reader-tagline a{
+ color:#d6c2df;border-color:#584464;padding:.22rem .46rem;font:500 .82rem/1.5 system-ui,sans-serif
+}

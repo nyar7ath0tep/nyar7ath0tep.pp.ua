@@ -36,7 +36,13 @@
   }
   if (footer.childElementCount) {
    footer.classList.add('reader-tagline');
-   prose.after(footer);
+   const shelf = document.createElement('div');
+   shelf.className = 'page-thoughts thought-reader-footer';
+   const row = document.createElement('div');
+   row.className = 'thought-reader-actions';
+   row.append(footer);
+   shelf.append(row);
+   main.after(shelf);
   } else {
    footer.remove();
   }
