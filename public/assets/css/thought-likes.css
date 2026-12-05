@@ -1,26 +1,30 @@
-.page-thoughts .thought-likes{display:grid;justify-items:center;gap:.4rem;width:100%;margin:calc(clamp(.9rem,2.5vw,1.5rem) + 8px) auto 0}
-.page-thoughts.reader-cover-flush .thought-likes{padding-inline:clamp(.9rem,4vw,3rem)}
-.page-thoughts .reader-tagline + .thought-likes{margin-block-start:8px}
-.thought-likes .thought-like-button{grid-row:1}.thought-likes .thought-like-status{grid-row:2;text-align:center}.thought-like-status:empty{display:none}
-.page-thoughts .thought-like-button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-width:44px;min-height:44px;padding:.4rem .7rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--accent);font-size:.86rem}
-.page-thoughts .thought-like-button:hover{background:#c7a5ff12}.page-thoughts .thought-like-button[aria-pressed=true]{color:#f0aac8;border-color:#775067;background:#231725}
-.page-thoughts .thought-like-button[aria-busy=true]{opacity:.65;cursor:wait}
-.thought-like-button svg{width:1.23rem;height:1.23rem;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-.thought-like-button[aria-pressed=true] svg{fill:currentColor}
-.thought-like-status{color:var(--muted);font-size:.77rem}
-
-/* Tags and reaction share one reading footer; tags wrap without moving the button. */
-.page-thoughts .thought-reader-actions{
- display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .65rem;
- width:min(65ch,calc(100% - 2 * clamp(.9rem,4vw,3rem)));
- margin:clamp(1.2rem,3.8vw,2.2rem) auto 0;padding:.7rem clamp(.25rem,2vw,1.25rem) 0;
- border-top:1px solid #4b3b54
+/* One small control group, matching the frame of the language switcher. */
+main.page-thoughts:has(> .thought-likes){padding-block-end:clamp(.7rem,2vw,1.15rem)}
+main.page-thoughts:has(> .thought-likes) > .thought-reader{padding-block-end:0}
+main.page-thoughts > .thought-likes{
+ display:flex;align-items:flex-end;flex-direction:column;gap:.35rem;
+ margin:clamp(1.2rem,4vw,2.15rem) calc(-1 * clamp(14px,4vw,52px) + clamp(.7rem,2vw,1.15rem)) 0 0;
 }
-.page-thoughts .thought-reader-actions > .reader-tagline{min-width:0;margin:0;padding:0;border:0}
+main.page-thoughts.reader-cover-flush > .thought-likes{margin-inline-end:clamp(.7rem,2vw,1.15rem)}
+.thought-action-group{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+main.page-thoughts .thought-action{
+ display:grid;place-content:center;justify-items:center;gap:1px;
+ box-sizing:border-box;inline-size:44px;block-size:44px;padding:2px;border:0;border-radius:7px;
+ color:var(--accent);background:transparent;text-decoration:none;font:inherit;cursor:pointer
+}
+main.page-thoughts .thought-action:hover{background:#c7a5ff12;text-decoration:none}
+main.page-thoughts .thought-action:focus-visible{outline-offset:1px}
+main.page-thoughts .thought-action[aria-pressed=true]{color:#f0aac8;background:#c7a5ff16}
+main.page-thoughts .thought-action:is(:disabled,[aria-busy=true]){opacity:.55;cursor:wait}
+.thought-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.thought-like-button[aria-pressed=true] svg{fill:currentColor}
+.thought-like-count{font-size:10px;line-height:1;max-width:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thought-like-status{color:var(--muted);font-size:.77rem;text-align:end}
+.thought-like-status:empty{display:none}
+.thought-share-link{box-sizing:border-box;width:min(100%,32rem);padding:.5rem;color:var(--accent);border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.page-thoughts .thought-reader-actions{display:block}
+.page-thoughts .thought-reader-actions > .reader-tagline{margin:0;padding:0;border:0;min-width:0}
 .page-thoughts .thought-reader-actions .thought-tax-group a{max-width:100%;overflow-wrap:anywhere}
-.page-thoughts .thought-reader-actions > .thought-likes{display:block;width:auto;min-width:44px;margin:0;padding:0;justify-self:end}
-.page-thoughts .thought-reader-actions > .thought-like-status{grid-column:1 / -1;text-align:end}
-
 /* The footer is outside the article frame, without a second card or divider. */
 .page-thoughts.thought-reader-footer > .thought-reader-actions{
  width:min(100%,62rem);margin:.45rem auto 0;padding:.2rem clamp(.35rem,2vw,1.25rem) 0;border-top:0

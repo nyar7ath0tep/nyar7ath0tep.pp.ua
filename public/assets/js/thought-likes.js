@@ -10,8 +10,35 @@
   const [like,unlike,retry,cookies,likedNotice,unlikedNotice]=i18n;
   const countFormat=new Intl.NumberFormat(language);
   const el=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
-  const requests=new WeakSet();
-  const svg=(tag)=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+  const shareText={
+    uk:['Поділитися','Поділитися поштою','Посилання скопійовано.','Скопіюйте посилання','Дії із записом'],
+    ru:['Поделиться','Отправить по почте','Ссылка скопирована.','Скопируйте ссылку','Действия с записью'],
+    en:['Share','Share by email','Link copied.','Copy the link','Post actions'],
+  }[language];
+  const [shareLabel,emailLabel,copied,copyLink,groupLabel]=shareText;
+  const paths={
+    heart:'M12 20.5 4.3 13a4.75 4.75 0 0 1 6.7-6.7l1 1 1-1a4.75 4.75 0 0 1 6.7 6.7L12 20.5Z',
+    share:'M8 12.7l8-4.4m-8 5 8 4.4M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13-6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM21 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
+    email:'M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5ZM3.5 7l8.5 6 8.5-6',
+  };
+  const svg=(name)=>document.createElementNS('http://www.w3.org/2000/svg',name);
+  function control(tag,name,label) {
+    const node=el(tag,'thought-action thought-'+name+'-button'), icon=svg('svg'), p=svg('path');
+    if(tag==='button')node.type='button';
+    node.title=label;node.setAttribute('aria-label',label);
+    icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+    p.setAttribute('d',paths[name]);icon.append(p);node.append(icon);
+    return node;
+  }
+  function shareURL(){
+    const url=new URL(location.href),slug=url.searchParams.get('slug'),id=url.searchParams.get('post');
+    url.hash='';url.search='';
+    if(/^\/(?:ru\/|en\/)?thoughts(?:\.html|\/)?$/.test(url.pathname)){
+      if(slug)url.searchParams.set('slug',slug);
+      else if(id)url.searchParams.set('post',id);
+    }
+    return url.href;
+  }
   const getJSON=async(url,params={})=>{
     const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(7500),...params});
     return {status:r.status,data:await r.json()};
@@ -19,11 +46,41 @@
   function valid(data){return Number.isSafeInteger(data?.likes)&&data.likes>=0&&typeof data.liked==='boolean';}
   async function mount(){
     const reader=document.querySelector('.thought-reader');
-    if(!reader||requests.has(reader)||reader.dataset.likesMounted==='1')return;
-    const prose=reader.querySelector('.reader-prose');
+    if(!reader||reader.dataset.likesMounted==='1')return;
+    const main=reader.closest('main.page-thoughts'),prose=reader.querySelector('.reader-prose');
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
-    if(!prose||(!reader.dataset.thoughtId&&!slug))return;
-    requests.add(reader);
+    if(!main||!prose||(!reader.dataset.thoughtId&&!slug))return;
+    reader.dataset.likesMounted='1';
+    const wrap=el('div','thought-likes'),group=el('div','thought-action-group'),status=el('span','thought-like-status');
+    const button=control('button','like',like),share=control('button','share',shareLabel),email=control('a','email',emailLabel);
+    const count=el('span','thought-like-count'), field=el('input','thought-share-link');
+    const title=(reader.querySelector('h1')?.textContent||document.title).replace(/\s+/g,' ').trim().slice(0,220);
+    const url=shareURL();
+    email.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);
+    button.disabled=true;count.hidden=true;button.append(count);
+    field.type='url';field.readOnly=true;field.hidden=true;field.value=url;field.setAttribute('aria-label',copyLink);
+    status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+    group.setAttribute('role','group');group.setAttribute('aria-label',groupLabel);
+    group.append(button,share,email);wrap.append(status,field,group);main.append(wrap);
+
+    share.addEventListener('click',async()=>{
+      status.textContent='';field.hidden=true;
+      try{
+        const payload={title,url};
+        if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare(payload))){
+          await navigator.share(payload);
+          return;
+        }
+      }catch(error){if(error.name==='AbortError')return;}
+      try{
+        await navigator.clipboard.writeText(url);
+        status.textContent=copied;
+      }catch{
+        status.textContent=copyLink;
+        field.hidden=false;field.focus();field.select();
+      }
+    });
+
     try{
       let id=reader.dataset.thoughtId;
       if(!id){
@@ -36,19 +93,7 @@
       const initial=await getJSON(endpoint);
       if(initial.status!==200||!valid(initial.data)||!document.contains(reader))return;
       let current=initial.data,busy=false;
-      const wrap=el('div','thought-likes'),button=el('button','thought-like-button');
-      const count=el('span','thought-like-count'),status=el('span','thought-like-status');
-      const icon=svg('svg'),path=svg('path');
-      icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
-      path.setAttribute('d','M12 20.5 4.3 13a4.75 4.75 0 0 1 6.7-6.7l1 1 1-1a4.75 4.75 0 0 1 6.7 6.7L12 20.5Z');
-      icon.append(path);button.append(icon,count);button.type='button';
-      status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
-      wrap.append(status,button);
-      const shelf=reader.closest('main.page-thoughts')?.nextElementSibling;
-      const row=shelf?.matches('.thought-reader-footer') && shelf.querySelector(':scope > .thought-reader-actions');
-      if(row)row.append(wrap,status);
-      else prose.after(wrap);
-      reader.dataset.likesMounted='1';
+      button.disabled=false;
       function update(){
         button.setAttribute('aria-pressed',String(current.liked));
         button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));
@@ -72,8 +117,7 @@
           status.textContent=current.liked===wanted?(wanted?likedNotice:unlikedNotice):retry;
         }finally{busy=false;button.removeAttribute('aria-busy');}
       });
-    }catch{/* If state cannot be loaded, do not show an inactive control. */}
-    finally{requests.delete(reader);}
+    }catch{/* Sharing and email remain available if the likes service is unavailable. */}
   }
   document.addEventListener('thought:rendered',mount);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
