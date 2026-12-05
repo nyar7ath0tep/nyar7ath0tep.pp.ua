@@ -1,3 +1,9 @@
+const cardLanguage = document.documentElement.lang;
+const cardInterface = {
+  ru: { openMenu:'Открыть меню', closeMenu:'Закрыть меню', socials:'Социальные сети', profiles:'Соцсети, публикации и каналы', socialGroup:'Соцсети', publishing:'Публикации и проекты', channels:'Каналы', rss:'RSS: «Думки» (на украинском)' },
+  en: { openMenu:'Open menu', closeMenu:'Close menu', socials:'Social media', profiles:'Social media, publications, and channels', socialGroup:'Social media', publishing:'Publications and projects', channels:'Channels', rss:'RSS: Thoughts (in Ukrainian)' },
+  uk: { openMenu:'Відкрити меню', closeMenu:'Закрити меню', socials:'Соціальні мережі', profiles:'Соцмережі, публікації та канали', socialGroup:'Соцмережі', publishing:'Публікації та проєкти', channels:'Канали', rss:'RSS: Думки' },
+}[cardLanguage];
 (() => {
   const time = document.getElementById("year");
   if (time) time.dateTime = time.textContent = String(new Date().getFullYear());
@@ -9,7 +15,7 @@
   const setOpen = (open, returnFocus = false) => {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    toggle.setAttribute("aria-label", open ? (cardInterface?.closeMenu ?? 'Закрити меню') : (cardInterface?.openMenu ?? 'Відкрити меню'));
     if (returnFocus) toggle.focus();
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
@@ -128,7 +134,7 @@
         if(item.href!==undefined)anchor.href=dest.href;
         if(active===item.key)anchor.setAttribute('aria-current','page');
         else if(active||!sameOriginal)anchor.removeAttribute('aria-current');
-        if(anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
+        if(!document.querySelector('.card-locale-note')&&anchor.textContent.trim()!==item.label)anchor.textContent=item.label;
         nav.append(anchor);
       }
     }).catch(()=>{});
@@ -143,14 +149,14 @@
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'social-toggle';
-  button.setAttribute('aria-label', 'Соціальні мережі');
+  button.setAttribute('aria-label', cardInterface?.socials ?? 'Соціальні мережі');
   button.setAttribute('aria-controls', 'header-socials');
   button.setAttribute('aria-expanded', 'false');
   button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>';
   const panel = document.createElement('nav');
   panel.id = 'header-socials';
   panel.className = 'header-socials';
-  panel.setAttribute('aria-label', 'Соцмережі, публікації та канали');
+  panel.setAttribute('aria-label', cardInterface?.profiles ?? 'Соцмережі, публікації та канали');
   panel.hidden = true;
   const content = document.createElement('div');
   const platformMarks = {
@@ -218,11 +224,11 @@
   function render(profiles) {
     const seen = new Set();
     const groups = [
-      { title: 'Соцмережі', links: [] },
-      { title: 'Публікації та проєкти', links: [] },
-      { title: 'Канали', links: [] },
+      { title: cardInterface?.socialGroup ?? 'Соцмережі', links: [] },
+      { title: cardInterface?.publishing ?? 'Публікації та проєкти', links: [] },
+      { title: cardInterface?.channels ?? 'Канали', links: [] },
     ];
-    for (const [label, href, platform = label] of [...profiles, ['RSS: Думки', rssLink, 'rss']]) {
+    for (const [label, href, platform = label] of [...profiles, [cardInterface?.rss ?? 'RSS: Думки', rssLink, 'rss']]) {
       if (typeof label !== 'string' || !label.trim() || typeof href !== 'string') continue;
       const isRss = href === rssLink && platform === 'rss';
       let url;

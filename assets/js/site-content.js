@@ -53,7 +53,9 @@
  }
  if(section==='home'){
   const selectors={name:'#identity h1',profession:'#identity .profession',summary:'#identity .identity-summary',handle:'#identity .username',description:'#identity .description',avatar:'#identity .avatar img'};
+  const carryText=document.documentElement.lang==='uk';
   for(const p of entries.filter(x=>Object.hasOwn(selectors,x.slot))){
+   if(!carryText&&['profession','summary','description'].includes(p.slot))continue;
    const target=document.querySelector(selectors[p.slot]);if(!target)continue;
    if(p.slot==='avatar'){if(p.link){const trial=new Image();trial.onload=()=>{target.src=p.link;};trial.src=p.link;}}
    else if(p.body){
