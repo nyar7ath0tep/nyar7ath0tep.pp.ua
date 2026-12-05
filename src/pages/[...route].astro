@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import routes from '../site/routes.json';
+import pickers from '../site/language-switchers.json';
+
+export function getStaticPaths() {
+  return Object.entries(routes).flatMap(([page, translations]) =>
+    Object.entries(translations).map(([lang, config]) => ({
+      params: { route: [lang === 'uk' ? '' : lang, page].filter(Boolean).join('/') || undefined },
+      props: { lang, page, config },
+    })),
+  );
+}
+
+const files = import.meta.glob('../content/pages/**/*.html', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const { lang, page, config } = Astro.props;
+const home = page === '';
+const get = (part) => files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
+const head = get('head');
+const after = get('after');
+let index = 0;
+const picker = pickers[`${lang}-${home ? 'home' : 'page'}`]
+  .replaceAll('__URL__', () => config.links[index++]);
+const main = get('main').replace('<!--language-switcher-->', () => picker);
+---
+<SiteLayout {lang} {home} {head} {after} relativeNav={config.relativeNav} active={config.active}>
+  <Fragment set:html={main} />
+</SiteLayout>

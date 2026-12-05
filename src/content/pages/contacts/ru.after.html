@@ -1,0 +1,25 @@
+<script>
+(() => {
+ const address=document.getElementById('contact-address');
+ const button=document.getElementById('contact-copy');
+ const feedback=document.getElementById('contact-feedback');
+ if(!address||!button||!feedback)return;
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+   const value=address.textContent.trim();
+   try {
+     await navigator.clipboard.writeText(value);
+     feedback.textContent='Адрес скопирован.';
+   } catch {
+     const selection=window.getSelection();
+     if(selection){
+       const range=document.createRange();
+       range.selectNodeContents(address);
+       selection.removeAllRanges();
+       selection.addRange(range);
+     }
+     feedback.textContent='Скопируйте адрес вручную.';
+   }
+ });
+})();
+</script>

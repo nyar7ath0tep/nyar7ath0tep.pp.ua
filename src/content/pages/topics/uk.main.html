@@ -1,0 +1,40 @@
+<main id="main-content" class="section-content page-topics">
+            <!--language-switcher-->
+
+ <div class="content-width">
+  <header class="page-head">
+   <p class="kicker">Архів думок</p>
+   <h1>Усі теми</h1>
+   <p>Оберіть тему, щоб побачити добірку опублікованих статей.</p>
+   <a href="/thoughts" class="topic-return">← До всіх думок</a>
+  </header>
+  <p id="topic-directory-status" role="status">Завантажуємо теми…</p>
+  <section id="topic-directory" class="topic-directory" aria-label="Опубліковані теми" hidden></section>
+  <noscript><p>Увімкніть JavaScript, щоб завантажити перелік тем.</p></noscript>
+ </div>
+</main>
+<script>
+(async()=>{
+ const list=document.getElementById('topic-directory'),status=document.getElementById('topic-directory-status');
+ const plural=new Intl.PluralRules('uk'),slugOK=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ const make=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;};
+ const countLabel=n=>n+' '+({one:'стаття',few:'статті',many:'статей'}[plural.select(n)]||'статті');
+ try{
+  const r=await fetch('/api/site-content/thought-articles',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('topics');
+  const payload=await r.json();
+  if(!Array.isArray(payload.facets?.topics))throw Error('topics');
+  for(const t of payload.facets.topics){
+   if(typeof t.label!=='string'||typeof t.slug!=='string'||t.slug.length>80||!slugOK.test(t.slug))continue;
+   const a=make('a','','topic-tile');a.href='/topic/'+t.slug;
+   a.append(make('h2',t.label));
+   if(typeof t.description==='string'&&t.description.trim())a.append(make('p',t.description));
+   const count=make('span','','topic-count');
+   count.append(make('span',Number.isInteger(t.article_count)?countLabel(t.article_count):'Переглянути статті'));
+   const arrow=make('span','→');arrow.setAttribute('aria-hidden','true');count.append(arrow);a.append(count);list.append(a);
+  }
+  if(list.children.length){status.hidden=true;list.hidden=false;}
+  else status.textContent='Поки немає тем з опублікованими статтями.';
+ }catch{status.textContent='Не вдалося завантажити теми. Спробуйте оновити сторінку.';}
+})();
+</script>

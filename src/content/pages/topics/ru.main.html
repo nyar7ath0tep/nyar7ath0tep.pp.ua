@@ -1,0 +1,41 @@
+<main id="main-content" class="section-content page-topics">
+            <!--language-switcher-->
+
+ <div class="content-width">
+  <header class="page-head">
+   <p class="kicker">Архив мыслей</p>
+   <h1>Все темы</h1>
+   <p>Выберите тему, чтобы увидеть подборку опубликованных статей.</p>
+   <a href="/ru/thoughts/" class="topic-return">← Ко всем мыслям</a>
+  </header>
+  <p id="topic-directory-status" role="status">Загружаем темы…</p>
+  <section id="topic-directory" class="topic-directory" aria-label="Опубликованные темы" hidden></section>
+  <noscript><p>Включите JavaScript, чтобы загрузить список тем.</p></noscript>
+ </div>
+</main>
+<script>
+(async()=>{
+ if(new URLSearchParams(location.search).has('term'))return;
+ const list=document.getElementById('topic-directory'),status=document.getElementById('topic-directory-status');
+ const plural=new Intl.PluralRules('ru'),slugOK=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ const make=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;};
+ const countLabel=n=>n+' '+({one:'статья',few:'статьи',many:'статей'}[plural.select(n)]||'статьи');
+ try{
+  const r=await fetch('/api/site-content/thought-articles?lang=ru',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('topics');
+  const payload=await r.json();
+  if(!Array.isArray(payload.facets?.topics))throw Error('topics');
+  for(const t of payload.facets.topics){
+   if(typeof t.label!=='string'||typeof t.slug!=='string'||t.slug.length>80||!slugOK.test(t.slug))continue;
+   const a=make('a','','topic-tile');a.href='/ru/topics/?kind=topic&term='+encodeURIComponent(t.slug);
+   if(t.content_locale==='uk')a.lang='uk'; a.append(make('h2',t.label));
+   if(typeof t.description==='string'&&t.description.trim())a.append(make('p',t.description));
+   const count=make('span','','topic-count');
+   count.append(make('span',Number.isInteger(t.article_count)?countLabel(t.article_count):'Посмотреть статьи'));
+   const arrow=make('span','→');arrow.setAttribute('aria-hidden','true');count.append(arrow);a.append(count);list.append(a);
+  }
+  if(list.children.length){status.hidden=true;list.hidden=false;}
+  else status.textContent='Пока нет тем с опубликованными статьями.';
+ }catch{status.textContent='Не удалось загрузить темы. Попробуйте обновить страницу.';}
+})();
+</script>

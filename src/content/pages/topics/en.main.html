@@ -1,0 +1,41 @@
+<main id="main-content" class="section-content page-topics">
+            <!--language-switcher-->
+
+ <div class="content-width">
+  <header class="page-head">
+   <p class="kicker">Thoughts archive</p>
+   <h1>All topics</h1>
+   <p>Choose a topic to see its published articles.</p>
+   <a href="/en/thoughts/" class="topic-return">← Back to Thoughts</a>
+  </header>
+  <p id="topic-directory-status" role="status">Loading topics…</p>
+  <section id="topic-directory" class="topic-directory" aria-label="Published topics" hidden></section>
+  <noscript><p>Enable JavaScript to load the topic list.</p></noscript>
+ </div>
+</main>
+<script>
+(async()=>{
+ if(new URLSearchParams(location.search).has('term'))return;
+ const list=document.getElementById('topic-directory'),status=document.getElementById('topic-directory-status');
+ const plural=new Intl.PluralRules('en'),slugOK=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+ const make=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;};
+ const countLabel=n=>n+' '+(n===1?'post':'posts');
+ try{
+  const r=await fetch('/api/site-content/thought-articles?lang=en',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('topics');
+  const payload=await r.json();
+  if(!Array.isArray(payload.facets?.topics))throw Error('topics');
+  for(const t of payload.facets.topics){
+   if(typeof t.label!=='string'||typeof t.slug!=='string'||t.slug.length>80||!slugOK.test(t.slug))continue;
+   const a=make('a','','topic-tile');a.href='/en/topics/?kind=topic&term='+encodeURIComponent(t.slug);
+   if(t.content_locale==='uk')a.lang='uk'; a.append(make('h2',t.label));
+   if(typeof t.description==='string'&&t.description.trim())a.append(make('p',t.description));
+   const count=make('span','','topic-count');
+   count.append(make('span',Number.isInteger(t.article_count)?countLabel(t.article_count):'View articles'));
+   const arrow=make('span','→');arrow.setAttribute('aria-hidden','true');count.append(arrow);a.append(count);list.append(a);
+  }
+  if(list.children.length){status.hidden=true;list.hidden=false;}
+  else status.textContent='There are no topics with published articles yet.';
+ }catch{status.textContent='Could not load topics. Try refreshing the page.';}
+})();
+</script>

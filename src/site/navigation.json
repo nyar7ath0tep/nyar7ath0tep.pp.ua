@@ -1,0 +1,48 @@
+{
+  "uk": {
+    "skip": "До вмісту",
+    "logoLabel": "Nyarłathøtep: головне",
+    "toggle": "Відкрити меню",
+    "navLabel": "Основна навігація",
+    "labels": [
+      "Персона",
+      "Ідеї",
+      "Практика",
+      "Думки",
+      "Цитати",
+      "Контакти",
+      "Підтримка"
+    ]
+  },
+  "en": {
+    "skip": "Skip to content",
+    "logoLabel": "Nyarłathøtep: home",
+    "toggle": "Open menu",
+    "navLabel": "Main navigation",
+    "labels": [
+      "Persona",
+      "Ideas",
+      "Practice",
+      "Thoughts",
+      "Quotes",
+      "Contact",
+      "Support"
+    ]
+  },
+  "ru": {
+    "skip": "К содержанию",
+    "logoLabel": "Nyarłathøtep: визитка",
+    "toggle": "Открыть меню",
+    "navLabel": "Основная навигация",
+    "labels": [
+      "Персона",
+      "Идеи",
+      "Практика",
+      "Мысли",
+      "Цитаты",
+      "Контакты",
+      "Поддержка"
+    ],
+    "homeNote": "Если у записи пока нет перевода, доступен украинский оригинал."
+  }
+}

@@ -1,0 +1,18 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const { lang, home, head, after, relativeNav, active } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head><Fragment set:html={head} /></head>
+<body>
+  <div class="site-shell">
+    <SiteHeader {lang} {home} {relativeNav} {active} />
+    <slot />
+    <SiteFooter {home} />
+  </div>
+  {after && <Fragment set:html={after} />}
+</body>
+</html>
