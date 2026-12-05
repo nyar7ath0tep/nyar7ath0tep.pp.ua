@@ -116,7 +116,8 @@
     link(a,p);
    });
   });
-  if(section==='ideas')Array.from(root.querySelectorAll('details[id^=idea-]')).forEach((n,i)=>{
+  if(section==='ideas')Array.from(root.querySelectorAll('details[id^=idea-]')).forEach(n=>{
+   const legacyId=/^idea-([0-7])$/.exec(n.id);if(!legacyId)return;const i=legacyId[1];
    put('card'+i,n,p=>{const lines=p.body.split(/\r?\n/);write(n.querySelector('summary strong'),p.title);write(n.querySelector('summary small'),lines.shift()||'');paragraphs(n,lines);
     if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.append(a);}
    });
@@ -127,7 +128,13 @@
    });
    const a=root.querySelector(':scope > p > a.button');put('cta',a?.parentElement,p=>{write(a,p.title);link(a,p);});
   }
-  put('intro',root.querySelector('.page-head > p:not(.kicker)'),function(p){write(this.n,p.body);});
+  put('intro',root.querySelector('.page-head > p:not(.kicker)'),function(p){
+   if(this.n.classList.contains('ideas-page-intro')){
+    const stock='Нульова теза і сім ідей. Розгорніть пункт, щоб прочитати коротку витримку.';
+    this.n.hidden=!p.body?.trim()||p.body.trim()===stock;
+   }
+   write(this.n,p.body);
+  });
   // Ignore an unexpected API shape rather than hide the originals.
   if(entries.every(p=>p.id)){
    const byId=new Map(entries.map(p=>[p.id,p]));
