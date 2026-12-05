@@ -33,7 +33,7 @@
    const response=await socialFetch;
    const social=response?.ok?await response.json():null;
    const icons={"medium": ["medium", "publication"], "substack": ["substack", "publication"], "blogger": ["blogger", "publication"], "github": ["github", "publication"], "facebook": ["facebook-f", "profile"], "instagram": ["instagram", "profile"], "threads": ["threads", "profile"], "x": ["x-twitter", "profile"], "tiktok": ["tiktok", "profile"], "youtube": ["youtube", "profile"], "pinterest": ["pinterest-p", "profile"], "tumblr": ["tumblr", "profile"], "telegram": ["telegram", "contact"], "viber": ["viber", "contact"], "whatsapp": ["whatsapp", "contact"], "linkedin": ["linkedin-in", "profile"], "reddit": ["reddit-alien", "profile"], "bluesky": ["bluesky", "profile"], "mastodon": ["mastodon", "profile"], "other": ["link", "profile"]};
-   const targets={publication:document.querySelector('#identity .publication-links'),profile:document.querySelector('#social-links .profile-links'),contact:document.querySelector('#channels')};
+   const targets={publication:document.querySelector('#social-links .publication-links'),profile:document.querySelector('#social-links .profile-links'),contact:document.querySelector('#channels')};
    if(social?.mode==='managed' && Array.isArray(social.items) && Object.values(targets).every(Boolean)){
     const buckets={publication:[],profile:[],contact:[]};
     for(const p of social.items){
@@ -67,7 +67,7 @@
   if(links.length){
    const row=el('nav','social-section managed-links');row.setAttribute('aria-label','Посилання візитки');
    for(const p of links){const a=el('a','',p.title);a.href=p.link;row.append(a);}
-   if(mode==='replace'&&!socialReady)for(const s of ['#social-links','#channels','#identity .publication-links']){
+   if(mode==='replace'&&!socialReady)for(const s of ['#social-links','#channels','#social-links .publication-links']){
     const n=document.querySelector(s);if(!n)continue;
     if(s==='#channels'&&n.querySelector('[data-static-channel]')){
      for(const link of n.querySelectorAll(':scope > a:not([data-static-channel])'))link.style.display='none';

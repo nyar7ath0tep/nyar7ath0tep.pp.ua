@@ -22,13 +22,13 @@
 #identity .username::after{transform:scaleX(-1)}
 
 /* Bare, compact social and channel icons on the visiting card. */
-:is(#identity .publication-links, #social-links .profile-links, #channels) {
+:is(#social-links .publication-links, #social-links .profile-links, #channels) {
     --card-icon-hit-area: 38px;
     gap: clamp(3px, 1.1vw, 7px);
     margin-block: 12px;
     padding-inline: 0;
 }
-:is(#identity .publication-links, #social-links .profile-links, #channels) > a {
+:is(#social-links .publication-links, #social-links .profile-links, #channels) > a {
     flex: 0 0 var(--card-icon-hit-area);
     inline-size: var(--card-icon-hit-area);
     block-size: var(--card-icon-hit-area);
@@ -40,18 +40,18 @@
     text-decoration: none;
     transition: color var(--motion);
 }
-:is(#identity .publication-links, #social-links .profile-links, #channels) > a:is(:hover, :focus-visible, :active) {
+:is(#social-links .publication-links, #social-links .profile-links, #channels) > a:is(:hover, :focus-visible, :active) {
     transform: none;
     background: transparent;
     color: var(--accent);
 }
-:is(#identity .publication-links, #social-links .profile-links, #channels) > a:focus-visible {
+:is(#social-links .publication-links, #social-links .profile-links, #channels) > a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 1px;
 }
 #channels > a > svg { inline-size: 18px; block-size: 18px; }
 @media (pointer: coarse) {
-    :is(#identity .publication-links, #social-links .profile-links, #channels) {
+    :is(#social-links .publication-links, #social-links .profile-links, #channels) {
         --card-icon-hit-area: 44px;
     }
 }
@@ -128,4 +128,34 @@
 }
 @media (pointer: coarse) {
     .card-language-switcher a { inline-size: 44px; min-block-size: 40px; }
+}
+
+/* One scrollable row for the 12 networks. Channels keep their own row. */
+#social-links {
+    width: min(100%, 660px);
+    margin: 12px auto;
+    overflow-x: auto;
+    scroll-padding-inline: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+#social-links .card-network-row {
+    display: flex;
+    align-items: center;
+    inline-size: max-content;
+    gap: clamp(3px, 1.1vw, 7px);
+    margin-inline: auto;
+    padding: 4px;
+}
+#social-links :is(.publication-links, .profile-links) {
+    flex: none;
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    margin: 0;
+}
+:is(#social-links .publication-links, #social-links .profile-links, #channels) > a {
+    border: 1px solid rgb(199 165 255 / .2);
+}
+:is(#social-links .publication-links, #social-links .profile-links, #channels) > a:is(:hover, :focus-visible) {
+    border-color: rgb(199 165 255 / .55);
 }
