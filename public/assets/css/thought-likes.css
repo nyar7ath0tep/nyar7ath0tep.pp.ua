@@ -2,10 +2,10 @@
 main.page-thoughts:has(> .thought-likes){padding-block-end:clamp(.7rem,2vw,1.15rem)}
 main.page-thoughts:has(> .thought-likes) > .thought-reader{padding-block-end:0}
 main.page-thoughts > .thought-likes{
- display:flex;align-items:flex-end;flex-direction:column;gap:.35rem;
- margin:clamp(1.2rem,4vw,2.15rem) calc(-1 * clamp(14px,4vw,52px) + clamp(.7rem,2vw,1.15rem)) 0 0;
+ display:flex;align-items:center;flex-direction:column;gap:.35rem;
+ margin:clamp(1.2rem,4vw,2.15rem) 0 0;
 }
-main.page-thoughts.reader-cover-flush > .thought-likes{margin-inline-end:clamp(.7rem,2vw,1.15rem)}
+main.page-thoughts.reader-cover-flush > .thought-likes{padding-inline:clamp(.7rem,2vw,1.15rem)}
 .thought-action-group{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 main.page-thoughts .thought-action{
  display:grid;place-content:center;justify-items:center;gap:1px;
@@ -15,11 +15,11 @@ main.page-thoughts .thought-action{
 main.page-thoughts .thought-action:hover{background:#c7a5ff12;text-decoration:none}
 main.page-thoughts .thought-action:focus-visible{outline-offset:1px}
 main.page-thoughts .thought-action[aria-pressed=true]{color:#f0aac8;background:#c7a5ff16}
-main.page-thoughts .thought-action:is(:disabled,[aria-busy=true]){opacity:.55;cursor:wait}
+main.page-thoughts .thought-action[aria-busy=true]{cursor:wait}
 .thought-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
 .thought-like-button[aria-pressed=true] svg{fill:currentColor}
 .thought-like-count{font-size:10px;line-height:1;max-width:36px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.thought-like-status{color:var(--muted);font-size:.77rem;text-align:end}
+.thought-like-status{color:var(--muted);font-size:.77rem;text-align:center}
 .thought-like-status:empty{display:none}
 .thought-share-link{box-sizing:border-box;width:min(100%,32rem);padding:.5rem;color:var(--accent);border:1px solid var(--line);border-radius:7px;background:var(--panel)}
 .page-thoughts .thought-reader-actions{display:block}

@@ -17,7 +17,7 @@
   }[language];
   const [shareLabel,emailLabel,copied,copyLink,groupLabel]=shareText;
   const paths={
-    heart:'M12 20.5 4.3 13a4.75 4.75 0 0 1 6.7-6.7l1 1 1-1a4.75 4.75 0 0 1 6.7 6.7L12 20.5Z',
+    heart:'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z',
     share:'M8 12.7l8-4.4m-8 5 8 4.4M8 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13-6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM21 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z',
     email:'M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5ZM3.5 7l8.5 6 8.5-6',
   };
@@ -40,8 +40,12 @@
     return url.href;
   }
   const getJSON=async(url,params={})=>{
-    const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(7500),...params});
-    return {status:r.status,data:await r.json()};
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),7500);
+    try{
+      const r=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal,...params});
+      return {status:r.status,data:await r.json()};
+    }finally{clearTimeout(timer);}
   };
   function valid(data){return Number.isSafeInteger(data?.likes)&&data.likes>=0&&typeof data.liked==='boolean';}
   async function mount(){
@@ -57,7 +61,7 @@
     const title=(reader.querySelector('h1')?.textContent||document.title).replace(/\s+/g,' ').trim().slice(0,220);
     const url=shareURL();
     email.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);
-    button.disabled=true;count.hidden=true;button.append(count);
+    button.setAttribute('aria-pressed','false');count.hidden=true;button.append(count);
     field.type='url';field.readOnly=true;field.hidden=true;field.value=url;field.setAttribute('aria-label',copyLink);
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
     group.setAttribute('role','group');group.setAttribute('aria-label',groupLabel);
@@ -81,29 +85,41 @@
       }
     });
 
-    try{
-      let id=reader.dataset.thoughtId;
-      if(!id){
-        const post=await getJSON('/api/site-content/thought-articles?slug='+encodeURIComponent(slug));
-        if(post.status!==200)return;
-        id=post.data?.items?.find(item=>item.slug===slug)?.id;
-      }
-      if(typeof id!=='string')return;
-      const endpoint='/api/thought-likes?id='+encodeURIComponent(id);
-      const initial=await getJSON(endpoint);
-      if(initial.status!==200||!valid(initial.data)||!document.contains(reader))return;
-      let current=initial.data,busy=false;
-      button.disabled=false;
-      function update(){
-        button.setAttribute('aria-pressed',String(current.liked));
-        button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));
-        button.title=current.liked?unlike:like;
-        count.textContent=current.likes?countFormat.format(current.likes):'';
-        count.hidden=current.likes===0;
-      }
-      update();
-      button.addEventListener('click',async()=>{
-        if(busy)return;busy=true;button.setAttribute('aria-busy','true');status.textContent='';
+    let endpoint,current,busy=false,loading;
+    function update(){
+      button.setAttribute('aria-pressed',String(current.liked));
+      button.setAttribute('aria-label',(current.liked?unlike:like)+(current.likes?' · '+countFormat.format(current.likes):''));
+      button.title=current.liked?unlike:like;
+      count.textContent=current.likes?countFormat.format(current.likes):'';
+      count.hidden=current.likes===0;
+    }
+    function loadState(){
+      if(loading)return loading;
+      loading=(async()=>{
+        if(!endpoint){
+          let id=reader.dataset.thoughtId;
+          if(!id){
+            const post=await getJSON('/api/site-content/thought-articles?slug='+encodeURIComponent(slug));
+            if(post.status!==200)return;
+            id=post.data?.items?.find(item=>item.slug===slug)?.id;
+          }
+          if(typeof id!=='string')return;
+          endpoint='/api/thought-likes?id='+encodeURIComponent(id);
+        }
+        const result=await getJSON(endpoint);
+        if(result.status===200&&valid(result.data)&&document.contains(reader)){
+          current=result.data;update();
+        }
+      })().catch(()=>{}).finally(()=>{loading=undefined;});
+      return loading;
+    }
+    void loadState();
+    button.addEventListener('click',async()=>{
+      if(busy)return;
+      busy=true;button.setAttribute('aria-busy','true');status.textContent='';field.hidden=true;
+      try{
+        if(!current)await loadState();
+        if(!current||!document.contains(reader)){status.textContent=retry;return;}
         const wanted=!current.liked;
         const submit=()=>getJSON(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({liked:wanted})});
         try{
@@ -113,11 +129,11 @@
           else status.textContent=result.data?.error==='cookie_required'?cookies:retry;
         }catch{
           // The request may have succeeded before a network failure. Recheck before retrying.
-          try{const fresh=await getJSON(endpoint);if(fresh.status===200&&valid(fresh.data)){current=fresh.data;update();}}catch{}
+          await loadState();
           status.textContent=current.liked===wanted?(wanted?likedNotice:unlikedNotice):retry;
-        }finally{busy=false;button.removeAttribute('aria-busy');}
-      });
-    }catch{/* Sharing and email remain available if the likes service is unavailable. */}
+        }
+      }finally{busy=false;button.removeAttribute('aria-busy');}
+    });
   }
   document.addEventListener('thought:rendered',mount);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
