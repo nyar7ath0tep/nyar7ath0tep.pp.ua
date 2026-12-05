@@ -75,3 +75,82 @@
   .page-thoughts .thought-filter-row,
   .page-thoughts .thought-filter-row:has(> a){grid-template-columns:minmax(0,1fr)}
 }
+
+/* Give the controls a shared treatment without replacing native form elements. */
+.page-thoughts .thought-tax-filter label{position:relative}
+.page-thoughts .thought-tax-filter :is(input,select){
+  background:linear-gradient(168deg,#21182d,#171123);
+  border-color:#68517f;
+  box-shadow:inset 0 1px 1px #0a071360;
+}
+.page-thoughts .thought-tax-filter :is(input,select):hover{
+  border-color:#9979b5;
+}
+.page-thoughts .thought-search-field input[type="search"]{padding-inline-start:2.25rem}
+.page-thoughts .thought-search-field::before,
+.page-thoughts .thought-search-field::after{
+  content:"";position:absolute;z-index:1;pointer-events:none;color:#cbb1e2;
+}
+.page-thoughts .thought-search-field::before{
+  inset-inline-start:.85rem;inset-block-end:17px;
+  inline-size:9px;block-size:9px;border:1.5px solid currentColor;border-radius:50%;
+}
+.page-thoughts .thought-search-field::after{
+  inset-inline-start:1.42rem;inset-block-end:15px;
+  inline-size:5px;block-size:1.5px;background:currentColor;
+  transform:rotate(45deg);border-radius:2px;
+}
+.page-thoughts .thought-filter-row label:has(> select)::after{
+  content:"";position:absolute;pointer-events:none;z-index:1;
+  inset-inline-end:.92rem;inset-block-end:20px;
+  inline-size:.44rem;block-size:.44rem;
+  border-inline-end:1.5px solid var(--filter-accent);
+  border-block-end:1.5px solid var(--filter-accent);
+  transform:rotate(45deg);
+}
+.page-thoughts .thought-tax-filter select{
+  appearance:none;padding-inline-end:2.1rem;
+}
+.page-thoughts .thought-tax-filter select:has(option:checked:not([value=""])){
+  color:#f5e5ff;
+  border-color:#b38bd2;
+  background:linear-gradient(168deg,#342445,#241a32);
+}
+.page-thoughts .thought-search-row button{
+  background:linear-gradient(160deg,#ead5fc,#c7a6e7);
+  border-color:#e8cffb;
+  box-shadow:0 2px 6px #08050d50;
+}
+
+/* Keep the operating system picker on touch devices and older browsers. */
+@media (min-width:561px) and (pointer:fine){
+  @supports (appearance:base-select) and selector(select::picker(select)){
+    .page-thoughts .thought-tax-filter select,
+    .page-thoughts .thought-tax-filter select::picker(select){appearance:base-select}
+    .page-thoughts .thought-tax-filter select::picker-icon{display:none}
+    .page-thoughts .thought-tax-filter select::picker(select){
+      margin-block-start:.3rem;
+      padding:.24rem;
+      max-block-size:min(18rem,55vh);
+      max-inline-size:min(34rem,calc(100vw - 2rem));
+      border:1px solid #745987;
+      border-radius:.6rem;
+      color:var(--filter-ink);
+      background:#20172d;
+      box-shadow:0 .65rem 1.75rem #07040bb0;
+      overflow:auto;
+    }
+    .page-thoughts .thought-tax-filter option{
+      padding:.55rem .65rem;min-block-size:40px;border-radius:.36rem;
+      white-space:normal;overflow-wrap:anywhere;
+    }
+    .page-thoughts .thought-tax-filter option:checked{background:#3d2b53;color:#f7eaff}
+    .page-thoughts .thought-tax-filter option:is(:hover,:focus-visible){background:#4a3463;color:#fff}
+    .page-thoughts .thought-tax-filter option::checkmark{color:#e1c9f7}
+  }
+}
+@media (forced-colors:active){
+  .page-thoughts .thought-tax-filter :is(input,select,button){border-color:ButtonText}
+  .page-thoughts .thought-tax-filter label::before,
+  .page-thoughts .thought-tax-filter label::after{color:CanvasText;border-color:CanvasText}
+}
