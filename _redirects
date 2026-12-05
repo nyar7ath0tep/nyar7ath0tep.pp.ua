@@ -1,0 +1,13 @@
+# Retired public news feed; preserve visitor language.
+/activity / 301
+/activity/ / 301
+/activity.html / 301
+/activity/index.html / 301
+/ru/activity /ru/ 301
+/ru/activity/ /ru/ 301
+/ru/activity.html /ru/ 301
+/ru/activity/index.html /ru/ 301
+/en/activity /en/ 301
+/en/activity/ /en/ 301
+/en/activity.html /en/ 301
+/en/activity/index.html /en/ 301

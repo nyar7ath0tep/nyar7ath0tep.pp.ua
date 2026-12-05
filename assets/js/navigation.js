@@ -87,8 +87,8 @@ const cardInterface = {
   }
   const nav=document.getElementById('main-navigation');
   if(!nav||location.protocol!=='https:')return;
-  const keys=new Set(['activity','persona','ideas','practice','thoughts','quotes','contacts','support']);
-  const localizedSections = new Set(["persona","contacts","support","practice","ideas","quotes","activity","thoughts","topics"]);
+  const keys=new Set(['persona','ideas','practice','thoughts','quotes','contacts','support']);
+  const localizedSections = new Set(["persona","contacts","support","practice","ideas","quotes","thoughts","topics"]);
   const localePrefix = cardLanguage==='ru'||cardLanguage==='en'?'/'+cardLanguage:'';
   const targetPath = path => localePrefix && path.startsWith(localePrefix+'/') ? path.slice(localePrefix.length) : path;
   const menuHref = u => {
@@ -107,13 +107,15 @@ const cardInterface = {
   if(!links.size)return;
   fetch('/api/site-content/navigation',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(2200)})
     .then(r=>r.ok?r.json():null).then(data=>{
-      if(data?.configured!==true||!Array.isArray(data.items)||data.items.length!==keys.size)return;
+      if(data?.configured!==true||!Array.isArray(data.items))return;
+      const items=data.items.filter(item=>item?.key!=='activity');
+      if(items.length!==keys.size)return;
       const unique=new Set();
-      for(const item of data.items){
+      for(const item of items){
         if(!item||!keys.has(item.key)||unique.has(item.key)||typeof item.visible!=='boolean'||typeof item.label!=='string'||!item.label.trim()||item.label.length>45)return;
         unique.add(item.key);
       }
-      if(!data.items.some(item=>item.visible))return;
+      if(!items.some(item=>item.visible))return;
       const parseTarget=value=>{
         if(typeof value!=='string'||value.length>400||/[\s\\\u0000-\u001f\u007f]/u.test(value))return null;
         if(!/^\/(?!\/)/.test(value)&&!/^https:\/\//i.test(value))return null;
@@ -124,23 +126,26 @@ const cardInterface = {
       };
       const route=p=>p.replace(/\.html$/,'').replace(/\/$/,'')||'/';
       const targets=new Map(), current=[];
-      for(const item of data.items){
+      for(const item of items){
         const anchor=links.get(item.key);
         if(!anchor)continue;
         const rawTarget=item.href===undefined?new URL(anchor.href):parseTarget(item.href);
         if(!rawTarget)return;
         const dest=menuHref(rawTarget);
+        if(dest.origin===location.origin&&/^\/(?:ru\/|en\/)?activity(?:\.html|\/index\.html)?\/?$/.test(dest.pathname))continue;
         targets.set(item.key,dest);
         if(item.visible&&dest.origin===location.origin&&route(dest.pathname)===route(location.pathname)&&(!dest.search||dest.search===location.search)&&(!dest.hash||dest.hash===location.hash)){
           current.push({key:item.key,specificity:Number(Boolean(dest.search))+Number(Boolean(dest.hash))});
         }
       }
       const active=current.sort((a,b)=>b.specificity-a.specificity)[0]?.key;
-      for(const item of data.items){
+      for(const item of items){
         const anchor=links.get(item.key);
         if(!anchor)continue;
         if(!item.visible){anchor.remove();continue;}
-        const dest=targets.get(item.key),old=new URL(anchor.href);
+        const dest=targets.get(item.key);
+        if(!dest){anchor.remove();continue;}
+        const old=new URL(anchor.href);
         const sameOriginal=dest.origin===old.origin&&route(dest.pathname)===route(old.pathname)&&dest.search===old.search&&dest.hash===old.hash;
         if(item.href!==undefined)anchor.href=dest.href;
         if(active===item.key)anchor.setAttribute('aria-current','page');
@@ -344,7 +349,7 @@ const cardInterface = {
   const reader=main.querySelector(':scope > .thought-reader');
   if(reader)reader.before(picker);
  }
- if(!item&&!['/thoughts','/topics','/activity'].includes(shared))return;
+ if(!item&&!['/thoughts','/topics'].includes(shared))return;
  const lang=document.documentElement.lang;
  const labels={en:'Page language',ru:'Язык страницы',uk:'Мова сторінки'};
  picker.setAttribute('aria-label',labels[lang]||labels.uk);

@@ -22,7 +22,7 @@ const languages = {
     "locale": "en_GB",
     "name": "English",
     "label": "Visiting card language",
-    "note": "Posts without a translation are shown in the original Ukrainian."
+    "note": ""
   }
 };
 const flags = {
@@ -131,10 +131,6 @@ const translations = {
     [
       "Думки · Nyarłathøtep",
       "Думки · Nyarłathøtep (на украинском)"
-    ],
-    [
-      ">Головне</a>",
-      ">Главное</a>"
     ],
     [
       ">Персона</a>",
@@ -263,10 +259,6 @@ const translations = {
       "Thoughts · Nyarłathøtep (in Ukrainian)"
     ],
     [
-      ">Головне</a>",
-      ">Latest</a>"
-    ],
-    [
       ">Персона</a>",
       ">Persona</a>"
     ],
@@ -321,7 +313,7 @@ function renderLocales(ukrainian) {
       .replace(/((?:src|href)=")\.\/assets\//g,'$1/assets/')
       .replace(/((?:src|href)=")\.\/([a-z]+)\.html"/g,(_,attr,file)=>attr+(file==='index'?lang.path:'/'+file)+'"');
     page = page.replace(/(<nav class="menu" id="main-navigation"[^>]*>)([\s\S]*?)(<\/nav>)/,
-      (_all, open, links, close) => open+'<p class="card-locale-note">'+lang.note+'</p>'
+      (_all, open, links, close) => open+(lang.note?'<p class="card-locale-note">'+lang.note+'</p>':'')
         +links.replace(/<a href="\//g,'<a hreflang="uk" href="/')+close);
     page = page.replace(/(<script type="application\/ld\+json">)\s*([\s\S]*?)\s*(<\/script>)/,
       (_all, open, payload, close) => {
@@ -332,7 +324,7 @@ function renderLocales(ukrainian) {
         entry.inLanguage = code;
         return open+'\n'+JSON.stringify(graph,null,2)+'\n'+close;
       });
-    page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes|activity|thoughts|topics)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
+    page = page.replace(/href="\/(persona|contacts|support|practice|ideas|quotes|thoughts|topics)(?:\.html)?"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     page = page.replace(/<a hreflang="uk" href="\/(ru|en)\//g,'<a href="/$1/');
     page = page.replace(/href="\/(practice\/(?:kultura-dumky|arkhitektura-sensu|inzheneriia-znannia))"/g,(_,section)=>'href="/'+code+'/'+section+'/"');
     result[code] = page;

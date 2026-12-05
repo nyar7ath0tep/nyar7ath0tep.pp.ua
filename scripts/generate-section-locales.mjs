@@ -1444,133 +1444,6 @@ const dictionary={
       "Until there is a definite construction with testable consequences, this remains a research direction. The stronger question is not “Which force is fifth?” but “Could the stage on which we place every interaction itself result from a deeper structure?”"
     ]
   ],
-  "activity": [
-    [
-      "Останні публікації Nyarłathøtep з підключених джерел.",
-      "Последние публикации Nyarłathøtep из подключённых источников.",
-      "Recent posts by Nyarłathøtep from connected sources."
-    ],
-    [
-      "СТРІЧКА",
-      "ЛЕНТА",
-      "FEED"
-    ],
-    [
-      "Останні публікації автора з різних майданчиків.",
-      "Последние публикации автора на разных площадках.",
-      "The author’s latest posts across platforms."
-    ],
-    [
-      "Повні авторські тексти в «Думках»",
-      "Полные авторские тексты в «Мыслях»",
-      "Read the full essays in Thoughts"
-    ],
-    [
-      "Джерело публікацій",
-      "Источник публикаций",
-      "Publication source"
-    ],
-    [
-      ">Усі</button>",
-      ">Все</button>",
-      ">All</button>"
-    ],
-    [
-      ">Сайт</button>",
-      ">Сайт</button>",
-      ">Website</button>"
-    ],
-    [
-      "Стрічка публікацій",
-      "Лента публикаций",
-      "Publication feed"
-    ],
-    [
-      "Приклад оформлення · не опублікований допис",
-      "Пример оформления · не опубликованная запись",
-      "Layout sample · unpublished post"
-    ],
-    [
-      "Ніч змінює масштаб міста",
-      "Ночь меняет масштаб города",
-      "Night changes the scale of the city"
-    ],
-    [
-      "Після дощу знайомий маршрут раптом інакший. Змінилися не вулиці, а те, що на них помітно.",
-      "После дождя привычный маршрут вдруг меняется. Изменились не улицы, а то, что на них заметно.",
-      "After the rain a familiar route feels different. The streets have not changed; what you notice on them has."
-    ],
-    [
-      "Темна вулиця після дощу",
-      "Тёмная улица после дождя",
-      "A dark street after rain"
-    ],
-    [
-      "Записи автора",
-      "Записи автора",
-      "Posts by the author"
-    ],
-    [
-      "Нова думка",
-      "Новая мысль",
-      "New essay"
-    ],
-    [
-      "Ідея",
-      "Идея",
-      "Idea"
-    ],
-    [
-      "Нотатка",
-      "Заметка",
-      "Note"
-    ],
-    [
-      "Закріплено",
-      "Закреплено",
-      "Pinned"
-    ],
-    [
-      "Читати в «Думках»",
-      "Читать в «Мыслях»",
-      "Read in Thoughts"
-    ],
-    [
-      "Перейти до «Ідей»",
-      "Перейти к «Идеям»",
-      "Go to Ideas"
-    ],
-    [
-      "Перейти до «Практики»",
-      "Перейти к «Практике»",
-      "Go to Practice"
-    ],
-    [
-      "Відкрити на сайті",
-      "Открыть на сайте",
-      "Open on the website"
-    ],
-    [
-      "Відкрити на",
-      "Открыть на",
-      "Open on"
-    ],
-    [
-      "Не вдалося оновити це джерело. Попередні дописи, якщо є, збережено.",
-      "Не удалось обновить источник. Предыдущие записи, если они есть, сохранены.",
-      "Could not refresh this source. Previously loaded posts, if any, are still available."
-    ],
-    [
-      "Перевіряємо джерело…",
-      "Проверяем источник…",
-      "Checking the source…"
-    ],
-    [
-      "У цьому джерелі поки немає публікацій.",
-      "В этом источнике пока нет публикаций.",
-      "There are no posts from this source yet."
-    ]
-  ],
   "thoughts": [
     [
       "Есе, спостереження та робочі нотатки Н’ярлатхотепа.",
@@ -1940,7 +1813,7 @@ function translatePage(source,page,code,pages){
     }
     return all;
   });
- if(page==="activity"||page==="thoughts"||page==="topics")html=localizeFeed(html,page,code);
+ if(page==="thoughts"||page==="topics")html=localizeFeed(html,page,code);
  if(page==="quotes")html=html.replace("</body>",'<script defer src="/assets/js/quotes.js"></script>\n</body>');
  return addAlternates(picker(html,page,code),page);
 }
@@ -1995,13 +1868,6 @@ function localizeFeed(html,page,code){
   html=html.replace(` const list=document.getElementById('topic-directory'),status=`, ` if(new URLSearchParams(location.search).has('term'))return;\n const list=document.getElementById('topic-directory'),status=`);
   html=html.replace("</body>","<script>"+archive+"</script>\n</body>");
   html=html.replace("a.append(make('h2',t.label));","if(t.content_locale==='uk')a.lang='uk'; a.append(make('h2',t.label));");
- }
- if(page==='activity'){
-  html=html.replace(`fetch('/api/site-content/activity'`,`fetch('/api/site-content/activity?lang=${code}'`);
-  html=html.replace("const demo=item.title.startsWith('ДЕМО · ');","const demo=/^(?:ДЕМО|DEMO) · /i.test(item.title);");
-  html=html.replace("demo?item.title.slice('ДЕМО · '.length):item.title","demo?item.title.replace(/^(?:ДЕМО|DEMO) · /i,''):item.title");
-  if(code==='en')html=html.replace("'Сайт · '","'Website · '").replace("' · ДЕМО'","' · DEMO'");
-  html=html.replace(`card.dataset.feedChannel='site';`,`card.dataset.feedChannel='site';\n   if(item.content_locale==='uk')card.lang='uk';`);
  }
  return html;
 }
