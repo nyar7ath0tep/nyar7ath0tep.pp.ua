@@ -48,6 +48,14 @@ function apply(s,f){
  return cfg;
 }
 function languageClient(policy,scopeFor){
+ const locale=document.documentElement.lang;
+ if(['es','de','fr','it'].includes(locale)&&policy.locales[locale]&&!policy.homeOnly?.includes(locale)&&/^\/[a-z]{2}\/?$/.test(location.pathname)){
+  for(const a of document.querySelectorAll('#identity [data-identity-link],#practice [data-identity-link]')){
+   try{const u=new URL(a.getAttribute('href'),location.origin);if(u.origin!==location.origin||!/^\/(persona|contacts|practice)(?:\/|$)/.test(u.pathname))continue;
+    a.href='/'+locale+u.pathname.replace(/\/$/,'')+'/'+u.search+u.hash;
+   }catch{}
+  }
+ }
  if(Object.values(policy.locales).every(Boolean)&&!policy.rules.length&&!policy.homeOnly?.length)return;
  const update=()=>{for(const a of document.querySelectorAll('a[href],link[rel=alternate][hreflang]')){
   try{const u=new URL(a.getAttribute('href'),location.href),code=u.pathname.match(/^\/(ru|en|es|de|fr|it)(?:\/|$)/)?.[1];if(u.origin!==location.origin||!code)continue;

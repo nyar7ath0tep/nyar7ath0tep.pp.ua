@@ -17,7 +17,7 @@ const fields=['Culture of Thought','Architecture of Meaning','Knowledge Engineer
 export function localizedCard(english,part,lang){
  const t=copy[lang];if(!t)return english;
  if(part==='main'){
-  let s=english.replaceAll('href="/en/','href="/').replace(/href="(\/(?:persona|contacts|practice)(?:\/[^"]+)?)(?:\/)"/g,'href="$1"');
+  let s=english.replaceAll('href="/en/','href="/'+lang+'/');
   for(let i=0;i<mainLabels.length;++i)for(const attr of ['aria-label','title'])s=s.replaceAll(attr+'="'+mainLabels[i]+'"',attr+'="'+esc(t.a[i])+'"');
   for(let i=0;i<fields.length;++i)s=s.replaceAll('>'+fields[i]+'<','>'+esc(t.fields[i])+'<');
   return s.replace('>Philosopher <','>'+esc(t.role[0])+' <').replace('> Psychologist<','> '+esc(t.role[1])+'<').replace('>Private practice<','>'+esc(t.practice)+'<').replace('>I explore how we think, make sense of experience, and build knowledge.<','>'+esc(t.summary)+'<');
