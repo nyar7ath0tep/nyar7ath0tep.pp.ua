@@ -130,7 +130,7 @@
      else paragraphs(n.querySelector(':scope > div'),[p.body]);
      if(p.link){const a=el('a','','Детальніше ↗');a.href=p.link;n.querySelector(':scope > div').append(a);}});
    });
-   const a=root.querySelector(':scope > p > a.button');put('cta',a?.parentElement,p=>{write(a,p.title);link(a,p);});
+   const a=root.querySelector(':scope > .practice-offer .button, :scope > p > a.button');put('cta',a?.parentElement,p=>{write(a,p.title);link(a,p);});
   }
   put('intro',root.querySelector('.page-head > p:not(.kicker)'),function(p){
    if(this.n.classList.contains('ideas-page-intro')){
