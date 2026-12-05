@@ -179,6 +179,7 @@
  }
  let data,ok=false;
  const searchParams=new URLSearchParams(filters);if(query)searchParams.set('q',query);
+ for(const key of ['year','month','day','date_page']){const value=selected.get(key);if(value)searchParams.set(key,value);}
  const search=id!==null?'?id='+encodeURIComponent(id):searchParams.size?'?'+searchParams.toString():'';
  for(const endpoint of ['/api/site-content/thought-articles'+search,...(searchParams.size?[]:['/api/thoughts'])]){
   try{const r=await fetch(endpoint,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items)&&(!query||typeof data.search_limited==='boolean');if(ok)break;}}catch{}
@@ -195,6 +196,8 @@
   const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1,post.id);
   reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);reader.dataset.thoughtId=post.id;document.dispatchEvent(new Event('thought:rendered'));return;
  }
+ const journalForm=document.getElementById('thought-tax-filter');
+ if(journalForm&&data?.date_page){journalForm.dataset.datePage=String(data.date_page);journalForm.dataset.dateMore=String(data.has_next===true);}
  showFilters(data?.facets);
  const fragment=document.createDocumentFragment();
  for(const [i,post] of items.entries()){

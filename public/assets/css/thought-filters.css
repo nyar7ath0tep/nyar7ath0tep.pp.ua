@@ -154,3 +154,32 @@
   .page-thoughts .thought-tax-filter label::before,
   .page-thoughts .thought-tax-filter label::after{color:CanvasText;border-color:CanvasText}
 }
+
+.page-thoughts .thought-date-filter{
+  min-inline-size:0;padding-block-start:.65rem;border-block-start:1px solid #3d2e4c;
+}
+.page-thoughts .thought-date-filter summary{
+  display:flex;align-items:center;gap:.65rem;min-block-size:44px;padding:.35rem .6rem;
+  width:fit-content;max-width:100%;border:1px solid #59446d;border-radius:.52rem;
+  background:#191223;color:var(--filter-accent);cursor:pointer;list-style:none;font-size:.84rem;
+}
+.page-thoughts .thought-date-filter summary::-webkit-details-marker{display:none}
+.page-thoughts .thought-date-filter summary::after{
+  content:"";width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1px 1px 0;
+  transform:rotate(45deg) translateY(-.08rem);
+}
+.page-thoughts .thought-date-filter[open] summary::after{transform:rotate(225deg)}
+.page-thoughts .thought-date-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  align-items:end;gap:.55rem .75rem;margin-block-start:.65rem;
+}
+.page-thoughts .thought-date-row label:has(> select)::after{
+  content:"";position:absolute;pointer-events:none;
+  inset-inline-end:.92rem;inset-block-end:20px;inline-size:.44rem;block-size:.44rem;
+  border-inline-end:1.5px solid var(--filter-accent);border-block-end:1.5px solid var(--filter-accent);
+  transform:rotate(45deg);
+}
+.page-thoughts .thought-date-clear{inline-size:fit-content;min-block-size:44px;display:inline-flex;align-items:center;font-size:.8rem}
+.page-thoughts .thought-date-pages{display:flex;justify-content:space-between;gap:1rem}
+.page-thoughts .thought-date-pages a{display:inline-flex;align-items:center;min-block-size:44px}
+.page-thoughts .thought-date-status{margin:.55rem 0 0;color:var(--filter-label);font-size:.8rem}
