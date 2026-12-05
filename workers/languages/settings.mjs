@@ -12,9 +12,9 @@ const home='https://nyar7ath0tep.pp.ua';
 export function cleanLanguages(raw){
  const input=Array.isArray(raw?.languages)?raw.languages:[];
  const languages=defaults.map(([code,label])=>({code,label,ready:true,enabled:code==='uk'||input.find(l=>l?.code===code)?.enabled!==false}));
- for(const l of input){if(languages.length>=24)break;if(codeOK(l?.code)&&nameOK(l.label)&&!languages.some(x=>x.code===l.code))languages.push({code:l.code,label:l.label,enabled:cardReady.has(l.code)&&l.enabled===true,ready:cardReady.has(l.code),homeOnly:cardReady.has(l.code)});}
+ for(const l of input){if(languages.length>=24)break;if(codeOK(l?.code)&&nameOK(l.label)&&!languages.some(x=>x.code===l.code))languages.push({code:l.code,label:l.label,enabled:cardReady.has(l.code)&&l.enabled===true,ready:cardReady.has(l.code),homeOnly:cardReady.has(l.code)&&l.full!==true,full:cardReady.has(l.code)&&l.full===true});}
  const rules=[];
- for(const x of Array.isArray(raw?.rules)?raw.rules:[]){if(['ru','en'].includes(x?.code)&&Object.hasOwn(scopes,x.scope)&&!rules.some(r=>r.code===x.code&&r.scope===x.scope))rules.push({code:x.code,scope:x.scope});}
+ for(const x of Array.isArray(raw?.rules)?raw.rules:[]){if(languages.some(l=>l.code===x?.code&&l.code!=='uk'&&l.ready&&!l.homeOnly)&&Object.hasOwn(scopes,x.scope)&&!rules.some(r=>r.code===x.code&&r.scope===x.scope))rules.push({code:x.code,scope:x.scope});}
  return {languages,rules};
 }
 export async function readLanguages(db){
@@ -41,7 +41,7 @@ function apply(s,f){
   if(!row?.ready||code==='uk')throw Error('Цю мову не можна перемкнути.');
   row.enabled=action==='enable';
  }else if(action==='rule'||action==='remove-rule'){
-  const scope=f.get('scope');if(!['ru','en'].includes(code)||!Object.hasOwn(scopes,scope))throw Error('Оберіть мову й розділ.');
+  const scope=f.get('scope');if(!row?.ready||row.homeOnly||code==='uk'||!Object.hasOwn(scopes,scope))throw Error('Оберіть мову й розділ.');
   cfg.rules=cfg.rules.filter(r=>r.code!==code||r.scope!==scope);
   if(action==='rule')cfg.rules.push({code,scope});
  }else throw Error('Невідома дія.');
@@ -95,3 +95,4 @@ export async function editLanguageSettings(request,auth,db,{style,nav,parse}){
  catch{return render(s,'','Зберегти не вдалося. Спробуйте ще раз.',503);}
  headers.set('Location',languageAdminPath+'?saved=1');return reply(null,303);
 }
+

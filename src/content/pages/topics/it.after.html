@@ -1,0 +1,22 @@
+<script>
+(async()=>{
+ const query=new URLSearchParams(location.search),kind=query.get('kind'),term=query.get('term');
+ if(!['topic','tag'].includes(kind)||!term||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(term))return;
+ const list=document.getElementById('topic-directory'), status=document.getElementById('topic-directory-status');
+ const result=await fetch('/api/site-content/thought-articles?'+new URLSearchParams({kind,term,lang:'it',page:query.get('page')||'1'}),{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).catch(()=>null);
+ const main=document.querySelector('main'), h1=main?.querySelector('h1'), header=h1?.closest('header');
+ list.replaceChildren(); list.hidden=true;
+ if(!result||!Array.isArray(result.items)){status.hidden=false;status.textContent="Questo archivio non è disponibile.";return;}
+ if(typeof result.term?.label==='string'){h1.textContent=result.term.label;document.title=result.term.label+' | Nyarłathøtep';}
+ if(result.term?.description){const p=header.querySelector('p:not(.kicker)');if(p)p.textContent=result.term.description;}
+ for(const item of result.items){const a=document.createElement('a'), t=document.createElement('h2');a.className='topic-tile';
+  a.href='/it/thoughts/?'+new URLSearchParams(item.slug?{slug:item.slug}:{post:item.id});t.textContent=item.title;a.append(t);
+  if(item.lead){const p=document.createElement('p');p.textContent=item.lead;a.append(p);}list.append(a);}
+ const nav=document.createElement('nav');
+ for(const [delta,label] of [[-1,"Pagina precedente"],[1,"Pagina successiva"]]){if(delta<0&&result.page<2||delta>0&&!result.has_next)continue;
+  const a=document.createElement('a');a.href='?'+new URLSearchParams({kind,term,page:String(result.page+delta)});a.textContent=label;nav.append(a);}
+ if(nav.children.length)list.after(nav);
+ status.hidden=list.children.length>0;list.hidden=!status.hidden;
+ if(!status.hidden)status.textContent="Nessun articolo pubblicato in questo archivio.";
+})();
+</script>

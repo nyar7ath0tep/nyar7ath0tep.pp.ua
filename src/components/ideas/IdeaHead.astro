@@ -8,7 +8,7 @@ const origin = Astro.site.origin;
 const canonical = origin + ideaPath(slug, lang);
 const detailedShare = Boolean(seo.shareAlt);
 const cardUrl = detailedShare ? canonical : origin + ideaArticleLink(slug, lang);
-const socialLocale = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_GB' }[lang];
+const socialLocale = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_GB', es: 'es_ES', de: 'de_DE', fr: 'fr_FR', it: 'it_IT' }[lang];
 const styles = '\n' + (idea.question ? css.replace('.idea-essay .essay-section{', '.idea-essay .essay-question{margin:.75rem 0 0;color:#e8cefa;line-height:1.55}\n.idea-essay .essay-section{') : css);
 const editorVersion = editorKey === 'idea-0' ? 'locale-editor1' : 'editor1';
 ---

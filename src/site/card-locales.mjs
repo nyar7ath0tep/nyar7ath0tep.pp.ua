@@ -54,3 +54,13 @@ export function cardSwitcher(pickers,lang){
  const extra=cardOnly.map(code=>'<a href="'+cardHrefs[code]+'" lang="'+code+'" hreflang="'+code+'" aria-label="'+esc(copy[code].native)+'" title="'+esc(copy[code].native)+'"'+(lang===code?' aria-current="page"':'')+'><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false">'+marks[code]+'</svg></a>').join('\n');
  return original.replace('</nav>',extra+'</nav>');
 }
+
+
+export function sectionSwitcher(pickers,lang,links){
+ let i=0;
+ const template=pickers[lang+'-page']||pickers['en-page'];
+ let base=template.replaceAll('__URL__',()=>links[i++]);
+ if(copy[lang])base=base.replace('aria-current="page"','').replace(/aria-label="[^"]+"/,'aria-label="'+esc(copy[lang].switcher)+'"');
+ const suffix=cardOnly.map((code,j)=>'<a href="'+links[j+3]+'" lang="'+code+'" hreflang="'+code+'" aria-label="'+esc(copy[code].native)+'" title="'+esc(copy[code].native)+'"'+(lang===code?' aria-current="page"':'')+'><svg viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false">'+marks[code]+'</svg></a>').join('');
+ return base.replace('</nav>',suffix+'</nav>');
+}

@@ -5,7 +5,7 @@
     uk:['Подобається','Прибрати вподобання','Не вдалося зберегти вподобання. Спробуйте ще раз.','Щоб поставити вподобання, дозвольте cookie для цього сайту.','Вподобання збережено.','Вподобання прибрано.'],
     ru:['Нравится','Убрать отметку «Нравится»','Не удалось сохранить лайк. Попробуйте ещё раз.','Чтобы поставить лайк, разрешите cookie для этого сайта.','Лайк поставлен.','Лайк снят.'],
     en:['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.','Liked.','Like removed.'],
-  }[language] || [];
+  }[language] || ['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.','Liked.','Like removed.'].map(t=>window.site7Interface?.[language]?.[t]??t);
   if(i18n.length===0)return;
   const [like,unlike,retry,cookies,likedNotice,unlikedNotice]=i18n;
   const countFormat=new Intl.NumberFormat(language);
@@ -14,7 +14,7 @@
     uk:['Поділитися','Поділитися поштою','Посилання скопійовано.','Скопіювати посилання','Вибрати застосунок','Посилання для копіювання','Не вдалося відкрити меню поширення.'],
     ru:['Поделиться','Отправить по почте','Ссылка скопирована.','Скопировать ссылку','Выбрать приложение','Ссылка для копирования','Не удалось открыть меню отправки.'],
     en:['Share','Share by email','Link copied.','Copy link','Choose an app','Link to copy','Could not open the share menu.'],
-  }[language];
+  }[language] || ['Share','Share by email','Link copied.','Copy link','Choose an app','Link to copy','Could not open the share menu.'].map(t=>window.site7Interface?.[language]?.[t]??t);
   const [shareLabel,emailLabel,copied,copyLink,appLabel,copyFieldLabel,shareError]=shareText;
   const paths={
     like:'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z',
@@ -33,7 +33,7 @@
   function shareURL(){
     const url=new URL(location.href),slug=url.searchParams.get('slug'),id=url.searchParams.get('post');
     url.hash='';url.search='';
-    if(/^\/(?:ru\/|en\/)?thoughts(?:\.html|\/)?$/.test(url.pathname)){
+    if(/^\/(?:(?:ru|en|es|de|fr|it)\/)?thoughts(?:\.html|\/)?$/.test(url.pathname)){
       if(slug)url.searchParams.set('slug',slug);
       else if(id)url.searchParams.set('post',id);
     }

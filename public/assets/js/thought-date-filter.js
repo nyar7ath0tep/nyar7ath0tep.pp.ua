@@ -5,7 +5,7 @@
   uk:['Дата','Рік','Усі роки','Місяць','Усі місяці','День','Усі дні','Усі дати','За цією датою немає записів.','Не вдалося завантажити дати.','Сторінки архіву','← Попередня','Наступна →'],
   ru:['Дата','Год','Все годы','Месяц','Все месяцы','День','Все дни','Все даты','За эту дату записей нет.','Не удалось загрузить даты.','Страницы архива','← Предыдущая','Следующая →'],
   en:['Date','Year','All years','Month','All months','Day','All days','All dates','No posts for this date.','Could not load dates.','Archive pages','← Previous','Next →']
- }[lang];
+ }[lang] || ['Date','Year','All years','Month','All months','Day','All days','All dates','No posts for this date.','Could not load dates.','Archive pages','← Previous','Next →'].map(t=>window.site7Interface?.[lang]?.[t]??t);
  if(!labels)return;
  const [title,yearLabel,allYears,monthLabel,allMonths,dayLabel,allDays,clearLabel,noDates,unavailable,navLabel,previous,next]=labels;
  const keys=['year','month','day'];
@@ -16,7 +16,7 @@
  const dateSet=when[0]||when[1]||when[2];
  const pageLink=(page)=>{const q=new URLSearchParams(selected);if(page>1)q.set('date_page',page);else q.delete('date_page');return path+(q.size?'?'+q:'');};
  const clearLink=(form)=>{const q=new URLSearchParams(new FormData(form));for(const k of [...keys,'date_page'])q.delete(k);for(const [k,v] of [...q])if(!v)q.delete(k);return path+(q.size?'?'+q:'');};
- const locale=lang==='uk'?'uk-UA':lang==='ru'?'ru':'en';
+ const locale=lang==='uk'?'uk-UA':lang;
  const monthFormat=new Intl.DateTimeFormat(locale,{timeZone:'UTC',month:'long'});
  const fullDate=new Intl.DateTimeFormat(locale,{timeZone:'Europe/Kyiv',year:'numeric',month:'long',day:'numeric'});
  const dateNumbers=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'});

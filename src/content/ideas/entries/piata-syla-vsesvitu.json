@@ -113,6 +113,154 @@
         "shareDescription": "The title is deliberately provocative: the “fifth force” is a question about the role of mathematics, not a claim to have discovered a new physical interaction.",
         "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
       }
+    },
+    "es": {
+      "title": "La quinta fuerza del universo",
+      "teaser": "¿Puede cuantizarse el fundamento matemático?",
+      "blurb": "¿Y si una descripción cuántica debiera comenzar por la estructura matemática misma, en vez de presuponer el espacio? ¿Podría un mismo punto de partida dar lugar al espacio y describir las cuatro interacciones físicas conocidas? Es una pregunta de investigación, no el anuncio del descubrimiento de una fuerza nueva.",
+      "marker": "3 / 7 · Ideas",
+      "subtitle": "¿Puede cuantizarse el fundamento matemático?",
+      "lead": "El título es deliberadamente provocador: la «quinta fuerza» es una pregunta sobre el papel de las matemáticas, no la afirmación de que se haya descubierto una nueva interacción física.",
+      "sections": [
+        {
+          "heading": "Dónde comienza la descripción",
+          "paragraphs": [
+            "Lo habitual es dar por supuestos el espacio y los procesos y usar las matemáticas para describirlos. Esta idea invierte el orden. ¿Y si no partiéramos de un espacio ya dado, sino de una estructura matemática de la que todavía hay que derivar las relaciones espaciales?",
+            "«Cuantizar las matemáticas» significa aquí preguntar qué relaciones matemáticas primitivas podrían ser discretas y cómo podría surgir de ellas la descripción que conocemos. La expresión no define por sí sola una operación que ya podamos realizar."
+          ]
+        },
+        {
+          "heading": "Qué debe conseguir el modelo",
+          "paragraphs": [
+            "Hace falta precisar los objetos primitivos, sus reglas y cómo de estas se derivan la distancia, la dimensión u otras propiedades del espacio. Luego, el modelo debe explicar por qué se recuperan las regularidades conocidas a las escalas que podemos observar.",
+            "Solo entonces merece la pena preguntar si el mismo enfoque puede describir las interacciones gravitatoria, electromagnética, fuerte y débil. Un lenguaje matemático común no implica por sí solo un mecanismo físico común."
+          ]
+        },
+        {
+          "heading": "Los límites de la hipótesis",
+          "paragraphs": [
+            "Sin una construcción definida con consecuencias comprobables, esto sigue siendo una línea de investigación. La pregunta de fondo no es «¿cuál es la quinta fuerza?», sino «¿podría el escenario en el que situamos cada interacción surgir él mismo de una estructura más profunda?»."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La quinta fuerza del universo | Ideas · Nyarłathøtep",
+        "description": "El título es deliberadamente provocador: la «quinta fuerza» es una pregunta sobre el papel de las matemáticas, no la afirmación de que se haya descubierto una nueva interacción física.",
+        "shareTitle": "La quinta fuerza del universo",
+        "shareDescription": "El título es deliberadamente provocador: la «quinta fuerza» es una pregunta sobre el papel de las matemáticas, no la afirmación de que se haya descubierto una nueva interacción física.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "de": {
+      "title": "Die fünfte Kraft des Universums",
+      "teaser": "Lässt sich die mathematische Grundlage quantisieren?",
+      "blurb": "Was, wenn eine Quantenbeschreibung bei der mathematischen Struktur selbst ansetzen sollte, statt den Raum schon vorauszusetzen? Könnte man so von einem einzigen Ausgangspunkt aus den Raum herleiten und die vier bekannten physikalischen Wechselwirkungen beschreiben? Das ist eine Forschungsfrage, nicht die Behauptung, eine neue Kraft entdeckt zu haben.",
+      "marker": "3 / 7 · Ideen",
+      "subtitle": "Lässt sich die mathematische Grundlage quantisieren?",
+      "lead": "Der Titel provoziert bewusst: Mit der „fünften Kraft“ ist eine Frage nach der Rolle der Mathematik gemeint, nicht die Behauptung, eine neue physikalische Wechselwirkung entdeckt zu haben.",
+      "sections": [
+        {
+          "heading": "Wo die Beschreibung beginnt",
+          "paragraphs": [
+            "Üblicherweise denkt man, der Raum und die Vorgänge seien gegeben, und die Mathematik helfe, sie zu beschreiben. Diese Idee kehrt die Reihenfolge um. Was, wenn wir nicht von einem fertigen Raum ausgehen, sondern von einer mathematischen Struktur, aus der räumliche Beziehungen erst abzuleiten wären?",
+            "„Die Mathematik quantisieren“ heißt hier, zu fragen, welche elementaren mathematischen Beziehungen diskret sein könnten und wie aus ihnen die vertraute Beschreibung hervorgehen könnte. Die Formulierung benennt für sich allein noch keine Operation, die wir bereits ausführen können."
+          ]
+        },
+        {
+          "heading": "Was das Modell leisten muss",
+          "paragraphs": [
+            "Es gilt, die elementaren Objekte und ihre Regeln anzugeben und zu zeigen, wie sich aus diesen Regeln Abstand, Dimension oder andere Eigenschaften des Raums ergeben. Dann muss das Modell erklären, warum auf beobachtbaren Skalen die vertrauten Regelmäßigkeiten wieder auftreten.",
+            "Erst dann lohnt die Frage, ob derselbe Ansatz die gravitative, elektromagnetische, starke und schwache Wechselwirkung beschreiben kann. Eine gemeinsame mathematische Sprache weist für sich allein noch keinen gemeinsamen physikalischen Mechanismus nach."
+          ]
+        },
+        {
+          "heading": "Die Grenzen der Hypothese",
+          "paragraphs": [
+            "Solange keine bestimmte Konstruktion mit überprüfbaren Folgen vorliegt, bleibt das eine Forschungsrichtung. Die stärkere Frage lautet nicht: „Welche Kraft ist die fünfte?“, sondern: „Könnte die Bühne, auf der wir alle Wechselwirkungen verorten, selbst aus einer tieferen Struktur hervorgehen?“"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Die fünfte Kraft des Universums | Ideen · Nyarłathøtep",
+        "description": "Der Titel provoziert bewusst: Mit der „fünften Kraft“ ist eine Frage nach der Rolle der Mathematik gemeint, nicht die Behauptung, eine neue physikalische Wechselwirkung entdeckt zu haben.",
+        "shareTitle": "Die fünfte Kraft des Universums",
+        "shareDescription": "Der Titel provoziert bewusst: Mit der „fünften Kraft“ ist eine Frage nach der Rolle der Mathematik gemeint, nicht die Behauptung, eine neue physikalische Wechselwirkung entdeckt zu haben.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "fr": {
+      "title": "La cinquième force de l’Univers",
+      "teaser": "Peut-on quantifier le fondement mathématique ?",
+      "blurb": "Et si une description quantique devait partir de la structure mathématique elle-même, plutôt que d’un espace déjà donné ? Un même point de départ pourrait-il alors faire émerger l’espace et décrire les quatre interactions physiques connues ? C’est une question de recherche, non l’annonce de la découverte d’une nouvelle force.",
+      "marker": "3 / 7 · Idées",
+      "subtitle": "Peut-on quantifier le fondement mathématique ?",
+      "lead": "Le titre est délibérément provocateur : la « cinquième force » est une question sur le rôle des mathématiques, non l’annonce de la découverte d’une nouvelle interaction physique.",
+      "sections": [
+        {
+          "heading": "Où commence la description",
+          "paragraphs": [
+            "On suppose habituellement que l’espace et les processus sont donnés, et que les mathématiques aident à les décrire. Cette idée inverse l’ordre. Et si l’on partait, non d’un espace déjà constitué, mais d’une structure mathématique dont les relations spatiales resteraient à déduire ?",
+            "« Quantifier les mathématiques », ici, revient à se demander quelles relations mathématiques primitives pourraient être discrètes et comment la description familière pourrait en émerger. La formule ne désigne pas en elle-même une opération que nous savons déjà effectuer."
+          ]
+        },
+        {
+          "heading": "Ce que le modèle doit accomplir",
+          "paragraphs": [
+            "Il faut préciser les objets primitifs, leurs règles et la manière dont ces règles produisent la distance, la dimension ou d’autres propriétés de l’espace. Le modèle doit ensuite expliquer pourquoi on retrouve les régularités familières aux échelles observables.",
+            "Alors seulement vaut-il la peine de se demander si la même approche peut décrire les interactions gravitationnelle, électromagnétique, forte et faible. Un langage mathématique commun n’implique pas à lui seul un mécanisme physique commun."
+          ]
+        },
+        {
+          "heading": "Les limites de l’hypothèse",
+          "paragraphs": [
+            "Tant qu’il n’existe pas de construction précise aux conséquences vérifiables, il ne s’agit que d’une piste de recherche. La question la plus forte n’est pas « Quelle est la cinquième force ? », mais « La scène où nous plaçons toute interaction pourrait-elle être elle-même le produit d’une structure plus profonde ? »"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La cinquième force de l’Univers | Idées · Nyarłathøtep",
+        "description": "Le titre est délibérément provocateur : la « cinquième force » est une question sur le rôle des mathématiques, non l’annonce de la découverte d’une nouvelle interaction physique.",
+        "shareTitle": "La cinquième force de l’Univers",
+        "shareDescription": "Le titre est délibérément provocateur : la « cinquième force » est une question sur le rôle des mathématiques, non l’annonce de la découverte d’une nouvelle interaction physique.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "it": {
+      "title": "La quinta forza dell’universo",
+      "teaser": "Si può quantizzare il fondamento matematico?",
+      "blurb": "E se una descrizione quantistica dovesse partire dalla struttura matematica stessa, anziché da uno spazio già dato? Un unico punto di partenza potrebbe allora generare lo spazio e descrivere le quattro interazioni fisiche note? È una domanda di ricerca, non la rivendicazione di aver scoperto una nuova forza.",
+      "marker": "3 / 7 · Idee",
+      "subtitle": "Si può quantizzare il fondamento matematico?",
+      "lead": "Il titolo è volutamente provocatorio: la «quinta forza» è una domanda sul ruolo della matematica, non la rivendicazione di aver scoperto una nuova interazione fisica.",
+      "sections": [
+        {
+          "heading": "Da dove parte la descrizione",
+          "paragraphs": [
+            "Di solito si ritiene che lo spazio e i processi siano dati, e che la matematica aiuti a descriverli. Quest’idea inverte l’ordine. E se partissimo non da uno spazio già costituito, ma da una struttura matematica da cui le relazioni spaziali devono ancora essere derivate?",
+            "Qui «quantizzare la matematica» significa chiedersi quali relazioni matematiche primitive possano essere discrete e come da esse possa emergere la descrizione familiare. La formula, di per sé, non specifica un’operazione che siamo già in grado di eseguire."
+          ]
+        },
+        {
+          "heading": "Che cosa deve fare il modello",
+          "paragraphs": [
+            "Dobbiamo precisare quali siano gli oggetti primitivi, quali regole seguano e come da quelle regole emergano distanza, dimensione o altre proprietà dello spazio. Poi il modello deve spiegare perché le regolarità note ricompaiano alle scale che possiamo osservare.",
+            "Solo allora vale la pena chiedersi se lo stesso approccio possa descrivere le interazioni gravitazionale, elettromagnetica, forte e debole. Un linguaggio matematico comune non implica, di per sé, un meccanismo fisico comune."
+          ]
+        },
+        {
+          "heading": "I limiti dell’ipotesi",
+          "paragraphs": [
+            "Finché non ci sarà una costruzione precisa con conseguenze verificabili, questa rimane una direzione di ricerca. La domanda più incisiva non è «Qual è la quinta forza?», bensì «E se lo scenario su cui collochiamo tutte le interazioni derivasse a sua volta da una struttura più profonda?»."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La quinta forza dell’universo | Idee · Nyarłathøtep",
+        "description": "Il titolo è volutamente provocatorio: la «quinta forza» è una domanda sul ruolo della matematica, non la rivendicazione di aver scoperto una nuova interazione fisica.",
+        "shareTitle": "La quinta forza dell’universo",
+        "shareDescription": "Il titolo è volutamente provocatorio: la «quinta forza» è una domanda sul ruolo della matematica, non la rivendicazione di aver scoperto una nuova interazione fisica.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
     }
   }
 }

@@ -1,0 +1,240 @@
+<main id="main-content" class="section-content page-thoughts">
+            <!--language-switcher-->
+<div class="content-width"><header class="page-head thoughts-journal-head"><h1>Gedanken</h1><p>Essays, Beobachtungen und Arbeitsnotizen.</p><a class="thoughts-all-topics" href="/de/topics/">Alle Themen <span aria-hidden="true">→</span></a></header><form id="thought-tax-filter" class="thought-tax-filter" action="/de/thoughts/" method="get" aria-label="Beiträge suchen und filtern" hidden=""></form><section id="published-thoughts" aria-label="Veröffentlichte Beiträge" hidden=""></section><p id="thoughts-feed-status" role="status" hidden=""></p></div></main>
+
+<template id="city-legacy-source"><article class="feature" id="city"><img src="/assets/images/editorial-street.webp" alt="Eine nasse Straße im Licht der Laternen"><p class="kicker">Feldnotizen · Einführung</p><h2>Die Stadt von innen gesehen</h2><p>Die Stadt ist für mich keine Kulisse. Mich interessiert, wie sie unseren Weg, unser Verhalten und das verändert, wofür wir noch Aufmerksamkeit übrig haben. Eine Feldnotiz hält sowohl fest, was geschehen ist, als auch den Blickwinkel, aus dem ich es gesehen habe.</p><a href="/thoughts?post=city">Weiterlesen ↗</a></article></template>
+
+<template id="city-reading-demo">
+<section class="reader-demo" aria-label="Beispiel für die Textgestaltung">
+  <p class="kicker reader-demo-label">DEMO · Layoutbeispiel</p>
+  <h2>Vertraute Stadt, unvertrauter Weg</h2>
+  <p>Nach dem Regen sieht der bekannte Weg zum Fluss anders aus. Tagsüber suchst du den kürzesten Weg; nachts folgst du dem Licht. Dir fällt auf, wo es rutschig ist, wo du Wasser hörst und bei welcher Laterne du stehen bleiben kannst, ohne jemandem im Weg zu sein.</p>
+  <p>Nicht nur der Anblick hat sich verändert. Auch worauf ich achte, ist anders geworden. Morgens wäre mir die Straße vielleicht leer vorgekommen. Abends erkenne ich dunkle Fenster, hin und wieder ein Auto und Spuren unter dem Zaun.</p>
+  <h3>Was sich festhalten lässt</h3>
+  <ul>
+    <li><strong>Ort.</strong> Wo ich langsamer wurde und was in der Nähe war.</li>
+    <li><strong>Detail.</strong> Welcher Klang, welches Aufblitzen oder welcher Geruch mir im Gedächtnis blieb.</li>
+    <li><strong>Der Unterschied.</strong> Was ich tatsächlich gesehen und was ich später zu Hause ergänzt habe.</li>
+  </ul>
+  <blockquote><p>Eine Notiz sollte Raum lassen für das Ereignis und dafür, am eigenen Schluss zu zweifeln.</p></blockquote>
+  <h2>Wie sich ein erster Eindruck prüfen lässt</h2>
+  <p>Aus einem Spaziergang lässt sich nicht schließen, dass es auf der Straße immer ruhig ist. Vielleicht bin ich einfach später als sonst losgegangen. Am nächsten Tag kann ich zur selben Stelle zurückkehren und sehen, was sich wiederholt und was Zufall war.</p>
+  <ol>
+    <li>Geh dieselbe Strecke zu einer anderen Tageszeit.</li>
+    <li>Schreib drei Details auf, bevor du die erste Notiz noch einmal liest.</li>
+    <li>Vergleiche die Notizen und lass die Abweichungen im Text stehen.</li>
+  </ol>
+  <p>Diese Art, Beobachtungen festzuhalten, würde ich mit dem <a href="/de/persona/#gonzo">philosophischen Gonzo</a>verbinden: Lege deine Perspektive offen und stelle deinen Eindruck nicht als einzig mögliche Darstellung hin. Die Frage, was eine Darstellung umfassen kann, führt zur <a href="/de/ideas/#idea-0">„Theorie des Nichts“</a>.</p>
+</section>
+</template>
+<script>
+(async()=>{
+ const box=document.getElementById('published-thoughts'),main=document.querySelector('.page-thoughts');
+ const list=box?.parentElement;if(!box||!main||!list)return;
+ const viewParams=new URLSearchParams(location.search);
+ const id=viewParams.get('Beitrag'), slug=viewParams.get('slug');
+ const single=id!==null||slug!==null;
+ const localeQuery='lang='+document.documentElement.lang;
+ const ptr=/^[a-z0-9_-]{1,100}$/i;
+ const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+ const datetime=new Intl.DateTimeFormat('de-DE',{dateStyle:'long',timeZone:'Europe/Kyiv'});
+ const date=(item)=>{const t=make('time',datetime.format(new Date(item.published_at)),'kicker');t.dateTime=item.published_at;return t;};
+ const posthref=(item)=>typeof item.slug==='string'&&item.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)?'/de/thoughts/?slug='+encodeURIComponent(item.slug):'/de/thoughts/?post='+encodeURIComponent(item.id);
+ const isPost=(p)=>p&&typeof p.id==='string'&&ptr.test(p.id)&&typeof p.title==='string'&&typeof p.body==='string'&&Number.isFinite(Date.parse(p.published_at));
+ let reader,heading,masthead,mastText,readerImage;
+ function mountCover(src,alt=''){
+  readerImage?.remove();masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');readerImage=null;
+  if(!src)return;
+  const img=make('img','','reader-cover');img.alt=alt;img.decoding='async';img.fetchPriority='high';
+  img.addEventListener('error',()=>{if(readerImage===img){img.remove();readerImage=null;masthead.classList.remove('has-cover');main.classList.remove('reader-cover-flush');}},{once:true});
+  readerImage=img;masthead.prepend(img);masthead.classList.add('has-cover');main.classList.add('reader-cover-flush');img.src=src;
+ }
+ if(single){
+  reader=make('section','','thought-reader');masthead=make('header','','reader-masthead');mastText=make('div','','reader-masthead-text');
+  heading=make('h1','Beitrag wird geladen…');mastText.append(heading);masthead.append(mastText);reader.append(masthead);main.prepend(reader);list.hidden=true;
+ }
+
+ if(reader&&id==='city'){
+  const source=document.getElementById('city-legacy-source')?.content.querySelector('#city');
+  if(!source){heading.textContent='Beitrag nicht gefunden';return;}
+  const deck=make('p','','reader-deck');
+  const prose=make('div','','reader-prose'), related=make('div','','reader-related');
+  const link=make('a','0 · Theorie des Nichts');link.href='/de/ideas/#idea-0';related.append(link);
+  heading.before(deck);reader.append(prose,related);
+  const sync=()=>{
+   heading.textContent=source.querySelector('h2')?.textContent||'Die Stadt von innen gesehen';
+   document.title=heading.textContent+' | Gedanken';
+   deck.textContent=source.querySelector('p.kicker')?.textContent||'';
+   const img=source.querySelector('img');
+   if(img?.src&&img.src!==readerImage?.src)mountCover(img.src,img.alt||'');
+   const text=[...source.querySelectorAll('p:not(.kicker)')].map(p=>p.textContent).join('\n');
+   prose.replaceChildren(...text.split(/\r?\n/).filter(t=>t.trim()).map(t=>make('p',t)));
+   const demo=document.getElementById('city-reading-demo');if(demo?.content)prose.append(demo.content.cloneNode(true));
+  };
+  sync();new MutationObserver(sync).observe(source,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['src','alt']});return;
+ }
+ const formatThought=(function(target,text,rich,postId){
+ target.replaceChildren();
+ const make=(tag)=>document.createElement(tag);
+ const rawLines=String(text||'').split(/\r?\n/);
+ if(!rich){for(const l of rawLines){if(!l.trim())continue;const p=make('p');p.textContent=l;target.append(p);}return;}
+ const decor=(parent,s)=>{
+  const tone=/\*\*([^*\n]+)\*\*|_([^_\n]+)_|\+\+([^+\n]+)\+\+|~~([^~\n]+)~~/g;let p=0;
+  for(const m of s.matchAll(tone)){parent.append(document.createTextNode(s.slice(p,m.index)));p=m.index+m[0].length;
+   const n=make(m[1]!==undefined?'strong':m[2]!==undefined?'em':m[3]!==undefined?'u':'s');n.textContent=m[1]??m[2]??m[3]??m[4];parent.append(n);}
+  parent.append(document.createTextNode(s.slice(p)));
+ };
+ const inline=(parent,line)=>{
+  const matches=/\[([^\]\n]{1,150})\]\(([^()\s]{1,600})\)/g;let last=0;
+  for(const m of line.matchAll(matches)){
+   decor(parent,line.slice(last,m.index));last=m.index+m[0].length;
+   try{
+    const href=m[2];
+    if(!/^https:\/\//i.test(href)&&!/^\/(?![\/\\])/.test(href))throw 0;
+    const u=new URL(href,location.origin);
+    if(u.protocol!=='https:'||u.username||u.password)throw 0;
+    const a=make('a');a.href=u.href;decor(a,m[1]);parent.append(a);
+   }catch{parent.append(document.createTextNode(m[0]));}
+  }
+  decor(parent,line.slice(last));
+ };
+ let p=[],list=null,quote=null,photo=null;
+ const flush=()=>{if(!p.length)return;const n=make('p');inline(n,p.join(' '));target.append(n);p=[];};
+ for(const raw of rawLines){
+  let line=raw.trim();
+  const style=/^::photo-style (full|medium|small) (left|center|right)$/.exec(line);
+  if(style){
+   if(photo){
+    photo.style.width={full:'100%',medium:'75%',small:'50%'}[style[1]];
+    photo.style.marginInlineStart=style[2]==='left'?'0':'auto';
+    photo.style.marginInlineEnd=style[2]==='right'?'0':'auto';
+   }
+   photo=null;continue;
+  }
+  photo=null;
+  const embedded=/^::photo ([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/.exec(line);
+  if(embedded){
+   flush();list=null;quote=null;
+   if(postId){const figure=make('figure'),img=make('img');figure.className='reader-inline-photo';img.alt='';img.loading='lazy';img.decoding='async';img.src='/api/site-content/thought-inline-photo/'+encodeURIComponent(postId)+'/'+embedded[1];img.addEventListener('error',()=>figure.remove(),{once:true});figure.append(img);target.append(figure);photo=figure;}
+   continue;
+  }
+  const pull=/^::pull (.+)$/.exec(line);
+  if(pull){flush();list=null;quote=null;const el=make('p');el.className='reader-pull';inline(el,pull[1]);target.append(el);continue;}
+  if(line==='---'){flush();list=null;quote=null;target.append(make('hr'));continue;}
+  const aligned=/^::(left|center|right)\s+(.+)/.exec(line);
+  if(aligned){flush();list=null;quote=null;line=aligned[2];
+   const head=/^(#{2,3})\s+(.+)/.exec(line), n=make(head?'h'+head[1].length:'p');
+   n.style.textAlign=aligned[1];inline(n,head?head[2]:line);target.append(n);continue;
+  }
+  if(!line){flush();list=null;quote=null;continue;}
+  if(/^>\s+/.test(line)){flush();list=null;if(!quote){quote=make("blockquote");target.append(quote);}const n=make("p");inline(n,line.replace(/^>\s+/,""));quote.append(n);continue;}quote=null;
+  const heading=/^(#{2,3})\s+(.+)/.exec(line);
+  const bullet=/^(-|\*|\d+\.)\s+(.+)/.exec(line);
+  if(heading){flush();list=null;const n=make('h'+heading[1].length);inline(n,heading[2]);target.append(n);}
+  else if(bullet){flush();const tag=/^\d/.test(bullet[1])?'ol':'ul';if(list?.localName!==tag){list=make(tag);target.append(list);}const li=make('li');inline(li,bullet[2]);list.append(li);}
+  else{list=null;p.push(line);}
+ }
+ flush();
+});
+ const selected=new URLSearchParams(location.search);
+ const query=!single?(selected.get('q')||'').trim().slice(0,120):'';
+ const filters=new URLSearchParams();
+ if(!single)for(const kind of ['topic','tag']){
+  const val=selected.get(kind);if(val?.trim())filters.set(kind,val);
+ }
+ const isTerm=t=>t&&typeof t.key==='string'&&typeof t.label==='string'&&t.key.length<=128&&t.label.length<=128;
+ function termsCard(post,{includeTags=true}={}){
+  const group=make('div','','thought-taxonomy');
+  for(const [label,kind,terms] of [['Themen','topic',post.topics],['Schlagwörter','tag',includeTags?post.tags:null]]){
+   if(!Array.isArray(terms)||!terms.some(isTerm))continue;
+   const row=make('div','','thought-tax-group');row.dataset.taxonomyKind=kind;row.append(make('span',label+':'));
+   for(const t of terms.filter(isTerm)){const a=make('a',t.label);a.href=typeof t.slug==='string'&&t.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)?'/de/topics/?kind='+kind+'&term='+encodeURIComponent(t.slug):'/de/thoughts/?'+new URLSearchParams([[kind,t.key]]).toString();row.append(a);}
+   group.append(row);
+  }
+  return group.childNodes.length?group:null;
+ }
+ function showFilters(facets){
+  const form=document.getElementById('thought-tax-filter');
+  if(!form)return;
+  const fields=[['topic','Thema','Alle Themen',facets?.topics],['tag','Schlagwort','Alle Schlagwörter',facets?.tags]];
+  const searchLabel=make('label','Gedanken durchsuchen','thought-search-field');
+  const input=make('input');input.type='search';input.name='q';input.maxLength=120;
+  input.placeholder='Suchbegriff eingeben';input.value=query;
+  const searchRow=make('div','','thought-search-row'), filterRow=make('div','','thought-filter-row');
+  const submit=make('button','Suchen');submit.type='submit';
+  searchLabel.append(input);searchRow.append(searchLabel,submit);form.append(searchRow);
+  const hasTerms=filters.size||fields.some(([, , ,v])=>Array.isArray(v)&&v.some(isTerm));
+  for(const [name,label,empty,options] of hasTerms?fields:[]){
+   const select=make('select'),wrapper=make('label',label);
+   select.name=name;
+   const option=(v,l)=>{const o=make('option',l);o.value=v;select.append(o);};
+   option('',empty);
+   const list=Array.isArray(options)?options.filter(isTerm):[];
+   for(const term of list)option(term.key,term.label);
+   const chosen=filters.get(name);
+   if(chosen&&!list.some(term=>term.key===chosen))option(chosen,chosen);
+   select.value=chosen||'';
+   wrapper.append(select);filterRow.append(wrapper);
+  }
+  if(filters.size||query){const reset=make('a','Zurücksetzen');reset.href='/de/thoughts/';filterRow.append(reset);}
+  if(filterRow.childNodes.length)form.append(filterRow);
+  form.hidden=false;
+ }
+ let data,ok=false;
+ const searchParams=new URLSearchParams(filters);if(query)searchParams.set('q',query);
+ for(const key of ['year','month','day','date_page']){const value=selected.get(key);if(value)searchParams.set(key,value);}
+ const search=slug!==null?'?slug='+encodeURIComponent(slug)+'&'+localeQuery:id!==null?'?id='+encodeURIComponent(id)+'&'+localeQuery:'?'+localeQuery+(searchParams.size?'&'+searchParams.toString():'');
+ for(const endpoint of ['/api/site-content/thought-articles'+search,...[]]){
+  try{const r=await fetch(endpoint,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});if(r.ok){data=await r.json();ok=Array.isArray(data.items)&&(!query||typeof data.search_limited==='boolean');if(ok)break;}}catch{}
+ }
+ const items=ok?data.items.filter(isPost).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)||a.id.localeCompare(b.id)):[];
+ if(reader){
+  const post=slug!==null?items.find(p=>p.slug===slug):ptr.test(id)?items.find(p=>p.id===id):null;
+  if(!post){heading.textContent=ok?'Beitrag nicht gefunden':'Der Beitrag konnte nicht geladen werden';return;}
+  heading.textContent=post.title;if(post.content_locale==='uk')reader.lang='uk';document.title=post.title+' | Gedanken';
+  heading.before(date(post));
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id)mountCover(post.image_url);
+  const leadText=typeof post.lead==='string'?post.lead.trim().slice(0,400):'';
+  if(leadText){const lead=make('div','','reader-lead');for(const paragraph of leadText.split(/\r?\n+/))if(paragraph.trim())lead.append(make('p',paragraph.trim()));reader.append(lead);}
+  const body=make('div','','reader-prose');formatThought(body,post.body,post.format===1,post.id);
+  reader.append(body);const terms=termsCard(post);if(terms)reader.append(terms);reader.dataset.thoughtId=post.id;document.dispatchEvent(new Event('thought:rendered'));return;
+ }
+ const journalForm=document.getElementById('thought-tax-filter');
+ if(journalForm&&data?.date_page){journalForm.dataset.datePage=String(data.date_page);journalForm.dataset.dateMore=String(data.has_next===true);}
+ showFilters(data?.facets);
+ const fragment=document.createDocumentFragment();
+ for(const [i,post] of items.entries()){
+  const card=make('article','','thought-card'), a=make('a','','thought-card-link'), body=make('div','','thought-card-content');
+  if(post.content_locale==='uk')card.lang='uk'; const heading=make('h2',post.title);heading.id='thought-title-'+post.id;
+  a.href=posthref(post);a.setAttribute('aria-labelledby',heading.id);
+  if(post.image_url==='/api/site-content/thought-photo/'+post.id){
+   const media=make('a','','thought-card-media');media.href=a.href;media.tabIndex=-1;media.setAttribute('aria-hidden','true');
+   const img=make('img','','thought-card-cover');img.alt='';img.decoding='async';img.loading=i===0?'eager':'lazy';
+   img.addEventListener('error',()=>{media.hidden=true;},{once:true});img.src=post.image_url;
+   media.append(img);card.append(media);
+  }
+  const meta=make('div','','thought-card-meta');
+  meta.append(date(post));
+  const topic=Array.isArray(post.topics)?post.topics.find(isTerm):null;
+  if(topic){
+   const link=make('a',topic.label,'thought-card-topic');
+   link.href=typeof topic.slug==='string'&&topic.slug.length<=80&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic.slug)?'/de/topics/?kind=topic&term='+encodeURIComponent(topic.slug):'/de/thoughts/?'+new URLSearchParams({topic:topic.key});
+   meta.append(link);
+  }
+  a.append(heading);
+  const rendered=make('div');formatThought(rendered,post.body,post.format===1);
+  const excerpt=[...rendered.children].map(p=>p.textContent).join(' ').replace(/\s+/g,' ').trim();
+  if(excerpt){const piece=excerpt.length>260?(excerpt.slice(0,260).replace(/\s+\S*$/,'')||excerpt.slice(0,260))+'…':excerpt;a.append(make('p',piece));}
+  const more=make('span','Weiterlesen →','thought-card-more');more.setAttribute('aria-hidden','true');a.append(more);
+  body.append(meta,a);card.append(body);fragment.append(card);
+ }
+ const status=document.getElementById('thoughts-feed-status');
+ if(fragment.childNodes.length){box.replaceChildren(fragment);box.hidden=false;}
+ if(status&&(query||!items.length)){
+  if(query)box.before(status);
+  status.textContent=!ok?(query?'Die Suche ist fehlgeschlagen. Versuche es noch einmal.':'Die Beiträge konnten nicht geladen werden. Lade die Seite neu.')
+   :query?(data.search_limited?'Angezeigte Ergebnisse: '+items.length+'. Grenze die Suche weiter ein.':items.length?'Gefundene Beiträge: '+items.length+'.':'Keine Ergebnisse. Suche nach etwas anderem oder setze die Filter zurück.')
+   :filters.size?'Keine Beiträge entsprechen diesen Themen und Schlagwörtern.':'Es wurden noch keine Beiträge veröffentlicht.';
+  status.hidden=false;
+ }
+})();</script>

@@ -6,7 +6,7 @@ const { lang, home, head, after, relativeNav, active } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
-<head>{head && <Fragment set:html={head} />}<slot name="head" /></head>
+<head><script is:inline src="/assets/js/site7-interface.js"></script>{head && <Fragment set:html={head} />}<style is:inline>main>.card-language-switcher{flex-wrap:wrap;max-inline-size:calc(100% - 1rem)}main>.card-language-switcher>a{flex:0 0 auto}@media(max-width:350px){main>.card-language-switcher{gap:2px}main>.card-language-switcher>a{padding-inline:4px}}</style><slot name="head" /></head>
 <body>
   <div class="site-shell">
     <SiteHeader {lang} {home} {relativeNav} {active} />
@@ -14,6 +14,6 @@ const { lang, home, head, after, relativeNav, active } = Astro.props;
     <SiteFooter {home} />
   </div>
   {after && <Fragment set:html={after} />}
-<script is:inline src="/api/site-content/languages.js" defer></script>
+<script is:inline src="/api/site-content/languages.js?v=7" defer></script>
 </body>
 </html>

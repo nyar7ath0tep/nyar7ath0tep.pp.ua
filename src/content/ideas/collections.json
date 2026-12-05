@@ -17,6 +17,30 @@
       "thoughts": "From ideas to essays and notes: Thoughts",
       "breadcrumb": "All ideas",
       "pagination": "Navigate between ideas"
+    },
+    "es": {
+      "title": "Ideas",
+      "thoughts": "De las ideas a los ensayos y las notas: Reflexiones",
+      "breadcrumb": "Todas las ideas",
+      "pagination": "Navegación entre ideas"
+    },
+    "de": {
+      "title": "Ideen",
+      "thoughts": "Von Ideen zu Essays und Notizen: Gedanken",
+      "breadcrumb": "Alle Ideen",
+      "pagination": "Zwischen Ideen wechseln"
+    },
+    "fr": {
+      "title": "Idées",
+      "thoughts": "Des idées aux essais et aux notes : Réflexions",
+      "breadcrumb": "Toutes les idées",
+      "pagination": "Navigation entre les idées"
+    },
+    "it": {
+      "title": "Idee",
+      "thoughts": "Dalle idee ai saggi e agli appunti: Pensieri",
+      "breadcrumb": "Tutte le idee",
+      "pagination": "Naviga tra le idee"
     }
   },
   "collections": [
@@ -37,6 +61,26 @@
           "title": "The Senseless Seven",
           "deck": "Seven ideas that question what seems obvious.",
           "prologue": "Prologue"
+        },
+        "es": {
+          "title": "Los siete sinsentidos",
+          "deck": "Siete ideas que ponen en duda lo que parece evidente.",
+          "prologue": "Prólogo"
+        },
+        "de": {
+          "title": "Die sinnlose Sieben",
+          "deck": "Sieben Ideen, die infrage stellen, was offensichtlich scheint.",
+          "prologue": "Prolog"
+        },
+        "fr": {
+          "title": "Les Sept insensées",
+          "deck": "Sept idées qui interrogent ce qui paraît aller de soi.",
+          "prologue": "Prologue"
+        },
+        "it": {
+          "title": "I sette senza senso",
+          "deck": "Sette idee che mettono in discussione ciò che sembra ovvio.",
+          "prologue": "Prologo"
         }
       },
       "entries": [

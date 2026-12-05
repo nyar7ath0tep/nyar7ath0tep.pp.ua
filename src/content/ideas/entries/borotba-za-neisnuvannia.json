@@ -113,6 +113,154 @@
         "shareDescription": "The disappearance of a thing does not necessarily mean that nothing remains. What may disappear is the order that let us recognize it as this particular thing.",
         "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
       }
+    },
+    "es": {
+      "title": "La lucha por la inexistencia",
+      "teaser": "¿Qué significa dejar de ser?",
+      "blurb": "Cuando algo desaparece, ¿deja realmente de existir o solo deja de ser lo que era?",
+      "marker": "2 / 7 · Ideas",
+      "subtitle": "¿Qué significa dejar de ser?",
+      "lead": "Que algo desaparezca no significa necesariamente que no quede nada. Lo que puede desaparecer es el orden que permitía reconocerlo como esa cosa en particular.",
+      "sections": [
+        {
+          "heading": "Huellas e identidad",
+          "paragraphs": [
+            "Cuando se desmonta una casa, los ladrillos no desaparecen. Pero esos ladrillos ya no son la misma casa. Los restos no son el todo, aunque conserven parte de su historia.",
+            "Resulta más difícil plantear la misma pregunta sobre una costumbre, una relación o una institución. Un nombre puede perdurar después de que desaparezca la práctica. También ocurre lo contrario: se borra el nombre, pero las reglas de conducta reaparecen bajo otro."
+          ]
+        },
+        {
+          "heading": "Contra qué se dirige la lucha",
+          "paragraphs": [
+            "Si se busca un cambio, no basta con declarar que algo ha terminado. Hay que identificar la condición que le permitía persistir en su forma anterior. Si no, podríamos borrar el signo por el que lo reconocíamos sin tocar lo que lo sostenía.",
+            "En este sentido, la «inexistencia» no es un lugar al que vaya una cosa. Es el límite de una forma concreta: al cruzarlo, ya no podemos decir que siga existiendo la misma cosa."
+          ]
+        },
+        {
+          "heading": "Dónde trazar el límite",
+          "paragraphs": [
+            "No todo cambio destruye la identidad. Una casa reformada puede seguir siendo la misma casa, y una institución puede cambiar de nombre sin cambiar en nada más. La pregunta es qué distingue una transformación de un dejar de ser."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La lucha por la inexistencia | Ideas · Nyarłathøtep",
+        "description": "Que algo desaparezca no significa necesariamente que no quede nada. Lo que puede desaparecer es el orden que permitía reconocerlo como esa cosa en particular.",
+        "shareTitle": "La lucha por la inexistencia",
+        "shareDescription": "Que algo desaparezca no significa necesariamente que no quede nada. Lo que puede desaparecer es el orden que permitía reconocerlo como esa cosa en particular.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "de": {
+      "title": "Der Kampf um die Nichtexistenz",
+      "teaser": "Was bedeutet es, aufzuhören zu sein?",
+      "blurb": "Wenn etwas verschwindet, hört es dann wirklich auf zu existieren, oder hört es nur auf, das zu sein, was es war?",
+      "marker": "2 / 7 · Ideen",
+      "subtitle": "Was bedeutet es, aufzuhören zu sein?",
+      "lead": "Wenn etwas verschwindet, ist nicht zwangsläufig nichts mehr da. Verschwinden kann auch die Ordnung, an der wir es als genau dieses Etwas erkannt haben.",
+      "sections": [
+        {
+          "heading": "Spuren und Identität",
+          "paragraphs": [
+            "Wird ein Haus abgetragen, verschwinden die Ziegel nicht. Aber diese Ziegel sind nicht mehr dasselbe Haus. Die Überreste sind nicht das Ganze, obwohl sie einen Teil seiner Geschichte bewahren.",
+            "Bei Gewohnheiten, Beziehungen oder Institutionen ist dieselbe Frage schwieriger zu stellen. Der Name kann bleiben, nachdem die Praxis verschwunden ist. Auch das Umgekehrte kommt vor: Der Name wird getilgt, aber dieselben Verhaltensregeln tauchen unter einem anderen Namen wieder auf."
+          ]
+        },
+        {
+          "heading": "Wogegen sich der Kampf richtet",
+          "paragraphs": [
+            "Wenn es um Veränderung geht, genügt es nicht, etwas für beendet zu erklären. Wir müssen erkennen, unter welcher Bedingung es in seiner bisherigen Form fortbestehen konnte. Sonst tilgen wir womöglich das Erkennungszeichen, ohne anzutasten, was ihm Bestand gab.",
+            "In diesem Sinn ist „Nichtexistenz“ kein Ort, an den etwas gelangt. Sie ist die Grenze einer bestimmten Form. Jenseits dieser Grenze können wir nicht mehr sagen, dass dasselbe fortbesteht."
+          ]
+        },
+        {
+          "heading": "Wo die Grenze verläuft",
+          "paragraphs": [
+            "Nicht jede Veränderung hebt die Identität auf. Ein renoviertes Haus kann dasselbe Haus bleiben, eine Institution kann eine Namensänderung unverändert überstehen. Die Frage ist, was Verwandlung vom Aufhören unterscheidet."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Der Kampf um die Nichtexistenz | Ideen · Nyarłathøtep",
+        "description": "Wenn etwas verschwindet, ist nicht zwangsläufig nichts mehr da. Verschwinden kann auch die Ordnung, an der wir es als genau dieses Etwas erkannt haben.",
+        "shareTitle": "Der Kampf um die Nichtexistenz",
+        "shareDescription": "Wenn etwas verschwindet, ist nicht zwangsläufig nichts mehr da. Verschwinden kann auch die Ordnung, an der wir es als genau dieses Etwas erkannt haben.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "fr": {
+      "title": "La lutte pour la non-existence",
+      "teaser": "Que signifie cesser d’être ?",
+      "blurb": "Quand une chose disparaît, cesse-t-elle vraiment d’exister ou cesse-t-elle seulement d’être ce qu’elle était ?",
+      "marker": "2 / 7 · Idées",
+      "subtitle": "Que signifie cesser d’être ?",
+      "lead": "La disparition d’une chose ne signifie pas nécessairement qu’il n’en reste rien. Ce qui peut disparaître, c’est l’ordre qui nous permettait de reconnaître cette chose particulière.",
+      "sections": [
+        {
+          "heading": "Traces et identité",
+          "paragraphs": [
+            "Quand on démonte une maison, les briques ne disparaissent pas. Mais elles ne constituent plus la même maison. Ce qui subsiste n’est pas le tout, même si cela conserve une part de son histoire.",
+            "La question est plus difficile à poser à propos d’une habitude, d’une relation ou d’une institution. Un nom peut subsister après la disparition d’une pratique. L’inverse arrive aussi : le nom est effacé, mais les règles de conduite réapparaissent sous un autre."
+          ]
+        },
+        {
+          "heading": "Ce contre quoi porte la lutte",
+          "paragraphs": [
+            "Si le but est de changer les choses, déclarer que quelque chose a pris fin ne suffit pas. Il faut trouver la condition qui lui permettait de persister sous sa forme ancienne. Sinon, on risque d’effacer le signe auquel on la reconnaissait sans toucher à ce qui la soutenait.",
+            "En ce sens, la « non-existence » n’est pas un lieu où va une chose. C’est la limite d’une forme particulière : au-delà, on ne peut plus dire que la même chose continue d’être."
+          ]
+        },
+        {
+          "heading": "Où tracer la limite",
+          "paragraphs": [
+            "Tout changement ne détruit pas l’identité. Une maison rénovée peut rester la même maison, et une institution peut survivre à un changement de nom sans se transformer. La question est de savoir ce qui distingue une transformation d’une fin."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La lutte pour la non-existence | Idées · Nyarłathøtep",
+        "description": "La disparition d’une chose ne signifie pas nécessairement qu’il n’en reste rien. Ce qui peut disparaître, c’est l’ordre qui nous permettait de reconnaître cette chose particulière.",
+        "shareTitle": "La lutte pour la non-existence",
+        "shareDescription": "La disparition d’une chose ne signifie pas nécessairement qu’il n’en reste rien. Ce qui peut disparaître, c’est l’ordre qui nous permettait de reconnaître cette chose particulière.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "it": {
+      "title": "La lotta per la non esistenza",
+      "teaser": "Che cosa significa cessare di essere?",
+      "blurb": "Quando qualcosa scompare, cessa davvero di esistere o cessa soltanto di essere ciò che era?",
+      "marker": "2 / 7 · Idee",
+      "subtitle": "Che cosa significa cessare di essere?",
+      "lead": "La scomparsa di una cosa non significa necessariamente che non ne resti nulla. A scomparire può essere l’ordine che ce la faceva riconoscere come quella specifica cosa.",
+      "sections": [
+        {
+          "heading": "Tracce e identità",
+          "paragraphs": [
+            "Quando una casa viene smontata, i mattoni non spariscono. Ma quei mattoni non sono più la stessa casa. Ciò che resta non è il tutto, anche se ne conserva una parte della storia.",
+            "È più difficile porsi la stessa domanda a proposito di un’abitudine, di un rapporto o di un’istituzione. Un nome può sopravvivere alla pratica. Succede anche il contrario: il nome viene cancellato, ma le stesse regole di comportamento ricompaiono sotto un altro nome."
+          ]
+        },
+        {
+          "heading": "Contro che cosa si lotta",
+          "paragraphs": [
+            "Se lo scopo è cambiare, non basta dichiarare che qualcosa è finito. Bisogna individuare la condizione che gli permetteva di durare nella forma che aveva. Altrimenti rischiamo di cancellare il segno che ci permetteva di riconoscerlo, senza intaccare ciò che lo sosteneva.",
+            "In questo senso, la «non esistenza» non è un luogo in cui va a finire una cosa. È il limite di una determinata forma: oltre quel limite non possiamo più dire che a continuare a esistere sia la stessa cosa."
+          ]
+        },
+        {
+          "heading": "Dove tracciare la linea",
+          "paragraphs": [
+            "Non ogni cambiamento distrugge l’identità. Una casa ristrutturata può restare la stessa casa e un’istituzione può sopravvivere immutata a un cambio di nome. La domanda è che cosa distingua il trasformarsi dal cessare di essere."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La lotta per la non esistenza | Idee · Nyarłathøtep",
+        "description": "La scomparsa di una cosa non significa necessariamente che non ne resti nulla. A scomparire può essere l’ordine che ce la faceva riconoscere come quella specifica cosa.",
+        "shareTitle": "La lotta per la non esistenza",
+        "shareDescription": "La scomparsa di una cosa non significa necessariamente che non ne resti nulla. A scomparire può essere l’ordine che ce la faceva riconoscere come quella specifica cosa.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
     }
   }
 }

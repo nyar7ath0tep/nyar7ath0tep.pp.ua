@@ -1,4 +1,4 @@
-export const ideaLanguages = ['uk', 'ru', 'en'];
+export const ideaLanguages = ['uk', 'ru', 'en', 'es', 'de', 'fr', 'it'];
 export const ideaPath = (slug, lang) => {
   const path = '/ideas' + (slug ? '/' + slug : '');
   return lang === 'uk' ? path : '/' + lang + path + '/';

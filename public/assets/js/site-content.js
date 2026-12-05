@@ -21,7 +21,8 @@
  const list=entries=>entries.map(p=>({id:String(p.id||''),title:String(p.title||''),body:String(p.body||''),slot:String(p.slot||''),image_url:section==='quotes'&&typeof p.image_url==='string'?p.image_url:'',link:safe(p.link,section==='contacts'),pinned:Number(p.pinned)===1}));
  const run=(file)=>{const script=el('script');script.src=new URL(file,active.src).href;document.head.append(script);};
  const socialFetch=section==='home'?fetch('/api/site-content/home-socials',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)}).catch(()=>null):null;
- try{const r=await fetch('/api/site-content/'+encodeURIComponent(section),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});if(r.ok){const data=await r.json();if(Array.isArray(data.items)){entries=list(data.items);mode=data.mode||mode;}}}catch{}
+ const locale=document.documentElement.lang;const entryScoped=['quotes','activity'].includes(section)&&['ru','en','es','de','fr','it'].includes(locale);
+ try{const r=await fetch('/api/site-content/'+encodeURIComponent(section)+(entryScoped?'?lang='+encodeURIComponent(locale):''),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(3000)});if(r.ok){const data=await r.json();if(Array.isArray(data.items)){entries=list(data.items);mode=data.mode||mode;}}}catch{}
  function article(p,cls='editorial-row'){
   const a=el('article',cls);if(p.pinned)a.append(el('p','kicker','Закріплено'));
   a.append(el('h2','',p.title));for(const line of p.body.split(/\r?\n/))if(line.trim())a.append(el('p','',line));

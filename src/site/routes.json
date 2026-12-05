@@ -69,7 +69,11 @@
       "links": [
         "/contacts",
         "/ru/contacts/",
-        "/en/contacts/"
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
       ],
       "active": 5,
       "relativeNav": true
@@ -78,7 +82,11 @@
       "links": [
         "/contacts",
         "/ru/contacts/",
-        "/en/contacts/"
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
       ],
       "active": 5,
       "relativeNav": false
@@ -87,7 +95,63 @@
       "links": [
         "/contacts",
         "/ru/contacts/",
-        "/en/contacts/"
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
+      ],
+      "active": 5,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/contacts",
+        "/ru/contacts/",
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
+      ],
+      "active": 5,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/contacts",
+        "/ru/contacts/",
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
+      ],
+      "active": 5,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/contacts",
+        "/ru/contacts/",
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
+      ],
+      "active": 5,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/contacts",
+        "/ru/contacts/",
+        "/en/contacts/",
+        "/es/contacts/",
+        "/de/contacts/",
+        "/fr/contacts/",
+        "/it/contacts/"
       ],
       "active": 5,
       "relativeNav": false
@@ -98,7 +162,11 @@
       "links": [
         "/persona",
         "/ru/persona/",
-        "/en/persona/"
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
       ],
       "active": 0,
       "relativeNav": false
@@ -107,7 +175,11 @@
       "links": [
         "/persona",
         "/ru/persona/",
-        "/en/persona/"
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
       ],
       "active": 0,
       "relativeNav": true
@@ -116,7 +188,63 @@
       "links": [
         "/persona",
         "/ru/persona/",
-        "/en/persona/"
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
+      ],
+      "active": 0,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/persona",
+        "/ru/persona/",
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
+      ],
+      "active": 0,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/persona",
+        "/ru/persona/",
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
+      ],
+      "active": 0,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/persona",
+        "/ru/persona/",
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
+      ],
+      "active": 0,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/persona",
+        "/ru/persona/",
+        "/en/persona/",
+        "/es/persona/",
+        "/de/persona/",
+        "/fr/persona/",
+        "/it/persona/"
       ],
       "active": 0,
       "relativeNav": false
@@ -127,7 +255,11 @@
       "links": [
         "/practice",
         "/ru/practice/",
-        "/en/practice/"
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
       ],
       "active": 2,
       "relativeNav": false
@@ -136,7 +268,11 @@
       "links": [
         "/practice",
         "/ru/practice/",
-        "/en/practice/"
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
       ],
       "active": 2,
       "relativeNav": true
@@ -145,7 +281,63 @@
       "links": [
         "/practice",
         "/ru/practice/",
-        "/en/practice/"
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/practice",
+        "/ru/practice/",
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/practice",
+        "/ru/practice/",
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/practice",
+        "/ru/practice/",
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/practice",
+        "/ru/practice/",
+        "/en/practice/",
+        "/es/practice/",
+        "/de/practice/",
+        "/fr/practice/",
+        "/it/practice/"
       ],
       "active": 2,
       "relativeNav": false
@@ -156,7 +348,11 @@
       "links": [
         "/practice/arkhitektura-sensu",
         "/ru/practice/arkhitektura-sensu/",
-        "/en/practice/arkhitektura-sensu/"
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
       ],
       "active": 2,
       "relativeNav": false
@@ -165,7 +361,11 @@
       "links": [
         "/practice/arkhitektura-sensu",
         "/ru/practice/arkhitektura-sensu/",
-        "/en/practice/arkhitektura-sensu/"
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
       ],
       "active": 2,
       "relativeNav": false
@@ -174,7 +374,63 @@
       "links": [
         "/practice/arkhitektura-sensu",
         "/ru/practice/arkhitektura-sensu/",
-        "/en/practice/arkhitektura-sensu/"
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/practice/arkhitektura-sensu",
+        "/ru/practice/arkhitektura-sensu/",
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/practice/arkhitektura-sensu",
+        "/ru/practice/arkhitektura-sensu/",
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/practice/arkhitektura-sensu",
+        "/ru/practice/arkhitektura-sensu/",
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/practice/arkhitektura-sensu",
+        "/ru/practice/arkhitektura-sensu/",
+        "/en/practice/arkhitektura-sensu/",
+        "/es/practice/arkhitektura-sensu/",
+        "/de/practice/arkhitektura-sensu/",
+        "/fr/practice/arkhitektura-sensu/",
+        "/it/practice/arkhitektura-sensu/"
       ],
       "active": 2,
       "relativeNav": false
@@ -185,7 +441,11 @@
       "links": [
         "/practice/inzheneriia-znannia",
         "/ru/practice/inzheneriia-znannia/",
-        "/en/practice/inzheneriia-znannia/"
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
       ],
       "active": 2,
       "relativeNav": false
@@ -194,7 +454,11 @@
       "links": [
         "/practice/inzheneriia-znannia",
         "/ru/practice/inzheneriia-znannia/",
-        "/en/practice/inzheneriia-znannia/"
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
       ],
       "active": 2,
       "relativeNav": false
@@ -203,7 +467,63 @@
       "links": [
         "/practice/inzheneriia-znannia",
         "/ru/practice/inzheneriia-znannia/",
-        "/en/practice/inzheneriia-znannia/"
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/practice/inzheneriia-znannia",
+        "/ru/practice/inzheneriia-znannia/",
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/practice/inzheneriia-znannia",
+        "/ru/practice/inzheneriia-znannia/",
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/practice/inzheneriia-znannia",
+        "/ru/practice/inzheneriia-znannia/",
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/practice/inzheneriia-znannia",
+        "/ru/practice/inzheneriia-znannia/",
+        "/en/practice/inzheneriia-znannia/",
+        "/es/practice/inzheneriia-znannia/",
+        "/de/practice/inzheneriia-znannia/",
+        "/fr/practice/inzheneriia-znannia/",
+        "/it/practice/inzheneriia-znannia/"
       ],
       "active": 2,
       "relativeNav": false
@@ -214,7 +534,11 @@
       "links": [
         "/practice/kultura-dumky",
         "/ru/practice/kultura-dumky/",
-        "/en/practice/kultura-dumky/"
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
       ],
       "active": 2,
       "relativeNav": false
@@ -223,7 +547,11 @@
       "links": [
         "/practice/kultura-dumky",
         "/ru/practice/kultura-dumky/",
-        "/en/practice/kultura-dumky/"
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
       ],
       "active": 2,
       "relativeNav": false
@@ -232,7 +560,63 @@
       "links": [
         "/practice/kultura-dumky",
         "/ru/practice/kultura-dumky/",
-        "/en/practice/kultura-dumky/"
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/practice/kultura-dumky",
+        "/ru/practice/kultura-dumky/",
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/practice/kultura-dumky",
+        "/ru/practice/kultura-dumky/",
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/practice/kultura-dumky",
+        "/ru/practice/kultura-dumky/",
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
+      ],
+      "active": 2,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/practice/kultura-dumky",
+        "/ru/practice/kultura-dumky/",
+        "/en/practice/kultura-dumky/",
+        "/es/practice/kultura-dumky/",
+        "/de/practice/kultura-dumky/",
+        "/fr/practice/kultura-dumky/",
+        "/it/practice/kultura-dumky/"
       ],
       "active": 2,
       "relativeNav": false
@@ -243,7 +627,11 @@
       "links": [
         "/quotes",
         "/ru/quotes/",
-        "/en/quotes/"
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
       ],
       "active": 4,
       "relativeNav": false
@@ -252,7 +640,11 @@
       "links": [
         "/quotes",
         "/ru/quotes/",
-        "/en/quotes/"
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
       ],
       "active": 4,
       "relativeNav": true
@@ -261,7 +653,63 @@
       "links": [
         "/quotes",
         "/ru/quotes/",
-        "/en/quotes/"
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
+      ],
+      "active": 4,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/quotes",
+        "/ru/quotes/",
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
+      ],
+      "active": 4,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/quotes",
+        "/ru/quotes/",
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
+      ],
+      "active": 4,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/quotes",
+        "/ru/quotes/",
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
+      ],
+      "active": 4,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/quotes",
+        "/ru/quotes/",
+        "/en/quotes/",
+        "/es/quotes/",
+        "/de/quotes/",
+        "/fr/quotes/",
+        "/it/quotes/"
       ],
       "active": 4,
       "relativeNav": false
@@ -272,7 +720,11 @@
       "links": [
         "/support",
         "/ru/support/",
-        "/en/support/"
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
       ],
       "active": 6,
       "relativeNav": false
@@ -281,7 +733,11 @@
       "links": [
         "/support",
         "/ru/support/",
-        "/en/support/"
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
       ],
       "active": 6,
       "relativeNav": false
@@ -290,10 +746,66 @@
       "links": [
         "/support",
         "/ru/support/",
-        "/en/support/"
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
       ],
       "active": 6,
       "relativeNav": true
+    },
+    "es": {
+      "links": [
+        "/support",
+        "/ru/support/",
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
+      ],
+      "active": 6,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/support",
+        "/ru/support/",
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
+      ],
+      "active": 6,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/support",
+        "/ru/support/",
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
+      ],
+      "active": 6,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/support",
+        "/ru/support/",
+        "/en/support/",
+        "/es/support/",
+        "/de/support/",
+        "/fr/support/",
+        "/it/support/"
+      ],
+      "active": 6,
+      "relativeNav": false
     }
   },
   "thoughts": {
@@ -301,7 +813,11 @@
       "links": [
         "/thoughts",
         "/ru/thoughts/",
-        "/en/thoughts/"
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
       ],
       "active": 3,
       "relativeNav": false
@@ -310,7 +826,11 @@
       "links": [
         "/thoughts",
         "/ru/thoughts/",
-        "/en/thoughts/"
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
       ],
       "active": 3,
       "relativeNav": false
@@ -319,10 +839,66 @@
       "links": [
         "/thoughts",
         "/ru/thoughts/",
-        "/en/thoughts/"
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
       ],
       "active": 3,
       "relativeNav": true
+    },
+    "es": {
+      "links": [
+        "/thoughts",
+        "/ru/thoughts/",
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/thoughts",
+        "/ru/thoughts/",
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/thoughts",
+        "/ru/thoughts/",
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/thoughts",
+        "/ru/thoughts/",
+        "/en/thoughts/",
+        "/es/thoughts/",
+        "/de/thoughts/",
+        "/fr/thoughts/",
+        "/it/thoughts/"
+      ],
+      "active": 3,
+      "relativeNav": false
     }
   },
   "topics": {
@@ -330,7 +906,11 @@
       "links": [
         "/topics",
         "/ru/topics/",
-        "/en/topics/"
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
       ],
       "active": 3,
       "relativeNav": false
@@ -339,7 +919,11 @@
       "links": [
         "/topics",
         "/ru/topics/",
-        "/en/topics/"
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
       ],
       "active": 3,
       "relativeNav": false
@@ -348,10 +932,66 @@
       "links": [
         "/topics",
         "/ru/topics/",
-        "/en/topics/"
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
       ],
       "active": 3,
       "relativeNav": true
+    },
+    "es": {
+      "links": [
+        "/topics",
+        "/ru/topics/",
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/topics",
+        "/ru/topics/",
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/topics",
+        "/ru/topics/",
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
+      ],
+      "active": 3,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/topics",
+        "/ru/topics/",
+        "/en/topics/",
+        "/es/topics/",
+        "/de/topics/",
+        "/fr/topics/",
+        "/it/topics/"
+      ],
+      "active": 3,
+      "relativeNav": false
     }
   }
 }

@@ -113,6 +113,154 @@
         "shareDescription": "Perhaps a deviation does not always spoil an existing order. Sometimes it supplies a point of reference against which the order first becomes visible.",
         "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
       }
+    },
+    "es": {
+      "title": "Una gota de imperfección",
+      "teaser": "Cómo la curvatura fija la medida.",
+      "blurb": "¿Y si la curvatura no alterara un orden preexistente, sino que determinara qué cuenta como recto dentro de él? Es una hipótesis filosófica sobre la hipersimetría: lo que parece una desviación en un nivel puede definir la simetría en otro.",
+      "marker": "1 / 7 · Ideas",
+      "subtitle": "Cuando la curvatura fija la medida",
+      "lead": "Quizá una desviación no estropee siempre un orden existente. A veces proporciona el punto de referencia a partir del cual ese orden se vuelve visible.",
+      "sections": [
+        {
+          "heading": "Qué cuenta como recto",
+          "paragraphs": [
+            "Dibuja dos líneas en papel. Al medir la distancia entre ellas, verás que sus formas están relacionadas. Si cambias la forma de medir, esa misma relación puede describirse de otro modo. Juzgar qué es recto y qué es curvo requiere, además del objeto, una regla de comparación.",
+            "La hipersimetría pone esa regla en primer plano. Lo que rompe la simetría en un nivel puede formar parte de la condición que la define en otro."
+          ]
+        },
+        {
+          "heading": "Cuando un defecto se convierte en referencia",
+          "paragraphs": [
+            "Imagina un patrón de figuras idénticas. Sin una marca, cuesta decir desde qué figura empezar a contar. Una sola figura distinta rompe la repetición, pero ofrece un origen. No vuelve el patrón más simétrico: cambia las relaciones que pueden precisarse sin ambigüedad.",
+            "Es una analogía, no una prueba. Permite distinguir un defecto accidental de una diferencia sin la cual no se puede formular una regla determinada."
+          ]
+        },
+        {
+          "heading": "Qué falta demostrar",
+          "paragraphs": [
+            "Una explicación rigurosa necesita al menos dos niveles de descripción: uno en el que algo se aparte de una regla y otro en el que podamos precisar cómo esa desviación establece la regla. De otro modo, la «hipersimetría» seguirá siendo una metáfora y no una propiedad comprobable."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Una gota de imperfección | Ideas · Nyarłathøtep",
+        "description": "Quizá una desviación no estropee siempre un orden existente. A veces proporciona el punto de referencia a partir del cual ese orden se vuelve visible.",
+        "shareTitle": "Una gota de imperfección",
+        "shareDescription": "Quizá una desviación no estropee siempre un orden existente. A veces proporciona el punto de referencia a partir del cual ese orden se vuelve visible.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "de": {
+      "title": "Ein Tropfen Unvollkommenheit",
+      "teaser": "Wie Krümmung den Maßstab setzt.",
+      "blurb": "Was, wenn Krümmung eine bestehende Ordnung nicht stört, sondern bestimmt, was innerhalb dieser Ordnung als gerade gilt? Das ist eine philosophische Hypothese zur Hypersymmetrie: Was auf einer Ebene als Abweichung erscheint, könnte auf einer anderen die Symmetrie bestimmen.",
+      "marker": "1 / 7 · Ideen",
+      "subtitle": "Wenn Krümmung den Maßstab setzt",
+      "lead": "Vielleicht stört eine Abweichung eine bestehende Ordnung nicht immer. Manchmal liefert sie den Bezugspunkt, an dem diese Ordnung überhaupt erst sichtbar wird.",
+      "sections": [
+        {
+          "heading": "Was als gerade gilt",
+          "paragraphs": [
+            "Zeichne zwei Linien auf ein Blatt. Wenn du den Abstand zwischen ihnen misst, zeigt sich ein Zusammenhang zwischen ihren Formen. Ändere die Messweise, und derselbe Zusammenhang lässt sich womöglich anders beschreiben. Um zu beurteilen, was gerade oder gekrümmt ist, braucht man also nicht nur den Gegenstand, sondern auch eine Vergleichsregel.",
+            "Hypersymmetrie rückt diese Regel in den Vordergrund. Was auf einer Ebene die Symmetrie bricht, kann auf einer anderen zu den Bedingungen gehören, durch die Symmetrie bestimmt wird."
+          ]
+        },
+        {
+          "heading": "Wenn ein Fehler zum Bezugspunkt wird",
+          "paragraphs": [
+            "Stell dir ein Muster aus gleichen Figuren vor. Ohne Markierung ist schwer zu sagen, bei welcher Figur man anfangen soll zu zählen. Eine einzige andersartige Figur unterbricht die Wiederholung, liefert aber einen Ausgangspunkt. Sie macht das Muster nicht symmetrischer; sie verändert, welche Beziehungen sich eindeutig angeben lassen.",
+            "Das ist eine Analogie, kein Beweis. Sie hilft, einen zufälligen Fehler von einem Unterschied zu trennen, ohne den sich eine bestimmte Regel nicht formulieren lässt."
+          ]
+        },
+        {
+          "heading": "Was gezeigt werden müsste",
+          "paragraphs": [
+            "Eine strenge Darstellung braucht mindestens zwei Beschreibungsebenen: eine, auf der etwas von einer Regel abweicht, und eine andere, auf der sich angeben lässt, wie diese Abweichung die Regel bestimmt. Sonst bleibt „Hypersymmetrie“ eine Metapher und keine überprüfbare Eigenschaft."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Ein Tropfen Unvollkommenheit | Ideen · Nyarłathøtep",
+        "description": "Vielleicht stört eine Abweichung eine bestehende Ordnung nicht immer. Manchmal liefert sie den Bezugspunkt, an dem diese Ordnung überhaupt erst sichtbar wird.",
+        "shareTitle": "Ein Tropfen Unvollkommenheit",
+        "shareDescription": "Vielleicht stört eine Abweichung eine bestehende Ordnung nicht immer. Manchmal liefert sie den Bezugspunkt, an dem diese Ordnung überhaupt erst sichtbar wird.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "fr": {
+      "title": "Une goutte d’imperfection",
+      "teaser": "Comment la courbure fixe la mesure.",
+      "blurb": "Et si la courbure ne perturbait pas un ordre préexistant, mais déterminait ce qui peut passer pour droit en son sein ? C’est une hypothèse philosophique sur l’hypersymétrie : ce qui ressemble à un écart à un niveau peut définir la symétrie à un autre.",
+      "marker": "1 / 7 · Idées",
+      "subtitle": "Quand la courbure fixe la mesure",
+      "lead": "Peut-être qu’un écart ne dérange pas toujours un ordre existant. Parfois, il fournit le repère à partir duquel cet ordre devient visible.",
+      "sections": [
+        {
+          "heading": "Ce qui compte comme droit",
+          "paragraphs": [
+            "Tracez deux lignes sur du papier. En mesurant la distance qui les sépare, vous constatez que leurs formes sont liées. Changez votre façon de mesurer et la même relation pourra se décrire autrement. Juger ce qui est droit ou courbe requiert donc non seulement un objet, mais aussi une règle de comparaison.",
+            "L’hypersymétrie place cette règle au premier plan. Ce qui rompt la symétrie à un niveau peut faire partie de la condition qui la définit à un autre."
+          ]
+        },
+        {
+          "heading": "Quand un défaut devient un repère",
+          "paragraphs": [
+            "Imaginez un motif composé de figures identiques. Sans marque, il est difficile de dire à partir de laquelle commencer à compter. Une seule figure différente rompt la répétition, mais fournit une origine. Elle ne rend pas le motif plus symétrique ; elle change les relations que l’on peut préciser sans ambiguïté.",
+            "C’est une analogie, non une preuve. Elle permet de distinguer un défaut accidentel d’une différence sans laquelle une règle donnée ne pourrait être formulée."
+          ]
+        },
+        {
+          "heading": "Ce qu’il faut montrer",
+          "paragraphs": [
+            "Une description rigoureuse exige au moins deux niveaux : l’un où une chose s’écarte d’une règle et l’autre où l’on peut préciser comment cet écart fixe la règle. Sinon, l’« hypersymétrie » reste une métaphore plutôt qu’une propriété vérifiable."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Une goutte d’imperfection | Idées · Nyarłathøtep",
+        "description": "Peut-être qu’un écart ne dérange pas toujours un ordre existant. Parfois, il fournit le repère à partir duquel cet ordre devient visible.",
+        "shareTitle": "Une goutte d’imperfection",
+        "shareDescription": "Peut-être qu’un écart ne dérange pas toujours un ordre existant. Parfois, il fournit le repère à partir duquel cet ordre devient visible.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "it": {
+      "title": "Una goccia d’imperfezione",
+      "teaser": "Come la curvatura stabilisce il metro.",
+      "blurb": "E se la curvatura non alterasse un ordine preesistente, ma determinasse ciò che al suo interno conta come diritto? È un’ipotesi filosofica sull’ipersimmetria: ciò che a un livello sembra una deviazione può definire la simmetria a un altro.",
+      "marker": "1 / 7 · Idee",
+      "subtitle": "Quando la curvatura stabilisce il metro",
+      "lead": "Forse una deviazione non guasta sempre un ordine già esistente. Talvolta offre il punto di riferimento rispetto al quale l’ordine diventa visibile per la prima volta.",
+      "sections": [
+        {
+          "heading": "Che cosa conta come diritto",
+          "paragraphs": [
+            "Traccia due linee su un foglio. Misurando la distanza che le separa, scopri che le loro forme sono in relazione. Cambia il modo di misurare e la stessa relazione potrà essere descritta diversamente. Stabilire che cosa sia diritto o curvo richiede quindi non solo l’oggetto, ma anche una regola per confrontarlo.",
+            "L’ipersimmetria mette quella regola in primo piano. Ciò che rompe la simmetria a un livello può essere parte della condizione che la definisce a un altro."
+          ]
+        },
+        {
+          "heading": "Quando un difetto diventa un riferimento",
+          "paragraphs": [
+            "Immagina una sequenza di figure identiche. Senza un segno è difficile dire da quale figura cominciare a contare. Basta una figura diversa per interrompere la ripetizione e indicare un’origine. Non rende lo schema più simmetrico; cambia quali relazioni si possono precisare senza ambiguità.",
+            "È un’analogia, non una dimostrazione. Permette di distinguere un difetto accidentale da una differenza senza la quale una certa regola non si potrebbe formulare."
+          ]
+        },
+        {
+          "heading": "Che cosa resta da mostrare",
+          "paragraphs": [
+            "Un resoconto rigoroso richiede almeno due livelli di descrizione: uno in cui qualcosa si discosta da una regola, e un altro in cui possiamo precisare in che modo quello scarto stabilisca la regola. Altrimenti l’«ipersimmetria» resta una metafora anziché una proprietà verificabile."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Una goccia d’imperfezione | Idee · Nyarłathøtep",
+        "description": "Forse una deviazione non guasta sempre un ordine già esistente. Talvolta offre il punto di riferimento rispetto al quale l’ordine diventa visibile per la prima volta.",
+        "shareTitle": "Una goccia d’imperfezione",
+        "shareDescription": "Forse una deviazione non guasta sempre un ordine già esistente. Talvolta offre il punto di riferimento rispetto al quale l’ordine diventa visibile per la prima volta.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
     }
   }
 }

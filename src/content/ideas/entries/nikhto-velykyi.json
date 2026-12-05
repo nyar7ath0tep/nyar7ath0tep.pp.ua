@@ -113,6 +113,154 @@
         "shareDescription": "The question is not whether to renounce a name. It is how much of our judgment about greatness concerns the act, and how much concerns the reputation of the person who did it.",
         "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
       }
+    },
+    "es": {
+      "title": "Nadie el Grande",
+      "teaser": "¿Qué queda de la grandeza sin un nombre?",
+      "blurb": "¿Qué queda de la grandeza si quitas el nombre, el estatus y el juicio ajeno?",
+      "marker": "5 / 7 · Ideas",
+      "subtitle": "¿Qué queda de la grandeza sin un nombre?",
+      "lead": "La pregunta no es si hay que renunciar a un nombre. Es qué parte de nuestro juicio sobre la grandeza se refiere al acto y qué parte a la reputación de quien lo realizó.",
+      "sections": [
+        {
+          "heading": "Un experimento mental",
+          "paragraphs": [
+            "Lee dos ideas idénticas. Pon un nombre famoso debajo de una y deja la otra sin firma. Si te parecen tener distinta fuerza, intenta separar el argumento de la confianza que inspira el nombre.",
+            "La confianza tiene su razón de ser: a veces la experiencia o el conocimiento del autor cuentan al valorar la idea. Pero un nombre puede decidir el juicio antes de que siquiera la hayamos leído."
+          ]
+        },
+        {
+          "heading": "La grandeza como consecuencia",
+          "paragraphs": [
+            "Un acto valioso puede tener consecuencias aunque nadie sepa quién lo realizó. A la inversa, un nombre famoso puede perdurar más que el acto por el que se le recuerda. Si la grandeza se reduce a cuánta atención recibió alguien, estos casos se vuelven indistinguibles.",
+            "La idea es quitar el nombre, el estatus y la admiración, y mirar qué queda: algo creado, una posibilidad nueva para otros o un pensamiento que se puede usar sin invocar a su autor."
+          ]
+        },
+        {
+          "heading": "Lo que esto no descarta",
+          "paragraphs": [
+            "El anonimato no es una virtud por sí mismo, y el reconocimiento no le resta valor al trabajo. Esta resta es una prueba: ¿hay detrás de la reputación algo que tenga peso por sí solo?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Nadie el Grande | Ideas · Nyarłathøtep",
+        "description": "La pregunta no es si hay que renunciar a un nombre. Es qué parte de nuestro juicio sobre la grandeza se refiere al acto y qué parte a la reputación de quien lo realizó.",
+        "shareTitle": "Nadie el Grande",
+        "shareDescription": "La pregunta no es si hay que renunciar a un nombre. Es qué parte de nuestro juicio sobre la grandeza se refiere al acto y qué parte a la reputación de quien lo realizó.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "de": {
+      "title": "Niemand der Große",
+      "teaser": "Was bleibt von Größe ohne Namen?",
+      "blurb": "Was bleibt von Größe, wenn man den Namen, den Status und das Urteil anderer abzieht?",
+      "marker": "5 / 7 · Ideen",
+      "subtitle": "Was bleibt von Größe ohne Namen?",
+      "lead": "Die Frage ist nicht, ob man auf einen Namen verzichten sollte. Sie lautet: Wie viel von unserem Urteil über Größe gilt der Tat und wie viel dem Ruf der Person, die sie vollbracht hat?",
+      "sections": [
+        {
+          "heading": "Ein Gedankenexperiment",
+          "paragraphs": [
+            "Lies zweimal dieselbe Idee. Schreib unter die eine Fassung einen berühmten Namen, unter die andere nichts. Wenn dir die beiden Fassungen unterschiedlich überzeugend vorkommen, versuche, das Argument von dem Vertrauen zu trennen, das der Name mitbringt.",
+            "Vertrauen hat seinen Sinn: Die Erfahrung oder das Fachwissen des Autors kann für die Beurteilung wichtig sein. Aber ein Name kann das Urteil festlegen, noch bevor wir die Idee überhaupt gelesen haben."
+          ]
+        },
+        {
+          "heading": "Größe als Folge",
+          "paragraphs": [
+            "Eine wertvolle Tat kann Folgen haben, auch wenn niemand weiß, wer sie vollbracht hat. Umgekehrt kann ein berühmter Name die Tat überdauern, für die man sich an ihn erinnert. Wenn Größe nur davon abhängt, wie viel Beachtung jemand fand, sind diese Fälle nicht mehr zu unterscheiden.",
+            "Die Idee ist, Namen, Status und Bewunderung abzuziehen und dann zu sehen, was bleibt: ein Werk, eine neue Möglichkeit für andere oder ein Gedanke, den man nutzen kann, ohne seinen Autor ins Feld zu führen."
+          ]
+        },
+        {
+          "heading": "Was das nicht ausschließt",
+          "paragraphs": [
+            "Namenlosigkeit ist keine Tugend für sich, und Anerkennung schmälert die Arbeit nicht. Das Abziehen dient als Probe: Steckt hinter dem Ruf etwas, das unabhängig von ihm Gewicht hat?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Niemand der Große | Ideen · Nyarłathøtep",
+        "description": "Die Frage ist nicht, ob man auf einen Namen verzichten sollte. Sie lautet: Wie viel von unserem Urteil über Größe gilt der Tat und wie viel dem Ruf der Person, die sie vollbracht hat?",
+        "shareTitle": "Niemand der Große",
+        "shareDescription": "Die Frage ist nicht, ob man auf einen Namen verzichten sollte. Sie lautet: Wie viel von unserem Urteil über Größe gilt der Tat und wie viel dem Ruf der Person, die sie vollbracht hat?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "fr": {
+      "title": "Personne le Grand",
+      "teaser": "Que reste-t-il de la grandeur sans un nom ?",
+      "blurb": "Que reste-t-il de la grandeur si l’on retire le nom, le statut et le jugement des autres ?",
+      "marker": "5 / 7 · Idées",
+      "subtitle": "Que reste-t-il de la grandeur sans un nom ?",
+      "lead": "Il ne s’agit pas de savoir s’il faut renoncer à un nom. Il s’agit de mesurer, dans notre jugement de la grandeur, ce qui tient à l’acte et ce qui tient à la réputation de la personne qui l’a accompli.",
+      "sections": [
+        {
+          "heading": "Une expérience de pensée",
+          "paragraphs": [
+            "Lisez deux idées identiques. Mettez un nom célèbre sous la première et rien sous l’autre. Si elles ne vous paraissent pas avoir la même force, essayez de distinguer l’argument de la confiance qu’inspire le nom.",
+            "La confiance a sa raison d’être : l’expérience ou la compétence d’un auteur compte parfois dans l’évaluation. Mais un nom peut emporter le jugement avant même que nous ayons lu l’idée."
+          ]
+        },
+        {
+          "heading": "La grandeur comme conséquence",
+          "paragraphs": [
+            "Un acte qui en vaut la peine peut avoir des conséquences même si personne ne sait qui l’a accompli. À l’inverse, un nom célèbre peut survivre à l’acte pour lequel on s’en souvenait. Si la grandeur se réduit à l’attention dont quelqu’un a fait l’objet, ces deux cas deviennent indiscernables.",
+            "L’idée est de soustraire le nom, le statut et l’admiration, puis de voir ce qui reste : une chose créée, une possibilité nouvelle pour autrui ou une pensée dont on peut se servir sans invoquer son auteur."
+          ]
+        },
+        {
+          "heading": "Ce que cela n’exclut pas",
+          "paragraphs": [
+            "L’anonymat n’est pas une vertu en soi, et la reconnaissance ne diminue pas l’œuvre. Cette soustraction est une épreuve : derrière la réputation, quelque chose a-t-il un poids indépendant d’elle ?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Personne le Grand | Idées · Nyarłathøtep",
+        "description": "Il ne s’agit pas de savoir s’il faut renoncer à un nom. Il s’agit de mesurer, dans notre jugement de la grandeur, ce qui tient à l’acte et ce qui tient à la réputation de la personne qui l’a accompli.",
+        "shareTitle": "Personne le Grand",
+        "shareDescription": "Il ne s’agit pas de savoir s’il faut renoncer à un nom. Il s’agit de mesurer, dans notre jugement de la grandeur, ce qui tient à l’acte et ce qui tient à la réputation de la personne qui l’a accompli.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "it": {
+      "title": "Nessuno il Grande",
+      "teaser": "Che cosa resta della grandezza senza un nome?",
+      "blurb": "Che cosa resta della grandezza se togli il nome, lo status e il giudizio altrui?",
+      "marker": "5 / 7 · Idee",
+      "subtitle": "Che cosa resta della grandezza senza un nome?",
+      "lead": "La domanda non è se rinunciare a un nome. È quanto del nostro giudizio sulla grandezza riguardi il gesto e quanto, invece, la reputazione di chi l’ha compiuto.",
+      "sections": [
+        {
+          "heading": "Un esperimento mentale",
+          "paragraphs": [
+            "Leggi due idee identiche. Metti un nome famoso sotto la prima e niente sotto la seconda. Se ti sembrano avere una forza diversa, prova a separare l’argomento dalla fiducia che quel nome suscita.",
+            "Quella fiducia ha una ragione: l’esperienza o la competenza di un autore contano talvolta nella valutazione. Ma un nome può decidere il giudizio prima ancora che abbiamo letto l’idea."
+          ]
+        },
+        {
+          "heading": "La grandezza come conseguenza",
+          "paragraphs": [
+            "Un gesto di valore può produrre effetti anche se nessuno sa chi l’abbia compiuto. Viceversa, un nome famoso può sopravvivere al gesto per cui era ricordato. Se la grandezza si misura solo da quanto qualcuno è stato notato, questi casi diventano indistinguibili.",
+            "L’idea è sottrarre il nome, lo status e l’ammirazione per vedere che cosa resta: qualcosa di realizzato, una nuova possibilità per gli altri o un pensiero utilizzabile senza invocare il suo autore."
+          ]
+        },
+        {
+          "heading": "Che cosa non esclude",
+          "paragraphs": [
+            "Restare senza nome non è una virtù in sé, e il riconoscimento non sminuisce l’opera. La sottrazione è una prova: dietro la reputazione c’è qualcosa che abbia un peso indipendentemente da essa?"
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Nessuno il Grande | Idee · Nyarłathøtep",
+        "description": "La domanda non è se rinunciare a un nome. È quanto del nostro giudizio sulla grandezza riguardi il gesto e quanto, invece, la reputazione di chi l’ha compiuto.",
+        "shareTitle": "Nessuno il Grande",
+        "shareDescription": "La domanda non è se rinunciare a un nome. È quanto del nostro giudizio sulla grandezza riguardi il gesto e quanto, invece, la reputazione di chi l’ha compiuto.",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
     }
   }
 }

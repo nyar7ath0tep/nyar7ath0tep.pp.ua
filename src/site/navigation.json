@@ -58,9 +58,7 @@
       "Citas",
       "Contacto",
       "Apoyo"
-    ],
-    "homeNote": "Las demás secciones se abren en ucraniano.",
-    "cardOnly": true
+    ]
   },
   "de": {
     "skip": "Zum Inhalt",
@@ -75,9 +73,7 @@
       "Zitate",
       "Kontakt",
       "Unterstützung"
-    ],
-    "homeNote": "Die übrigen Bereiche öffnen sich auf Ukrainisch.",
-    "cardOnly": true
+    ]
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -92,9 +88,7 @@
       "Citations",
       "Contact",
       "Soutien"
-    ],
-    "homeNote": "Les autres rubriques s’ouvrent en ukrainien.",
-    "cardOnly": true
+    ]
   },
   "it": {
     "skip": "Vai al contenuto",
@@ -109,8 +103,6 @@
       "Citazioni",
       "Contatti",
       "Sostegno"
-    ],
-    "homeNote": "Le altre sezioni si aprono in ucraino.",
-    "cardOnly": true
+    ]
   }
 }

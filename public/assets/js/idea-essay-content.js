@@ -15,7 +15,7 @@
  if(!/^idea-[0-7]$/.test(id||''))return;
  try{
   const lang=document.documentElement.lang;
-  const response=await fetch('/api/site-content/page-settings/'+id+(lang==='ru'||lang==='en'?'?lang='+lang:''),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});
+  const response=await fetch('/api/site-content/page-settings/'+id+(['ru','en','es','de','fr','it'].includes(lang)?'?lang='+lang:''),{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4000)});
   if(!response.ok)return;
   const data=await response.json(),fields=data?.fields;
   if(!fields||typeof fields!=='object'||Array.isArray(fields))return;

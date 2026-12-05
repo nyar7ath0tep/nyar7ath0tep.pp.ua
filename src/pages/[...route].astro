@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import routes from '../site/routes.json';
-import { cardOnly, cardHead, cardSwitcher, localizedCard } from '../site/card-locales.mjs';
+import { cardOnly, cardHead, cardSwitcher, localizedCard, sectionSwitcher } from '../site/card-locales.mjs';
 import pickers from '../site/language-switchers.json';
 import { ideaRoutes, ideaEssay } from '../site/ideas.mjs';
 import IdeasIndex from '../components/ideas/IdeasIndex.astro';
@@ -29,9 +29,7 @@ const get = (part) => home && cardOnly.includes(lang)
   : files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
 const head = home ? cardHead(get('head')) : get('head');
 const after = get('after');
-let pickerIndex = 0;
-const picker = home ? cardSwitcher(pickers, lang) : pickers[`${lang}-page`]
-  .replaceAll('__URL__', () => config.links[pickerIndex++]);
+const picker = home ? cardSwitcher(pickers, lang) : sectionSwitcher(pickers, lang, config.links);
 const index = page === 'ideas';
 const essay = page.startsWith('ideas/') ? ideaEssay(page.slice('ideas/'.length), lang) : undefined;
 const main = !(index || essay) ? get('main').replace('<!--language-switcher-->', () => picker) : undefined;
@@ -40,3 +38,4 @@ const main = !(index || essay) ? get('main').replace('<!--language-switcher-->',
   <Fragment slot="head">{essay && <IdeaHead idea={essay} {lang} />}</Fragment>
   {index ? <IdeasIndex {lang} {picker} /> : essay ? <IdeaEssay idea={essay} {lang} {picker} /> : <Fragment set:html={main} />}
 </SiteLayout>
+

@@ -113,6 +113,154 @@
         "shareDescription": "Sometimes a model becomes complex because the phenomenon itself is complex. Sometimes the complexity comes from how we look at it. How can we tell the difference?",
         "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
       }
+    },
+    "es": {
+      "title": "Locura",
+      "teaser": "¿Y si el mundo fuera más simple que la mente?",
+      "blurb": "¿Y si el universo fuera más simple que las ideas con las que intentamos explicarlo?",
+      "marker": "7 / 7 · Ideas",
+      "subtitle": "¿Y si el mundo fuera más simple que la mente?",
+      "lead": "A veces un modelo se complica porque el fenómeno en sí es complejo. Otras veces, la complejidad nace de cómo lo miramos. ¿Cómo distinguir ambos casos?",
+      "sections": [
+        {
+          "heading": "Primero, examinar los supuestos",
+          "paragraphs": [
+            "Es fácil añadir explicaciones cuando la anterior falla. Pero cada nuevo supuesto puede ocultar aquel del que partió el error. Antes de añadir otra capa, conviene preguntar si la construcción necesita su premisa original.",
+            "Lo que parece evidente al observador está condicionado por su experiencia previa. Eso no vuelve inútil la observación. Significa que el relato debe distinguir lo que se observó de lo que se dedujo."
+          ]
+        },
+        {
+          "heading": "Más simple no siempre significa más verdadero",
+          "paragraphs": [
+            "Una explicación sencilla puede ser clara y equivocada. Si descarta hechos incómodos, su sencillez no vale nada. Una simplificación útil conserva lo esencial: explica las mismas observaciones con menos supuestos sin comprobar.",
+            "No se trata, pues, de acortar la formulación. Hace falta una explicación que no solo sea más breve, sino que muestre en qué punto exacto podría resultar equivocada."
+          ]
+        },
+        {
+          "heading": "Qué nombra el título",
+          "paragraphs": [
+            "«Locura» no es aquí un término médico. Da nombre a una sospecha: quizá la mente describa a veces su propia complejidad y la tome por una propiedad del mundo. Esa sospecha solo cobra peso al contrastarla con lo que la mente debía explicar."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Locura | Ideas · Nyarłathøtep",
+        "description": "A veces un modelo se complica porque el fenómeno en sí es complejo. Otras veces, la complejidad nace de cómo lo miramos. ¿Cómo distinguir ambos casos?",
+        "shareTitle": "Locura",
+        "shareDescription": "A veces un modelo se complica porque el fenómeno en sí es complejo. Otras veces, la complejidad nace de cómo lo miramos. ¿Cómo distinguir ambos casos?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "de": {
+      "title": "Wahnsinn",
+      "teaser": "Was, wenn die Welt einfacher ist als der Verstand?",
+      "blurb": "Was, wenn das Universum einfacher ist als die Vorstellungen, mit denen wir es zu erklären versuchen?",
+      "marker": "7 / 7 · Ideen",
+      "subtitle": "Was, wenn die Welt einfacher ist als der Verstand?",
+      "lead": "Manchmal wird ein Modell komplex, weil das Phänomen selbst komplex ist. Manchmal entsteht die Komplexität durch unsere Art, es zu betrachten. Wie lässt sich beides unterscheiden?",
+      "sections": [
+        {
+          "heading": "Zuerst die Annahmen prüfen",
+          "paragraphs": [
+            "Wenn eine Erklärung nicht trägt, lassen sich leicht weitere hinzufügen. Doch jede neue Annahme kann die alte verdecken, mit der der Fehler begann. Bevor man eine weitere Ebene einzieht, lohnt sich die Frage, ob die Konstruktion ihre Ausgangsannahme überhaupt braucht.",
+            "Was dem Beobachter selbstverständlich erscheint, ist von früheren Erfahrungen geprägt. Das macht die Beobachtung nicht wertlos. Es bedeutet, dass die Darstellung zwischen dem Bemerkten und dem daraus Abgeleiteten unterscheiden sollte."
+          ]
+        },
+        {
+          "heading": "Einfacher ist nicht immer wahrer",
+          "paragraphs": [
+            "Ein einfacher Bericht kann klar und falsch sein. Wenn er unbequeme Tatsachen ausblendet, ist seine Einfachheit nichts wert. Eine nützliche Vereinfachung lässt das Wesentliche bestehen: Sie erklärt dieselben Beobachtungen mit weniger ungeprüften Annahmen.",
+            "Es geht also nicht darum, die Formulierung zu kürzen. Wir brauchen eine Erklärung, die nicht nur kürzer ist, sondern auch zeigt, wo genau sie sich als falsch erweisen könnte."
+          ]
+        },
+        {
+          "heading": "Worauf der Titel zielt",
+          "paragraphs": [
+            "„Wahnsinn“ ist hier kein medizinischer Begriff. Er benennt einen Verdacht: Vielleicht beschreibt der Verstand bisweilen seine eigene Komplexität und hält sie für eine Eigenschaft der Welt. Gewicht erhält dieser Verdacht erst im Vergleich mit dem, was der Verstand erklären sollte."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Wahnsinn | Ideen · Nyarłathøtep",
+        "description": "Manchmal wird ein Modell komplex, weil das Phänomen selbst komplex ist. Manchmal entsteht die Komplexität durch unsere Art, es zu betrachten. Wie lässt sich beides unterscheiden?",
+        "shareTitle": "Wahnsinn",
+        "shareDescription": "Manchmal wird ein Modell komplex, weil das Phänomen selbst komplex ist. Manchmal entsteht die Komplexität durch unsere Art, es zu betrachten. Wie lässt sich beides unterscheiden?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "fr": {
+      "title": "La folie",
+      "teaser": "Et si le monde était plus simple que l’esprit ?",
+      "blurb": "Et si l’Univers était plus simple que les idées dont nous nous servons pour l’expliquer ?",
+      "marker": "7 / 7 · Idées",
+      "subtitle": "Et si le monde était plus simple que l’esprit ?",
+      "lead": "Parfois, un modèle se complique parce que le phénomène lui-même est complexe. Parfois, la complexité vient de notre manière de le regarder. Comment distinguer les deux ?",
+      "sections": [
+        {
+          "heading": "Vérifier d’abord les présupposés",
+          "paragraphs": [
+            "Il est facile d’ajouter des explications lorsqu’une précédente échoue. Mais chaque hypothèse nouvelle peut dissimuler l’ancienne qui a causé l’erreur. Avant d’ajouter une couche, demandons-nous si la construction a besoin de son présupposé initial.",
+            "L’expérience passée façonne ce qui paraît évident à l’observateur. Cela ne rend pas l’observation inutile. Cela veut dire que le récit doit distinguer ce qui a été remarqué de ce qui en a été déduit."
+          ]
+        },
+        {
+          "heading": "Plus simple ne veut pas toujours dire plus vrai",
+          "paragraphs": [
+            "Une description simple peut être claire et fausse. Si elle écarte les faits gênants, sa simplicité ne vaut rien. Une simplification utile conserve l’essentiel : elle explique les mêmes observations avec moins d’hypothèses non vérifiées.",
+            "Il ne s’agit donc pas de raccourcir la formulation. Il faut une explication non seulement plus courte, mais qui montre aussi où, exactement, elle pourrait se révéler fausse."
+          ]
+        },
+        {
+          "heading": "Ce que désigne le titre",
+          "paragraphs": [
+            "La « folie » n’est pas ici un terme médical. Elle nomme un soupçon : peut-être l’esprit décrit-il parfois sa propre complexité en la prenant pour une propriété du monde. Ce soupçon n’a de poids qu’une fois confronté à ce que l’esprit était censé expliquer."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "La folie | Idées · Nyarłathøtep",
+        "description": "Parfois, un modèle se complique parce que le phénomène lui-même est complexe. Parfois, la complexité vient de notre manière de le regarder. Comment distinguer les deux ?",
+        "shareTitle": "La folie",
+        "shareDescription": "Parfois, un modèle se complique parce que le phénomène lui-même est complexe. Parfois, la complexité vient de notre manière de le regarder. Comment distinguer les deux ?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
+    },
+    "it": {
+      "title": "Follia",
+      "teaser": "E se il mondo fosse più semplice della mente?",
+      "blurb": "E se l’universo fosse più semplice delle idee con cui cerchiamo di spiegarlo?",
+      "marker": "7 / 7 · Idee",
+      "subtitle": "E se il mondo fosse più semplice della mente?",
+      "lead": "A volte un modello diventa complesso perché lo è il fenomeno stesso. A volte la complessità nasce dal nostro modo di guardarlo. Come distinguere i due casi?",
+      "sections": [
+        {
+          "heading": "Verificare prima i presupposti",
+          "paragraphs": [
+            "È facile aggiungere spiegazioni quando la precedente non regge. Ma ogni nuovo presupposto può nascondere quello vecchio da cui è nato l’errore. Prima di aggiungere un altro strato, chiediamoci se la costruzione abbia davvero bisogno della sua premessa iniziale.",
+            "Ciò che all’osservatore sembra ovvio è plasmato dalla sua esperienza passata. Questo non rende inutile l’osservazione. Significa che nel resoconto conviene distinguere ciò che si è notato da ciò che se ne è dedotto."
+          ]
+        },
+        {
+          "heading": "Più semplice non significa sempre più vero",
+          "paragraphs": [
+            "Un resoconto semplice può essere chiaro e sbagliato. Se scarta i fatti scomodi, la sua semplicità non vale nulla. Una semplificazione utile conserva ciò che conta: spiega le stesse osservazioni con meno presupposti non verificati.",
+            "Il punto, quindi, non è accorciare la formulazione. Serve una spiegazione non soltanto più breve, ma capace di indicare dove, di preciso, potrebbe rivelarsi sbagliata."
+          ]
+        },
+        {
+          "heading": "A cosa rimanda il titolo",
+          "paragraphs": [
+            "«Follia» non è qui un termine medico. Dà un nome a un sospetto: forse la mente talvolta descrive la propria complessità, scambiandola per una proprietà del mondo. Il sospetto acquista peso solo se lo si mette alla prova rispetto a ciò che la mente doveva spiegare."
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Follia | Idee · Nyarłathøtep",
+        "description": "A volte un modello diventa complesso perché lo è il fenomeno stesso. A volte la complessità nasce dal nostro modo di guardarlo. Come distinguere i due casi?",
+        "shareTitle": "Follia",
+        "shareDescription": "A volte un modello diventa complesso perché lo è il fenomeno stesso. A volte la complessità nasce dal nostro modo di guardarlo. Come distinguere i due casi?",
+        "shareImage": "https://nyar7ath0tep.pp.ua/assets/images/avatar.jpg"
+      }
     }
   }
 }
