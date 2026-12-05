@@ -156,7 +156,7 @@
   const fields=[['topic','Тема','Усі теми',facets?.topics],['tag','Тег','Усі теги',facets?.tags]];
   const searchLabel=make('label','Пошук у «Думках»','thought-search-field');
   const input=make('input');input.type='search';input.name='q';input.maxLength=120;
-  input.placeholder='Заголовок, текст або тема';input.value=query;
+  input.placeholder='Введіть запит';input.value=query;
   const searchRow=make('div','','thought-search-row'), filterRow=make('div','','thought-filter-row');
   const submit=make('button','Шукати');submit.type='submit';
   searchLabel.append(input);searchRow.append(searchLabel,submit);form.append(searchRow);

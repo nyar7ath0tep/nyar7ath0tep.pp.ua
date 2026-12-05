@@ -159,7 +159,7 @@
   const fields=[['topic','Тема','Все темы',facets?.topics],['tag','Тег','Все теги',facets?.tags]];
   const searchLabel=make('label','Поиск в «Мыслях»','thought-search-field');
   const input=make('input');input.type='search';input.name='q';input.maxLength=120;
-  input.placeholder='Заголовок, текст или тема';input.value=query;
+  input.placeholder='Введите запрос';input.value=query;
   const searchRow=make('div','','thought-search-row'), filterRow=make('div','','thought-filter-row');
   const submit=make('button','Найти');submit.type='submit';
   searchLabel.append(input);searchRow.append(searchLabel,submit);form.append(searchRow);

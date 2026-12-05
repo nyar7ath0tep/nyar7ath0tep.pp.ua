@@ -159,7 +159,7 @@
   const fields=[['topic','Topic','All topics',facets?.topics],['tag','Tag','All tags',facets?.tags]];
   const searchLabel=make('label','Search Thoughts','thought-search-field');
   const input=make('input');input.type='search';input.name='q';input.maxLength=120;
-  input.placeholder='Title, text, or topic';input.value=query;
+  input.placeholder='Enter a query';input.value=query;
   const searchRow=make('div','','thought-search-row'), filterRow=make('div','','thought-filter-row');
   const submit=make('button','Search');submit.type='submit';
   searchLabel.append(input);searchRow.append(searchLabel,submit);form.append(searchRow);

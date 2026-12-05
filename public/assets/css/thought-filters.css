@@ -1,0 +1,77 @@
+/* Search and taxonomy filters for the Thoughts index, shared by the three languages. */
+.page-thoughts .thought-tax-filter {
+  --filter-ink:#f3eaf9;
+  --filter-label:#d7c6e3;
+  --filter-line:#59446d;
+  --filter-accent:#e1c9f7;
+  box-sizing:border-box;
+  display:grid;
+  gap:.85rem;
+  margin:0 0 clamp(1rem,3vw,1.55rem);
+  padding:clamp(.75rem,2.4vw,1.15rem);
+  border:1px solid #4b385c;
+  border-radius:.9rem;
+  background:linear-gradient(145deg,#211829,#15121d 76%);
+}
+.page-thoughts .thought-tax-filter[hidden]{display:none}
+.page-thoughts .thought-search-row,
+.page-thoughts .thought-filter-row{
+  display:grid;
+  align-items:end;
+  gap:.55rem .75rem;
+  min-inline-size:0;
+}
+.page-thoughts .thought-search-row{grid-template-columns:minmax(0,1fr) auto}
+.page-thoughts .thought-filter-row{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  padding-block-start:.7rem;
+  border-block-start:1px solid #3d2e4c;
+}
+.page-thoughts .thought-filter-row:has(> a){grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.page-thoughts .thought-tax-filter label{
+  display:grid;
+  gap:.32rem;
+  min-inline-size:0;
+  font-size:.77rem;
+  font-weight:650;
+  color:var(--filter-label);
+}
+.page-thoughts .thought-tax-filter :is(input,select,button){
+  box-sizing:border-box;
+  block-size:44px;
+  min-inline-size:0;
+  max-inline-size:100%;
+  border:1px solid var(--filter-line);
+  border-radius:.52rem;
+  padding:.48rem .66rem;
+  color:var(--filter-ink);
+  background:#130f1c;
+  font:inherit;
+}
+.page-thoughts .thought-tax-filter :is(input,select){inline-size:100%;color-scheme:dark;font-size:.94rem;font-weight:450}
+.page-thoughts .thought-tax-filter input::placeholder{color:#a898b5;opacity:1}
+.page-thoughts .thought-tax-filter select{cursor:pointer;text-overflow:ellipsis}
+.page-thoughts .thought-tax-filter select:has(option:checked:not([value=""])){border-color:#b38bd2}
+.page-thoughts .thought-search-row button{
+  background:var(--filter-accent);color:#251831;border-color:var(--filter-accent);
+  padding-inline:clamp(.75rem,2.3vw,1.3rem);font-size:.86rem;font-weight:750;
+}
+.page-thoughts .thought-search-row button:hover{background:#f1dcff;border-color:#f1dcff}
+.page-thoughts .thought-filter-row > a{
+  display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;
+  padding-inline:.25rem;color:var(--filter-label);font-size:.8rem;
+  text-decoration:none;text-underline-offset:.2em;
+}
+.page-thoughts .thought-filter-row > a:hover{text-decoration:underline}
+.page-thoughts .thought-tax-filter :is(input,select,button,a):focus-visible{
+  outline:2px solid var(--filter-accent);outline-offset:2px;
+}
+@media (max-width:560px){
+  .page-thoughts .thought-filter-row:has(> a){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page-thoughts .thought-filter-row > a{grid-column:1/-1;justify-self:end}
+  .page-thoughts .thought-tax-filter :is(input,select){font-size:1rem}
+}
+@media (max-width:350px){
+  .page-thoughts .thought-filter-row,
+  .page-thoughts .thought-filter-row:has(> a){grid-template-columns:minmax(0,1fr)}
+}

@@ -234,26 +234,10 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
 .page-thoughts .thoughts-journal-head h1{grid-area:title;min-width:0;margin:.16em 0}
 .page-thoughts .thoughts-journal-head p{grid-area:intro;min-width:0;margin:.15rem 0 0}
 .page-thoughts .thoughts-all-topics{grid-area:topics;display:inline-flex;gap:.4em;align-items:center;min-height:2.75rem;color:#e6c8f7;white-space:nowrap;text-underline-offset:.2rem}
-.page-thoughts .thought-tax-filter{display:grid;gap:.65rem;margin:0 0 1.4rem}
-.page-thoughts .thought-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:end}
-.page-thoughts .thought-filter-row{display:flex;align-items:end;flex-wrap:wrap;gap:.45rem .7rem}
-.page-thoughts .thought-filter-row label{max-width:16rem}
-.page-thoughts .thought-filter-row select{width:100%}
-.page-thoughts .thought-search-row button{background:#ddc8e9;color:#1c1425;border-color:#ddc8e9;font-weight:700}
-@media(max-width:440px){
- .page-thoughts .thought-filter-row label{flex:1 1 7.5rem;min-width:0;max-width:none}
-}
 @media(max-width:560px){
  .page-thoughts .thoughts-journal-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "intro" "topics";gap:.3rem}
  .page-thoughts .thoughts-all-topics{justify-self:start}
 }
-.page-thoughts .thought-tax-filter[hidden]{display:none}
-.page-thoughts .thought-tax-filter label{display:grid;flex:1 1 11rem;gap:.3rem;color:#e6d6ed;font-size:.9rem}
-.page-thoughts .thought-tax-filter :is(input,select,button){min-height:2.65rem;max-width:100%;padding:.4rem .7rem;border:1px solid #745483;border-radius:.45rem;background:#201628;color:#f7ebfb;font:inherit}
-.page-thoughts .thought-tax-filter .thought-search-field{min-width:0}
-.page-thoughts .thought-tax-filter input[type="search"]{width:100%;box-sizing:border-box}
-.page-thoughts .thought-tax-filter :is(input,select,button,a):focus-visible{outline:2px solid #e6c8f7;outline-offset:3px}
-.page-thoughts .thought-tax-filter a{padding:.55rem 0;color:#e6c8f7}
 .page-thoughts .thought-taxonomy{display:grid;gap:.5rem;color:#e6d6ed;font-size:.88rem}
 .page-thoughts .thought-reader > .thought-taxonomy{width:min(calc(100% - 2rem),62ch);margin:1.5rem auto 2rem;padding-top:1rem;border-top:1px solid #553d60}
 .page-thoughts .thought-card > .thought-taxonomy{padding:0 1rem .95rem}
@@ -286,3 +270,4 @@ main.section-content.page-thoughts.reader-cover-flush{padding-block-start:0;padd
 </style>
 <link rel="stylesheet" href="/assets/css/thought-likes.css?v=actions4">
 <script defer src="/assets/js/thought-likes.js?v=actions4"></script>
+<link rel="stylesheet" href="/assets/css/thought-filters.css?v=panel1">
