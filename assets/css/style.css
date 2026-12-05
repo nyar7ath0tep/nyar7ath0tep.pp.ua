@@ -641,17 +641,19 @@ html:not(.nav-ready) .menu { display: flex; position: static; width: 100%; max-h
     .header-socials a { min-block-size: 44px; }
 }
 
-/* Public language picker, aligned with the right edge below the page frame. */
+/* Public language picker in the top-right corner of the content frame. */
 .card-language-switcher {
     display: flex;
     inline-size: fit-content;
-    margin: 10px 0 0 auto;
+    margin: 0 0 clamp(10px, 2vw, 20px) auto;
     gap: 2px;
     padding: 2px;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--panel);
 }
+main:has(> #identity) > .card-language-switcher { margin: 0 auto; }
+main > .card-language-switcher + #identity { padding-block-start: clamp(12px, 3vw, 24px); }
 .card-language-switcher a {
     display: grid;
     inline-size: 36px;
