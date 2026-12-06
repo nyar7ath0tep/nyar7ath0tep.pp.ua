@@ -30,6 +30,10 @@
     if (Math.abs(dx)>54 && Math.abs(dx)>1.45*Math.abs(dy)) show(current + (dx<0 ? 1 : -1));
   });
   frame?.addEventListener('pointercancel', (e) => { if(e.pointerId===start?.id) start=undefined; });
-  show(0);
+  const locate = () => slides.findIndex(slide => slide.id && '#'+slide.id===location.hash);
+  const initial=locate();
+  show(initial<0?0:initial);
+  if(initial>=0)slides[initial].scrollIntoView({block:'start'});
+  window.addEventListener('hashchange',()=>{const i=locate();if(i>=0){show(i);slides[i].scrollIntoView({block:'start'});}});
   controls.hidden = false;
 })();

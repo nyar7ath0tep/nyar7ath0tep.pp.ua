@@ -3,7 +3,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const { lang, home, head, after, relativeNav, active } = Astro.props;
-const versionHeaderAssets = value => value?.replace(/(\/assets\/(?:js\/navigation\.js|css\/style\.css))(?:\?[^"'\s<]*)?/g, '$1?v=house-header7');
+const versionHeaderAssets = value => value?.replace(/(\/assets\/(?:js\/(?:navigation|site-content)\.js|css\/style\.css))(?:\?[^"'\s<]*)?/g, '$1?v=house-header8');
 ---
 <!DOCTYPE html>
 <html lang={lang}>
