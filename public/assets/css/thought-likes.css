@@ -51,9 +51,6 @@ main.page-thoughts > .thought-likes {
  align-items:flex-start; padding-inline:clamp(.7rem,3vw,2rem); gap:.1rem;
 }
 .thought-like-status a {color:var(--accent)}
-.thought-related {margin:.65rem clamp(.7rem,3vw,2rem) 0;padding:.7rem 0;border-top:1px solid var(--line)}
-.thought-related > span {display:block;color:var(--muted);font-size:.78rem;margin-bottom:.2rem}
-.thought-related a {color:var(--accent);overflow-wrap:anywhere}
 
 .page-thoughts .thought-reader > .thought-reader-end { margin-block-start:clamp(.95rem,3vw,1.65rem); }
 .page-thoughts .thought-reader-end .thought-taxonomy {

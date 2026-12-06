@@ -31,28 +31,6 @@
     }finally{clearTimeout(timer);}
   };
   function valid(data){return Number.isSafeInteger(data?.likes)&&data.likes>=0&&typeof data.liked==='boolean';}
-  const nextLabel=({uk:'Читайте також',ru:'Читайте также',en:'Read next',es:'Sigue leyendo',de:'Weiterlesen',fr:'À lire aussi',it:'Leggi anche'})[language]||'Read next';
-  const langPrefix=language==='uk'?'':'/'+language;
-  const feedURL=langPrefix+'/thoughts'+(langPrefix?'/':'');
-  const validSlug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)?x:'';
-  function terms(items){
-    return new Set((Array.isArray(items)?items:[]).map(x=>typeof x==='string'?x:x?.slug||x?.key||x?.id||x?.title||x?.name).filter(x=>typeof x==='string'&&x).map(x=>x.normalize('NFKC').toLowerCase()));
-  }
-  async function relatedThought(reader,main,currentSlug){
-    const data=await getJSON('/api/site-content/thought-articles?lang='+encodeURIComponent(language)).catch(()=>null);
-    if(!document.contains(reader)||data?.status!==200||!Array.isArray(data.data?.items))return;
-    const list=data.data.items,query=new URL(location.href).searchParams;
-    const current=list.find(x=>(reader.dataset.thoughtId&&x.id===reader.dataset.thoughtId)||((currentSlug||query.get('slug'))&&x.slug===(currentSlug||query.get('slug'))));
-    if(!current)return;
-    const topics=terms(current.topics),tags=terms(current.tags);
-    const overlap=(a,b)=>[...b].filter(x=>a.has(x)).length;
-    const best=list.filter(x=>x.id!==current.id&&validSlug(x.slug)&&typeof x.title==='string'&&x.title).map(x=>({x,score:5*overlap(topics,terms(x.topics))+overlap(tags,terms(x.tags))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Date.parse(b.x.published_at)-Date.parse(a.x.published_at))[0]?.x;
-    if(!best||main.querySelector(':scope > .thought-related'))return;
-    const next=el('aside','thought-related'),hint=el('span');
-    hint.textContent=nextLabel;
-    const link=el('a');link.href=language==='uk'?'/thoughts/'+best.slug:feedURL+'?slug='+encodeURIComponent(best.slug);
-    link.textContent=best.title;next.append(hint,link);main.append(next);
-  }
   async function mount(){
     const reader=document.querySelector('.thought-reader');
     if(!reader||reader.dataset.likesMounted==='1')return;
@@ -72,7 +50,6 @@
     corner.append(button);
     wrap.append(status);end.append(wrap);
     main.append(corner);
-    void relatedThought(reader,main,slug);
     let endpoint,current,busy=false,loading;
     function update(){
       button.setAttribute('aria-pressed',String(current.liked));
