@@ -11,7 +11,8 @@
 .thought-like-button svg {width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
 .thought-like-button[aria-pressed="true"] svg {fill:currentColor;}
 .thought-like-button .thought-like-count {
- position:absolute;inset-block-end:-2px;inset-inline:0;text-align:center;
+ position:absolute;inset-block-start:50%;inset-inline-end:calc(100% - 6px);transform:translateY(-50%);
+ inline-size:max-content;max-inline-size:min(8rem,calc(100vw - 225px));text-align:end;
  font-size:.69rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .house-header > .thought-like-status:not(:empty) {
