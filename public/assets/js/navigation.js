@@ -31,6 +31,17 @@ const cardInterface = {
     header.classList.add('house-header');
     oldLogo.remove();
   }
+  if (header?.classList.contains('house-header')) {
+    const keys = new Set(['persona','ideas','practice','thoughts','quotes','contacts','support']);
+    for (const link of nav.querySelectorAll(':scope > a:not([data-menu-icon])')) {
+      if (link.hasAttribute('data-card-nav')) link.dataset.menuIcon = 'card';
+      else if (link.hasAttribute('data-activity-nav')) link.dataset.menuIcon = 'activity';
+      else if (link.origin === location.origin) {
+        const key=link.pathname.replace(/^\/(?:uk|ru|en|es|de|fr|it)(?=\/|$)/,'').replace(/^\/+|\/+$/g,'').replace(/\.html$/,'');
+        if (keys.has(key)) link.dataset.menuIcon = key;
+      }
+    }
+  }
   document.documentElement.classList.add("nav-ready");
   const compact = matchMedia("(max-width: 900px)");
   const setOpen = (open, returnFocus = false) => {
