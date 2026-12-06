@@ -1,0 +1,20 @@
+/* Reactions belong to the individual reader, not the feed. */
+.page-thoughts .thought-reader > .thought-reader-end:has(.thought-centered-like) {
+ padding-block-end:clamp(.85rem,2.5vw,1.45rem);
+}
+.thought-reader-end .thought-centered-like {
+ display:grid;justify-items:center;margin-block-start:clamp(.85rem,2.5vw,1.45rem);
+}
+.thought-centered-like .thought-like-button {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-inline-size:44px;min-block-size:48px;gap:3px;padding:.25rem;border:0;
+ background:transparent;color:#b7a8c2;font:inherit;cursor:pointer;
+}
+.thought-centered-like .thought-like-button:hover,
+.thought-centered-like .thought-like-button[aria-pressed="true"] {color:#efbded;}
+.thought-like-button[aria-busy="true"] {cursor:wait;}
+.thought-like-button svg {width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
+.thought-like-button[aria-pressed="true"] svg {fill:currentColor;}
+.thought-like-count {font-size:.83rem;line-height:1;font-variant-numeric:tabular-nums;}
+.thought-reader-end .thought-likes {text-align:center;color:var(--muted);font-size:.8rem;}
+.thought-reader-end .thought-likes:not(:has(.thought-like-status:not(:empty))) {display:none;}
