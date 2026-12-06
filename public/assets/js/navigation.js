@@ -12,6 +12,23 @@ const cardInterface = {
   const nav = document.getElementById("main-navigation");
   if (!toggle || !nav) return;
   const header = toggle.closest('.site-shell > .site-header');
+  const thoughtPage = header?.parentElement.querySelector(':scope > main.page-thoughts');
+  if(thoughtPage){
+    let updateQueued=false;
+    const readingDock=()=>{
+      updateQueued=false;
+      const article=thoughtPage.querySelector(':scope > .thought-reader');
+      const docked=Boolean(article && window.scrollY>4 && header.getBoundingClientRect().top<1);
+      header.toggleAttribute('data-reading-docked',docked);
+    };
+    window.addEventListener('scroll',()=>{
+      if(!updateQueued){updateQueued=true;requestAnimationFrame(readingDock);}
+    },{passive:true});
+    window.addEventListener('pageshow',readingDock);
+    document.addEventListener('thought:rendered',readingDock);
+    readingDock();
+  }
+
   const oldLogo = header?.querySelector(':scope > a.logo');
   if (oldLogo) {
     const home = oldLogo.href;

@@ -770,7 +770,7 @@ html:not(.nav-ready) .house-header .house-toggle { display: none; }
 /* The bell body is filled only when subscription is confirmed. */
 .follow-toggle[data-subscribed="true"] .follow-bell-body { fill: currentColor; }
 
-/* Keep the existing actions reachable only while an individual Thought is open. */
+/* A reading toolbar only while an individual Thought is open. */
 html.nav-ready:has(.site-shell > main.page-thoughts > .thought-reader) {
     --thought-reader-header-height: 64px;
     scroll-padding-top: calc(var(--thought-reader-header-height) + .5rem);
@@ -780,7 +780,25 @@ html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-h
     inset-block-start: 0;
     z-index: 8;
     min-height: var(--thought-reader-header-height);
-    background: var(--bg);
+    box-sizing: border-box;
+    padding-inline: clamp(3px, 1vw, 10px);
+    background: transparent;
+}
+html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-header[data-reading-docked] {
+    background: #161321;
+    box-shadow: inset 0 -1px #b099cf38, 0 7px 16px #08070d55;
+}
+@supports (backdrop-filter: blur(10px)) {
+    html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-header[data-reading-docked] {
+        background: rgba(22, 19, 33, .94);
+        backdrop-filter: blur(10px);
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-header[data-reading-docked] {
+        background: #161321;
+        backdrop-filter: none;
+    }
 }
 @media (max-width: 600px) {
     html.nav-ready:has(.site-shell > main.page-thoughts > .thought-reader) {
