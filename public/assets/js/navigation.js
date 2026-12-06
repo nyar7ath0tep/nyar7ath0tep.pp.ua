@@ -242,7 +242,7 @@ const cardInterface = {
     follow.setAttribute('aria-label',followLabel);
     follow.setAttribute('aria-controls','header-follow');
     follow.setAttribute('aria-expanded','false');
-    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5.5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg>';
+    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path stroke-linejoin="round" d="M20.8 8.65c0 3.75-4.15 7.1-8.8 11.1-4.65-4-8.8-7.35-8.8-11.1a4.75 4.75 0 0 1 8.8-2.5 4.75 4.75 0 0 1 8.8 2.5Z"/></svg>';
     const followPanel = document.createElement('section');
     followPanel.id = 'header-follow';
     followPanel.className = 'header-socials';
