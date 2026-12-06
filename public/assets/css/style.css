@@ -772,16 +772,13 @@ html:not(.nav-ready) .house-header .house-toggle { display: none; }
 
 /* A reading toolbar only while an individual Thought is open. */
 html.nav-ready:has(.site-shell > main.page-thoughts > .thought-reader) {
-    --thought-reader-header-height: 64px;
+    --thought-reader-header-height: 84px;
     scroll-padding-top: calc(var(--thought-reader-header-height) + .5rem);
 }
 html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-header {
     position: sticky;
     inset-block-start: 0;
     z-index: 8;
-    min-height: var(--thought-reader-header-height);
-    box-sizing: border-box;
-    padding-inline: clamp(3px, 1vw, 10px);
     background: transparent;
 }
 html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-header[data-reading-docked] {
@@ -800,8 +797,13 @@ html.nav-ready .site-shell:has(> main.page-thoughts > .thought-reader) > .site-h
         backdrop-filter: none;
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 900px) {
     html.nav-ready:has(.site-shell > main.page-thoughts > .thought-reader) {
-        --thought-reader-header-height: 56px;
+        --thought-reader-header-height: 72px;
+    }
+}
+@media (max-width: 480px) {
+    html.nav-ready:has(.site-shell > main.page-thoughts > .thought-reader) {
+        --thought-reader-header-height: 64px;
     }
 }
