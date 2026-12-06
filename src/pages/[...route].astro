@@ -28,11 +28,15 @@ const get = (part) => home && cardOnly.includes(lang)
   ? localizedCard(files[`../content/pages/home/en.${part}.html`], part, lang)
   : files[`../content/pages/${page || 'home'}/${lang}.${part}.html`];
 const head = home ? cardHead(get('head')) : get('head');
-const after = get('after');
+const after = page === 'quotes' && lang !== 'uk'
+  ? '<script defer src="/assets/js/site-content.js" data-site-section="quotes"></script>'
+  : get('after');
 const picker = home ? cardSwitcher(pickers, lang) : sectionSwitcher(pickers, lang, config.links);
 const index = page === 'ideas';
 const essay = page.startsWith('ideas/') ? ideaEssay(page.slice('ideas/'.length), lang) : undefined;
-const main = !(index || essay) ? get('main').replace('<!--language-switcher-->', () => picker) : undefined;
+let quoteNumber = 0;
+const main = !(index || essay) ? get('main').replace('<!--language-switcher-->', () => picker)
+  .replace(/<figure class="quote-panel"/g, match => page==='quotes' ? match + ' id="quote-static-'+(++quoteNumber)+'"' : match) : undefined;
 ---
 <SiteLayout {lang} {home} {head} {after} relativeNav={config.relativeNav} active={config.active}>
   <Fragment slot="head">{essay && <IdeaHead idea={essay} {lang} />}</Fragment>

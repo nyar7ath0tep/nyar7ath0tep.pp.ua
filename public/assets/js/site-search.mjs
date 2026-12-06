@@ -17,7 +17,7 @@ const api=async path=>{
  if(!response.ok)throw Error('Source unavailable');
  const payload=await response.json();
  if(!Array.isArray(payload.items))throw Error('Invalid source');
- return payload.items.slice(0,500);
+ return {items:payload.items.slice(0,500),mode:payload.mode,quotes:Array.isArray(payload.quotes)?payload.quotes.slice(0,100):[]};
 };
 export function bindSearch(nav,toggle,lang){
  if(!Object.hasOwn(copy,lang))lang='en';
@@ -64,7 +64,13 @@ export function bindSearch(nav,toggle,lang){
    api('/api/site-content/thought-articles?lang='+lang),
    api('/search-index/'+lang+'.json'),
    api('/api/site-content/quotes?lang='+lang)
-  ]).then(out=>{missing=out.some(x=>x.status==='rejected');index=out.flatMap((x,i)=>x.status==='fulfilled'?normalize(x.value,i):[]);render();});
+  ]).then(out=>{
+   missing=out.some(x=>x.status==='rejected');
+   index=out.flatMap((x,i)=>x.status==='fulfilled'?normalize(x.value.items,i):[]);
+   const staticQuotes=out[1]?.value?.quotes||[], managed=out[2]?.value;
+   if(managed?.mode!=='replace'||!managed.items.length)index.push(...normalize(staticQuotes,2));
+   render();
+  });
   return pending;
  };
  function render(){
