@@ -224,15 +224,7 @@ const cardInterface = {
   if (header.classList.contains('house-header')) {
     const actions = document.createElement('div');
     actions.className = 'house-actions';
-    const [followLabel, followHelp, followOpen] = ({
-      uk:['Підписатися','Додайте RSS-стрічку «Думок» до свого читача, щоб бачити нові публікації.','Відкрити RSS'],
-      ru:['Подписаться','Добавьте RSS-ленту «Думок» в свою читалку, чтобы видеть новые публикации.','Открыть RSS'],
-      en:['Subscribe','Add the Thoughts RSS feed to your reader for new posts.','Open RSS'],
-      es:['Suscribirse','Añade la fuente RSS a tu lector para ver nuevas publicaciones.','Abrir RSS'],
-      de:['Abonnieren','Füge den RSS-Feed deinem Reader hinzu, um neue Beiträge zu sehen.','RSS öffnen'],
-      fr:['S’abonner','Ajoutez le flux RSS à votre lecteur pour voir les nouvelles publications.','Ouvrir le flux RSS'],
-      it:['Iscriviti','Aggiungi il feed RSS al tuo lettore per vedere i nuovi articoli.','Apri RSS']
-    })[cardLanguage] || ['Subscribe','Add the RSS feed to your reader.','Open RSS'];
+    const followLabel = ({uk:'Сповіщення',ru:'Уведомления',en:'Notifications',es:'Notificaciones',de:'Benachrichtigungen',fr:'Notifications',it:'Notifiche'})[cardLanguage] || 'Notifications';
     const follow = document.createElement('button');
     follow.type = 'button';
     follow.title = followLabel;
@@ -240,40 +232,23 @@ const cardInterface = {
     follow.setAttribute('aria-label',followLabel);
     follow.setAttribute('aria-controls','header-follow');
     follow.setAttribute('aria-expanded','false');
-    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path stroke-linejoin="round" d="M20.8 8.65c0 3.75-4.15 7.1-8.8 11.1-4.65-4-8.8-7.35-8.8-11.1a4.75 4.75 0 0 1 8.8-2.5 4.75 4.75 0 0 1 8.8 2.5Z"/></svg>';
+    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-2 8-3 9h18c-1-1-3-2-3-9m-8 12a2.3 2.3 0 0 0 4 0"/></svg>';
     const followPanel = document.createElement('section');
     followPanel.id = 'header-follow';
     followPanel.className = 'header-socials';
     followPanel.setAttribute('aria-label',followLabel);
     followPanel.hidden = true;
-    const intro = document.createElement('p');
-    intro.textContent = followHelp;
-    const feed = document.createElement('a');
-    feed.href = '/api/site-content/rss.xml';
-    feed.textContent = followOpen;
-    const feedCopy = document.createElement('button');
-    feedCopy.type = 'button';
-    feedCopy.className = 'follow-copy';
-    feedCopy.textContent = copyLabel;
-    const feedUrl = document.createElement('input');
-    feedUrl.readOnly = true;
-    feedUrl.value = feed.href;
-    feedUrl.setAttribute('aria-label',urlLabel);
-    feedUrl.addEventListener('focus',()=>feedUrl.select());
-    const feedback = document.createElement('p');
-    feedback.setAttribute('role','status');
-    followPanel.append(intro,feed,feedCopy,feedUrl,feedback);
     const followOpenState = (open, focusBack=false) => {
       followPanel.hidden = !open;
       follow.setAttribute('aria-expanded',String(open));
-      feedback.textContent = '';
-      if(open)feedCopy.focus();
-      else if(focusBack)follow.focus();
+      if(!open&&focusBack)follow.focus();
     };
     follow.addEventListener('click',()=>followOpenState(followPanel.hidden,!followPanel.hidden));
-    feedCopy.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(feed.href);feedback.textContent=copiedLabel;}
-      catch{feedUrl.focus();}
+    import('/assets/js/web-push-subscribe.mjs?v=1').then(({bindWebPush})=>bindWebPush(follow,followPanel,cardLanguage)).catch(()=>{
+      const rss=document.createElement('a');
+      rss.href='/api/site-content/rss.xml';
+      rss.textContent='RSS';
+      followPanel.append(rss);
     });
     document.addEventListener('click',e=>{
       if(!followPanel.hidden&&!follow.contains(e.target)&&!followPanel.contains(e.target))followOpenState(false);

@@ -31,7 +31,8 @@
       "/fr",
       "/fr/*",
       "/it",
-      "/it/*"
+      "/it/*",
+      "/web-push-subscribe"
     ]
   },
   "main": "./workers/languages/edge.mjs",
@@ -40,5 +41,30 @@
       "binding": "LANGUAGE_POLICY",
       "service": "nyar-thoughts-admin"
     }
-  ]
+  ],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "PUSH_DB",
+      "database_name": "nyar-web-push",
+      "database_id": "28d0470f-021f-424d-9078-ab968a39627b"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "PUSH_RATE",
+      "namespace_id": "83657001",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  }
 }

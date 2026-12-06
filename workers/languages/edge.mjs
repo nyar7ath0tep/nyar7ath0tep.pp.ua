@@ -1,3 +1,4 @@
+import {PUSH_PATH,pushRoute,pushTick} from '../web-push/index.mjs';
 
 const home='https://nyar7ath0tep.pp.ua';
 export function scopeFor(path){
@@ -19,8 +20,10 @@ const blockedTargets=(xml,policy)=>{
  });
 };
 export default {
+ async scheduled(event,env,ctx){ ctx.waitUntil(pushTick(env,event.scheduledTime)); },
  async fetch(request,env){
   const url=new URL(request.url),path=url.pathname;
+  if(path===PUSH_PATH)return pushRoute(request,env);
   if((!localeFor(path)&&path!=='/sitemap.xml')||!['GET','HEAD'].includes(request.method))return env.ASSETS.fetch(request);
   let policy;
   try{

@@ -727,3 +727,21 @@ html:not(.nav-ready) .house-header .house-toggle { display: none; }
     outline-offset: -2px;
     border-radius: 6px;
 }
+.house-actions > .social-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+#header-follow .follow-action {
+    width: 100%;
+    min-height: 44px;
+    margin-top: .5rem;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #ffffff0f;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+#header-follow [hidden] { display: none !important; }
