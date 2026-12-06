@@ -73,20 +73,7 @@ main.page-thoughts.reader-cover-flush:has(.thought-reader-end) {padding-block-en
 .page-thoughts .thought-reader-end .thought-tax-group > a:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
 
 
-.page-thoughts .thought-reader-end .thought-centered-like {
- display:grid;justify-items:center;margin:clamp(.75rem,2vw,1.2rem) 0 0;
+/* Keep the previous breathing room below the tags, without showing a reaction. */
+.page-thoughts .thought-reader > .thought-reader-end:has(.thought-taxonomy) {
+ padding-block-end:calc(clamp(.75rem,2vw,1.2rem) + 31px + 1.33rem);
 }
-main.page-thoughts .thought-centered-like .thought-like-button {
- display:flex;flex-direction:column;min-width:44px;width:auto;min-height:48px;height:auto;
- align-items:center;justify-content:center;gap:3px;padding:.25rem;border:0;border-radius:0;
- background:transparent;color:#b7a8c2;
-}
-main.page-thoughts .thought-centered-like .thought-like-button:hover,
-main.page-thoughts .thought-centered-like .thought-like-button[aria-pressed=true] {
- background:transparent;color:#efbded;
-}
-.thought-centered-like .thought-like-button svg {width:28px;height:28px;fill:none;stroke:currentColor;}
-.thought-centered-like .thought-like-button[aria-pressed="true"] svg {fill:currentColor;}
-.thought-centered-like .thought-like-count {font-size:.83rem;font-variant-numeric:tabular-nums;}
-.page-thoughts .thought-reader-end .thought-likes {justify-items:center;}
-.page-thoughts .thought-reader-end .thought-likes:not(:has(.thought-like-status:not(:empty))) {display:none;}
