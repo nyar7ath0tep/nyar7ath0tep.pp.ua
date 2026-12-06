@@ -6,11 +6,20 @@
  const demo = {
   path: '/thoughts/demo-v2-likhtar-i-ramka',
   id: '2da40621-55de-4dc7-adb2-202612040006',
-  note: [
-   'Два двори. Дві однакові лавки. Одну я пам’ятаю, другої ніби й не було. Просто в другому дворі ліхтар світив на двері.',
-   'Спробуй сьогодні на знайомій вулиці подивитися не туди, де найсвітліше. Що весь цей час було поруч, але залишалося поза увагою?',
-  ],
+  // Author-approved public post links only, in publication order.
+  telegramPosts: [],
  };
+ const telegramOrigin = 'https://t.me';
+ function normalizePublicPost(value) {
+  try {
+   const url = new URL(value);
+   if (url.origin !== telegramOrigin || url.username || url.password) return null;
+   const match = url.pathname.match(/^\/(?:s\/)?([A-Za-z][A-Za-z0-9_]{4,31})\/([1-9]\d{0,15})\/?$/);
+   if (!match || /^(?:share|proxy|joinchat|login|socks|boost|addlist)$/i.test(match[1])) return null;
+   return telegramOrigin+'/'+match[1].toLowerCase()+'/'+match[2];
+  } catch { return null; }
+ }
+ const publicPosts = [...new Set(demo.telegramPosts.map(normalizePublicPost).filter(Boolean))].slice(0,8);
  const modes = [{id:'site',label:'Сайт',short:'Текст'},{id:'telegram',label:'Telegram',short:'Нотатка'}];
  const make = (tag,text,cls) => {
   const el = document.createElement(tag);
@@ -38,6 +47,10 @@
    .thought-manifestations a:focus-visible{outline:2px solid #dec8fa;outline-offset:3px}
    .thought-manifestation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
    .thought-reader>[data-thought-version][hidden]{display:none!important}
+   .thought-telegram-post{margin-block:1rem 1.65rem}
+   .thought-telegram-post iframe{display:block;inline-size:100%;max-inline-size:100%;border:0;border-radius:10px;background:#1b1520}
+   .thought-telegram-post a{display:inline-flex;align-items:center;min-height:44px}
+
   `);
   sheet.id = 'thought-manifestation-style';
   document.head.append(sheet);
@@ -57,30 +70,66 @@
  function mountArticle() {
   const body = main.querySelector('.thought-reader > .reader-prose');
   if (!body || body.dataset.thoughtVersion) return;
+  const requested = () => new URLSearchParams(location.search).get('view') === 'telegram';
+  if (!publicPosts.length) {
+   body.dataset.thoughtVersion = 'site';
+   const note = make('p','Публікацію в Telegram ще не прив’язано. Нижче — версія сайту.','reader-lead');
+   note.hidden = !requested();
+   body.before(note);
+   window.addEventListener('popstate',()=>{note.hidden=!requested();});
+   return;
+  }
   style();
   const nav = navFor(location.href,true);
   const status = make('p','','thought-manifestation-status');status.setAttribute('role','status');
-  const note = make('div','','reader-prose');note.dataset.thoughtVersion = 'telegram';
-  note.append(make('h2','Нотатка для Telegram'),
-   make('p','Демонстраційна версія. У Telegram не публікувалася.','kicker'),
-   ...demo.note.map(t=>make('p',t)));
+  const panel = make('div','','reader-prose');panel.dataset.thoughtVersion = 'telegram';
+  panel.append(make('h2','Публікації в Telegram'));
   body.dataset.thoughtVersion = 'site';
-  body.before(nav,status);body.after(note);
+  body.before(nav,status);body.after(panel);
+  const frames = [];
+  function loadPosts() {
+   if (frames.length) return;
+   for (const [index,url] of publicPosts.entries()) {
+    const post = make('div','','thought-telegram-post');
+    const fallback = make('a',publicPosts.length===1?'Відкрити оригінал у Telegram':'Відкрити публікацію '+(index+1)+' у Telegram');
+    fallback.href = url;
+    const frame = make('iframe');
+    frame.title = 'Публікація Telegram' + (publicPosts.length>1?' '+(index+1):'');
+    frame.loading = 'lazy';frame.referrerPolicy = 'no-referrer';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    frame.height = '380';
+    frame.src = url + '?embed=1&dark=1';
+    frames.push(frame);post.append(frame,fallback);panel.append(post);
+   }
+  }
+  window.addEventListener('message',event=>{
+   if (event.origin !== telegramOrigin) return;
+   const frame = frames.find(f=>f.contentWindow === event.source);
+   if (!frame) return;
+   let payload=event.data;
+   if (typeof payload === 'string' && payload.length < 2048) {
+    try { payload=JSON.parse(payload); } catch { return; }
+   }
+   const height=payload?.height;
+   if (payload?.event === 'resize' && Number.isFinite(height) && height>=80 && height<=4000)
+    frame.height=String(Math.ceil(height));
+  });
   function sync(announce) {
-   const showNote = new URLSearchParams(location.search).get('view') === 'telegram';
-   body.hidden = showNote;note.hidden = !showNote;
+   const selected = requested()?'telegram':'site';
+   body.hidden = selected==='telegram';panel.hidden = selected!=='telegram';
+   if (selected==='telegram') loadPosts();
    for (const a of nav.querySelectorAll('a')) {
     a.href = hrefFor(location.href,a.dataset.thoughtView);
-    if (a.dataset.thoughtView === (showNote?'telegram':'site')) a.setAttribute('aria-current','true');
+    if (a.dataset.thoughtView === selected) a.setAttribute('aria-current','true');
     else a.removeAttribute('aria-current');
    }
-   if (announce) status.textContent = showNote?'Відкрито нотатку для Telegram.':'Відкрито версію сайту.';
+   if (announce) status.textContent=selected==='telegram'?'Відкрито публікації Telegram.':'Відкрито версію сайту.';
   }
   nav.addEventListener('click',e=>{
-   const a = e.target.closest('a[data-thought-view]');
+   const a=e.target.closest('a[data-thought-view]');
    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
    e.preventDefault();
-   if (a.href !== location.href) history.pushState(history.state,'',a.href);
+   if (a.href!==location.href) history.pushState(history.state,'',a.href);
    sync(true);
   });
   window.addEventListener('popstate',()=>sync(true));sync(false);
@@ -90,7 +139,7 @@
   document.addEventListener('thought:rendered',mountArticle);
   return;
  }
- if (normalized(location.pathname) !== '/thoughts' || new URLSearchParams(location.search).has('post')) return;
+ if (!publicPosts.length || normalized(location.pathname) !== '/thoughts' || new URLSearchParams(location.search).has('post')) return;
  const feed = main.querySelector('#published-thoughts');
  if (!feed) return;
  function mountCard() {
