@@ -42,7 +42,6 @@ const cardInterface = {
       }
     }
   }
-  if(header?.classList.contains('house-header'))import('/assets/js/site-search.mjs?v=2').then(({bindSearch})=>bindSearch(nav,toggle,cardLanguage)).catch(()=>{});
   document.documentElement.classList.add("nav-ready");
   const compact = matchMedia("(max-width: 900px)");
   const setOpen = (open, returnFocus = false) => {
