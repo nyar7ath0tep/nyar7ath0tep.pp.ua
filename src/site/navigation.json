@@ -12,7 +12,8 @@
       "Цитати",
       "Контакти",
       "Підтримка"
-    ]
+    ],
+    "activityLabel": "Головне"
   },
   "en": {
     "skip": "Skip to content",
@@ -27,7 +28,8 @@
       "Quotes",
       "Contact",
       "Support"
-    ]
+    ],
+    "activityLabel": "Latest"
   },
   "ru": {
     "skip": "К содержанию",
@@ -42,7 +44,8 @@
       "Цитаты",
       "Контакты",
       "Поддержка"
-    ]
+    ],
+    "activityLabel": "Главное"
   },
   "es": {
     "skip": "Ir al contenido",
@@ -57,7 +60,8 @@
       "Citas",
       "Contacto",
       "Apoyo"
-    ]
+    ],
+    "activityLabel": "Novedades"
   },
   "de": {
     "skip": "Zum Inhalt",
@@ -72,7 +76,8 @@
       "Zitate",
       "Kontakt",
       "Unterstützung"
-    ]
+    ],
+    "activityLabel": "Aktuelles"
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -87,7 +92,8 @@
       "Citations",
       "Contact",
       "Soutien"
-    ]
+    ],
+    "activityLabel": "Actualités"
   },
   "it": {
     "skip": "Vai al contenuto",
@@ -102,6 +108,7 @@
       "Citazioni",
       "Contatti",
       "Sostegno"
-    ]
+    ],
+    "activityLabel": "Novità"
   }
 }

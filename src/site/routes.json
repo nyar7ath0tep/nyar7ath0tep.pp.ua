@@ -993,5 +993,98 @@
       "active": 3,
       "relativeNav": false
     }
+  },
+  "activity": {
+    "uk": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": true
+    },
+    "ru": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    },
+    "en": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    },
+    "es": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    },
+    "de": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    },
+    "fr": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    },
+    "it": {
+      "links": [
+        "/activity",
+        "/ru/activity/",
+        "/en/activity/",
+        "/es/activity/",
+        "/de/activity/",
+        "/fr/activity/",
+        "/it/activity/"
+      ],
+      "active": -1,
+      "relativeNav": false
+    }
   }
 }
