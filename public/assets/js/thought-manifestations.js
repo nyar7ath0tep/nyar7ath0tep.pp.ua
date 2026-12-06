@@ -52,6 +52,17 @@
    .thought-manifestations a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .8rem;border:1px solid #735d82;border-radius:999px;text-decoration:none;color:inherit}
    .thought-manifestations a[aria-current="true"]{color:#ebd7ff;background:#2a2035;border-color:#b798d5}
    .thought-manifestations a:focus-visible{outline:2px solid #dec8fa;outline-offset:3px}
+   .thought-manifest-trigger{position:absolute;inset-inline-start:50%;inset-block-start:50%;transform:translate(-50%,-50%);display:grid;place-items:center;inline-size:44px;block-size:44px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:#e4e0eb;cursor:pointer}
+   .thought-manifest-trigger[aria-expanded="true"]{color:var(--accent,#c7a5ff)}
+   .thought-manifest-trigger svg{display:block;width:28px;height:28px}
+   .thought-manifest-menu{position:absolute;z-index:9;inset-inline-start:50%;inset-block-start:calc(100% + .15rem);transform:translateX(-50%);inline-size:min(17rem,100%);box-sizing:border-box;padding:.55rem;background:#121019;color:#efedf4;border:1px solid #35303e;border-radius:12px;box-shadow:0 12px 28px #0008}
+   .thought-manifest-menu[hidden]{display:none!important}
+   .thought-manifest-menu p{margin:.25rem .6rem .35rem;font-size:.76rem;color:#b8afc5}
+   .thought-manifest-menu a{display:flex;align-items:center;min-height:44px;gap:.45rem;padding:0 .6rem;border-radius:6px;color:inherit;text-decoration:none;font-size:.92rem}
+   .thought-manifest-menu a:hover,.thought-manifest-menu a:focus-visible{background:#ffffff0c}
+   .thought-manifest-menu a[aria-current="true"]{color:#ddc8ff}
+   .thought-manifest-menu .thought-manifest-check{margin-inline-start:auto;visibility:hidden}
+   .thought-manifest-menu a[aria-current="true"] .thought-manifest-check{visibility:visible}
    .thought-manifestation-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
    .thought-reader>[data-thought-version][hidden]{display:none!important}
    .thought-telegram-post{margin-block:1rem 1.65rem}
@@ -64,17 +75,77 @@
   sheet.id = 'thought-manifestation-style';
   document.head.append(sheet);
  }
- function navFor(base,article) {
+ function navFor(base) {
   const nav = make('nav','','thought-manifestations');
   nav.setAttribute('aria-label','Прояви думки');
-  if (article) nav.append(make('span','Прояв:'));
   for (const mode of modes) {
-   const a = make('a',article?mode.label:mode.short);
-   a.href = hrefFor(base,mode.id);a.dataset.thoughtView = mode.id;
-   if (!article) a.setAttribute('aria-label',mode.label+': '+mode.short);
+   const a = make('a',mode.short);
+   a.href = hrefFor(base,mode.id);
+   a.setAttribute('aria-label',mode.label+': '+mode.short);
    nav.append(a);
   }
   return nav;
+ }
+ let disposePicker;
+ function mountPicker(header, activate) {
+  disposePicker?.();
+  const controller = new AbortController();
+  const options = {signal:controller.signal};
+  const toggle = make('button','','thought-manifest-trigger');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label','Прояви цієї думки');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-controls','thought-manifest-menu');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 28 28');
+  svg.setAttribute('aria-hidden','true');
+  const mark = document.createElementNS(svg.namespaceURI,'path');
+  mark.setAttribute('d','M20.6 14c0 5-2.7 8.5-6.6 8.5S7.4 19 7.4 14s2.7-8.5 6.6-8.5 6.6 3.5 6.6 8.5ZM6.4 23.4 21.6 4.6');
+  mark.setAttribute('fill','none');
+  mark.setAttribute('stroke','currentColor');
+  mark.setAttribute('stroke-width','1.65');
+  mark.setAttribute('stroke-linecap','round');
+  svg.append(mark);
+  toggle.append(svg);
+  const nav = make('nav','','thought-manifest-menu');
+  nav.id = 'thought-manifest-menu';
+  nav.hidden = true;
+  const heading = make('p','Прояви цієї думки');
+  heading.id = 'thought-manifest-menu-title';
+  nav.setAttribute('aria-labelledby',heading.id);
+  nav.append(heading);
+  const labels = {site:'Есе · Сайт',telegram:demo.sample?'Нотатка · Telegram (демо)':'Нотатка · Telegram'};
+  const links = modes.map(({id})=>{
+   const a = make('a',labels[id]);
+   a.dataset.thoughtView = id;
+   const check = make('span','✓','thought-manifest-check');
+   check.setAttribute('aria-hidden','true');
+   a.append(check);
+   nav.append(a);
+   return a;
+  });
+  function setOpen(open, returnFocus = false) {
+   nav.hidden = !open;
+   toggle.setAttribute('aria-expanded',String(open));
+   if (returnFocus) toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener('click',()=>setOpen(nav.hidden),options);
+  document.addEventListener('click',e=>{
+   if (!nav.hidden && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  },options);
+  document.addEventListener('keydown',e=>{
+   if (e.key === 'Escape' && !nav.hidden) setOpen(false,true);
+  },options);
+  nav.addEventListener('click',e=>{
+   const a=e.target.closest('a[data-thought-view]');
+   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+   e.preventDefault();
+   setOpen(false,true);
+   activate(a);
+  },options);
+  header.querySelector(':scope > #nav-toggle')?.after(toggle,nav);
+  disposePicker = ()=>{controller.abort();toggle.remove();nav.remove();};
+  return {links,dispose:disposePicker};
  }
  function mountArticle() {
   const body = main.querySelector('.thought-reader > .reader-prose');
@@ -89,13 +160,14 @@
    return;
   }
   style();
-  const nav = navFor(location.href,true);
+  const header = main.parentElement.querySelector(':scope > .site-header');
+  if (!header?.querySelector(':scope > #nav-toggle')) return;
   const status = make('p','','thought-manifestation-status');status.setAttribute('role','status');
   const panel = make('div','','reader-prose');panel.dataset.thoughtVersion = 'telegram';
   if(demo.sample){const card=make('div','','thought-telegram-preview');card.append(make('p','Демонстрація формату · у Telegram не публікувалося'),make('h2','Нотатка після дощу'),make('p',demo.sample));panel.append(card);}
   else panel.append(make('h2','Публікації в Telegram'));
   body.dataset.thoughtVersion = 'site';
-  body.before(nav,status);body.after(panel);
+  body.before(status);body.after(panel);
   const frames = [];
   function loadPosts() {
    if (frames.length) return;
@@ -124,25 +196,27 @@
    if (payload?.event === 'resize' && Number.isFinite(height) && height>=80 && height<=4000)
     frame.height=String(Math.ceil(height));
   });
+  const picker = mountPicker(header,a=>{
+   if (a.href===location.href) return;
+   history.pushState(history.state,'',a.href);
+   sync(true);
+   const visible = requested()?panel:body;
+   if (visible.getBoundingClientRect().top < header.getBoundingClientRect().bottom) visible.scrollIntoView({block:'start'});
+  });
   function sync(announce) {
+   if (!body.isConnected) { picker.dispose(); window.removeEventListener('popstate',onPop); return; }
    const selected = requested()?'telegram':'site';
    body.hidden = selected==='telegram';panel.hidden = selected!=='telegram';
    if (selected==='telegram') loadPosts();
-   for (const a of nav.querySelectorAll('a')) {
+   for (const a of picker.links) {
     a.href = hrefFor(location.href,a.dataset.thoughtView);
     if (a.dataset.thoughtView === selected) a.setAttribute('aria-current','true');
     else a.removeAttribute('aria-current');
    }
    if (announce) status.textContent=selected==='telegram'?(demo.sample?'Відкрито демопрояв Telegram.':'Відкрито публікації Telegram.'):'Відкрито версію сайту.';
   }
-  nav.addEventListener('click',e=>{
-   const a=e.target.closest('a[data-thought-view]');
-   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-   e.preventDefault();
-   if (a.href!==location.href) history.pushState(history.state,'',a.href);
-   sync(true);
-  });
-  window.addEventListener('popstate',()=>sync(true));sync(false);
+  const onPop = ()=>sync(true);
+  window.addEventListener('popstate',onPop);sync(false);
  }
  if (onArticle) {
   mountArticle();
@@ -157,7 +231,7 @@
    if (!samePost(new URL(link.href,location.origin))) continue;
    const card=link.closest('.thought-card-content');
    if (!card || card.querySelector('.thought-manifestations')) continue;
-   style();card.append(navFor(link.href,false));
+   style();card.append(navFor(link.href));
   }
  }
  mountCard();
