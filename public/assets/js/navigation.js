@@ -243,7 +243,7 @@ const cardInterface = {
     follow.setAttribute('aria-label',followLabel);
     follow.setAttribute('aria-controls','header-follow');
     follow.setAttribute('aria-expanded','false');
-    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-2 8-3 9h18c-1-1-3-2-3-9m-8 12a2.3 2.3 0 0 0 4 0"/></svg>';
+    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="follow-bell-body" stroke-linejoin="round" d="M18 8a6 6 0 0 0-12 0c0 7-2 8-3 9h18c-1-1-3-2-3-9Z"/><path d="M10 20a2.3 2.3 0 0 0 4 0"/></svg>';
     const followPanel = document.createElement('section');
     followPanel.id = 'header-follow';
     followPanel.className = 'header-socials';
@@ -255,7 +255,7 @@ const cardInterface = {
       if(!open&&focusBack)follow.focus();
     };
     follow.addEventListener('click',()=>followOpenState(followPanel.hidden,!followPanel.hidden));
-    import('/assets/js/web-push-subscribe.mjs?v=1').then(({bindWebPush})=>bindWebPush(follow,followPanel,cardLanguage)).catch(()=>{
+    import('/assets/js/web-push-subscribe.mjs?v=2').then(({bindWebPush})=>bindWebPush(follow,followPanel,cardLanguage)).catch(()=>{
       const rss=document.createElement('a');
       rss.href='/api/site-content/rss.xml';
       rss.textContent='RSS';

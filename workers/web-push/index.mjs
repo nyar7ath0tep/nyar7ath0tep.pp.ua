@@ -54,6 +54,10 @@ export async function pushRoute(req,env){
  if(!item)return response({error:'invalid'},400);
  try {
   const db=env.PUSH_DB, id=await hash(item.endpoint), now=Date.now();
+  if(req.method==='POST'&&url.searchParams.get('check')==='1'){
+   const found=await db.prepare('SELECT 1 FROM push_subscriptions WHERE id=? AND auth=? AND p256dh=?').bind(id,item.keys.auth,item.keys.p256dh).first();
+   return response({active:Boolean(found)});
+  }
   if(req.method==='DELETE'){
    const gone=await db.prepare('DELETE FROM push_subscriptions WHERE id=? AND auth=? AND p256dh=?').bind(id,item.keys.auth,item.keys.p256dh).run();
    if(gone.meta.changes)await db.prepare('DELETE FROM push_deliveries WHERE subscriber=?').bind(id).run();

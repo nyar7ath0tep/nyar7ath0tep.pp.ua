@@ -8,8 +8,8 @@ const languages={
  it:['Notifiche','Solo per i nuovi articoli.','Attiva le notifiche','Disattiva le notifiche','Le notifiche sono attive.','Consenti le notifiche nelle impostazioni del browser.','Le notifiche web non sono disponibili qui. Su iPhone o iPad, aggiungi il sito alla schermata Home e aprilo da lì.','Impossibile modificare l’iscrizione. Riprova.','Usa RSS','Preparazione delle notifiche…','Le notifiche sono disattivate.']
 };
 const endpoint='/web-push-subscribe';
-const api=async(method,sub)=>{
- const r=await fetch(endpoint,{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000),...(sub?{body:JSON.stringify(sub),headers:{'Content-Type':'application/json'}}:{})});
+const api=async(method,sub,check=false)=>{
+ const r=await fetch(endpoint+(check?'?check=1':''),{method,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000),...(sub?{body:JSON.stringify(sub),headers:{'Content-Type':'application/json'}}:{})});
  if(!r.ok)throw Error('request');
  return r.json();
 };
@@ -25,16 +25,20 @@ export function bindWebPush(button,panel,lang){
  const available='Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window&&window.isSecureContext;
  let registration,key,sub,busy=false,confirmation=false,preparing;
  const render=()=>{
-  action.textContent=sub?off:on;
+  const active=Boolean(available&&Notification.permission==='granted'&&sub&&confirmation);
+  button.dataset.subscribed=String(active);
+  button.title=active?enabled:label;
+  button.setAttribute('aria-label',active?label+' · '+enabled:label);
+  action.textContent=active?off:on;
   action.hidden=!key||Notification.permission==='denied';
   action.disabled=busy;
   rss.hidden=Boolean(key)&&Notification.permission!=='denied';
   if(available&&Notification.permission==='denied'){status.textContent=denied;rss.hidden=false;}
-  else if(sub&&confirmation)status.textContent=enabled;
+  else if(active&&!busy)status.textContent=enabled;
  };
  const prep=()=>{
   if(!available){status.textContent=unsupported;rss.hidden=false;return;}
-  if(Notification.permission==='denied'){status.textContent=denied;rss.hidden=false;return;}
+  if(Notification.permission==='denied'){status.textContent=denied;rss.hidden=false;render();return;}
   if(preparing)return preparing;
   preparing=(async()=>{
    try{
@@ -42,8 +46,12 @@ export function bindWebPush(button,panel,lang){
     const ready=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('worker timeout')),10000))]);
     const prev=await ready.pushManager.getSubscription();
     registration=ready;sub=prev;key=keyBytes(config.publicKey);
-    confirmation=Boolean(sub);
-    status.textContent='';render();
+    status.textContent='';
+    if(prev&&Notification.permission==='granted'){
+     try{confirmation=(await api('POST',prev,true)).active===true;}
+     catch{confirmation=false;status.textContent=failed;}
+    }else confirmation=false;
+    render();
    }catch{preparing=null;status.textContent=failed;rss.hidden=false;}
   })();
   return preparing;
@@ -53,17 +61,18 @@ export function bindWebPush(button,panel,lang){
   busy=true;status.textContent=loading;render();
   let newSub;
   try{
-   if(sub){
+   if(sub&&confirmation){
     const prev=sub;
     await api('DELETE',prev);
-    await prev.unsubscribe();
-    sub=null;confirmation=false;status.textContent=disabled;
+    sub=null;confirmation=false;
+    await prev.unsubscribe().catch(()=>false);
+    status.textContent=disabled;
    }else{
     const result=Notification.permission==='granted'?'granted':await Notification.requestPermission();
     if(result!=='granted'){status.textContent=result==='denied'?denied:intro;return;}
-    newSub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-    await api('POST',newSub);
-    sub=newSub;confirmation=true;
+    const current=sub||(newSub=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}));
+    await api('POST',current);
+    sub=current;confirmation=true;
    }
   }catch{if(newSub)await newSub.unsubscribe().catch(()=>{});status.textContent=failed;}
   finally{busy=false;render();}
@@ -73,7 +82,7 @@ export function bindWebPush(button,panel,lang){
   if(panel.hidden)return;
   if(!alreadyOpened&&!key&&!preparing&&available)status.textContent=loading;
   if(!alreadyOpened&&key&&!sub&&Notification.permission==='default')void activate();
-  else {void prep();if(key){render();if(!sub&&!busy&&Notification.permission!=='denied')action.focus();}}
+  else {void prep();if(key){render();if(!confirmation&&!busy&&Notification.permission!=='denied')action.focus();}}
   alreadyOpened=true;
  });
  action.addEventListener('click',()=>void activate());
