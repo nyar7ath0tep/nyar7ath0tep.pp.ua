@@ -1,1 +1,0 @@
-/* The reader no longer displays likes. Legacy pages may still request this file. */

@@ -1,0 +1,24 @@
+.page-thoughts .thought-reader > .thought-reader-end { margin-block-start:clamp(.95rem,3vw,1.65rem); }
+.page-thoughts .thought-reader-end .thought-taxonomy {
+ display:grid;gap:.55rem;margin:0;padding:0;border:0;width:auto;min-width:0;
+}
+.page-thoughts .thought-reader-end .thought-tax-group {justify-content:flex-start}
+.page-thoughts .thought-reader-end .thought-tax-group > span {
+ font:650 .68rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4aecf;
+}
+.page-thoughts .thought-reader-end .thought-tax-group > a {
+ font:500 .82rem/1.5 system-ui,sans-serif;color:#d6c2df;border:0;border-radius:0;padding:.14rem 0;text-decoration:none;
+ max-width:100%;overflow-wrap:anywhere;
+}
+.page-thoughts .thought-reader-end .thought-tax-group > a:hover {text-decoration:underline;}
+main.page-thoughts:has(.thought-reader-end) > .thought-reader {padding-block-end:0;}
+main.page-thoughts.reader-cover-flush:has(.thought-reader-end) {padding-block-end:clamp(.75rem,2vw,1.25rem);}
+.page-thoughts .thought-reader-end .thought-tax-group > span {flex:none;white-space:nowrap;}
+
+.page-thoughts .thought-reader-end .thought-tax-group > a:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+
+
+/* Keep the agreed editorial spacing between the tags and frame. */
+.page-thoughts .thought-reader > .thought-reader-end:has(.thought-taxonomy) {
+ padding-block-end:calc(clamp(.75rem,2vw,1.2rem) + 31px + 1.33rem);
+}
