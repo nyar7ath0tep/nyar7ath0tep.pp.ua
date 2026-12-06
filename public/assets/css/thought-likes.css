@@ -1,20 +1,23 @@
-/* Reactions belong to the individual reader, not the feed. */
-.page-thoughts .thought-reader > .thought-reader-end:has(.thought-centered-like) {
- padding-block-end:clamp(.85rem,2.5vw,1.45rem);
+/* Align the article reaction with the other header actions. */
+.house-actions > .thought-like-button {
+ position:relative;display:grid;place-items:center;flex:none;
+ inline-size:44px;block-size:44px;padding:0;margin:0;border:0;border-radius:0;
+ background:transparent;color:var(--text,#ece9f1);font:inherit;cursor:pointer;
 }
-.thought-reader-end .thought-centered-like {
- display:grid;justify-items:center;margin-block-start:clamp(.85rem,2.5vw,1.45rem);
-}
-.thought-centered-like .thought-like-button {
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- min-inline-size:44px;min-block-size:48px;gap:3px;padding:.25rem;border:0;
- background:transparent;color:#b7a8c2;font:inherit;cursor:pointer;
-}
-.thought-centered-like .thought-like-button:hover,
-.thought-centered-like .thought-like-button[aria-pressed="true"] {color:#efbded;}
+.house-actions > .thought-like-button:hover,
+.house-actions > .thought-like-button[aria-pressed="true"] {color:#efbded;}
+.house-actions > .thought-like-button:focus-visible {outline-offset:-2px;border-radius:6px;}
 .thought-like-button[aria-busy="true"] {cursor:wait;}
 .thought-like-button svg {width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
 .thought-like-button[aria-pressed="true"] svg {fill:currentColor;}
-.thought-like-count {font-size:.83rem;line-height:1;font-variant-numeric:tabular-nums;}
-.thought-reader-end .thought-likes {text-align:center;color:var(--muted);font-size:.8rem;}
-.thought-reader-end .thought-likes:not(:has(.thought-like-status:not(:empty))) {display:none;}
+.thought-like-button .thought-like-count {
+ position:absolute;inset-block-end:-2px;inset-inline:0;text-align:center;
+ font-size:.69rem;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.house-header > .thought-like-status:not(:empty) {
+ position:absolute;z-index:9;inset-block-start:100%;inset-inline-end:0;
+ box-sizing:border-box;inline-size:max-content;max-inline-size:min(20rem,100%);
+ padding:.55rem .7rem;border:1px solid var(--line);border-radius:.5rem;
+ background:var(--panel,#15121d);color:var(--text,#ece9f1);font-size:.8rem;
+}
+.house-header > .thought-like-status:empty {display:none;}

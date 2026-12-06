@@ -31,22 +31,28 @@
     }finally{clearTimeout(timer);}
   };
   function valid(data){return Number.isSafeInteger(data?.likes)&&data.likes>=0&&typeof data.liked==='boolean';}
+  let mountedReader;
+  let mountedControls;
   async function mount(){
-    const reader=document.querySelector('.thought-reader');
-    if(!reader||reader.dataset.likesMounted==='1')return;
-    const main=reader.closest('main.page-thoughts'),prose=reader.querySelector(':scope > .reader-prose:not(.thought-reader-end)');
+    const main=document.querySelector('main.page-thoughts');
+    const reader=main?.querySelector(':scope > .thought-reader');
+    if(reader===mountedReader && mountedControls?.[0].isConnected)return;
+    mountedControls?.forEach(node=>node.remove());
+    mountedControls=undefined;
+    mountedReader=undefined;
+    const prose=reader?.querySelector(':scope > .reader-prose:not(.thought-reader-end)');
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
-    if(!main||!prose||(!reader.dataset.thoughtId&&!slug))return;
-    reader.dataset.likesMounted='1';
-    const wrap=el('div','thought-likes'),status=el('span','thought-like-status');
+    const header=main?.parentElement.querySelector(':scope > .site-header');
+    const bell=header?.querySelector(':scope > .house-actions > .follow-toggle');
+    if(!prose||!bell||(!reader.dataset.thoughtId&&!slug))return;
+    const status=el('span','thought-like-status');
     const button=control('button','like',like),count=el('span','thought-like-count');
     button.setAttribute('aria-pressed','false');count.hidden=true;button.append(count);
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
-    let end=reader.querySelector(':scope > .thought-reader-end');
-    if(!end){end=el('footer','reader-prose thought-reader-end');reader.append(end);}
-    const center=el('div','thought-centered-like');
-    center.append(button);
-    wrap.append(status);end.append(center,wrap);
+    bell.before(button);
+    header.append(status);
+    mountedReader=reader;
+    mountedControls=[button,status];
     let endpoint,current,busy=false,loading;
     function update(){
       button.setAttribute('aria-pressed',String(current.liked));
