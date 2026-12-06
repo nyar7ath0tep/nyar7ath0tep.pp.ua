@@ -23,12 +23,22 @@
  }
  function placeTaxonomy() {
   const reader = main.querySelector(':scope > .thought-reader');
+  const masthead=reader?.querySelector(':scope > .reader-masthead');
   const prose = reader?.querySelector(':scope > .reader-prose:not(.thought-reader-end)');
   const taxonomy = reader?.querySelector(':scope > .thought-taxonomy');
   if (!prose || !taxonomy) return;
   if (!taxonomy.childElementCount) { taxonomy.remove(); return; }
   const rows=[...taxonomy.children];
-  taxonomy.append(...rows.filter(row=>rowKind(row)==='topic'),...rows.filter(row=>rowKind(row)!=='topic'));
+  if(masthead){
+   let anchor=masthead;
+   for(const row of rows){
+    if(rowKind(row)!=='topic')continue;
+    row.classList.add('reader-topicline');
+    anchor.after(row);
+    anchor=row;
+   }
+  }
+  if(!taxonomy.childElementCount){taxonomy.remove();return;}
   let end=reader.querySelector(':scope > .thought-reader-end');
   if(!end){end=document.createElement('footer');end.className='reader-prose thought-reader-end';reader.append(end);}
   end.prepend(taxonomy);
