@@ -46,10 +46,9 @@
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
     let end=reader.querySelector(':scope > .thought-reader-end');
     if(!end){end=el('footer','reader-prose thought-reader-end');reader.append(end);}
-    const corner=el('div','thought-corner-like');
-    corner.append(button);
-    wrap.append(status);end.append(wrap);
-    main.append(corner);
+    const center=el('div','thought-centered-like');
+    center.append(button);
+    wrap.append(status);end.append(center,wrap);
     let endpoint,current,busy=false,loading;
     function update(){
       button.setAttribute('aria-pressed',String(current.liked));

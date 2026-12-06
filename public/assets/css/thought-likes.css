@@ -72,19 +72,20 @@ main.page-thoughts.reader-cover-flush:has(.thought-reader-end) {padding-block-en
 
 .page-thoughts .thought-reader-end .thought-tax-group > a:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
 
-main.page-thoughts:has(> .thought-corner-like) {position:relative;padding-block-end:clamp(3.2rem,5vw,4rem);}
-main.page-thoughts > .thought-corner-like {
- position:absolute;inset-inline-end:clamp(.45rem,1.5vw,.9rem);inset-block-end:clamp(.45rem,1.5vw,.9rem);
+
+.page-thoughts .thought-reader-end .thought-centered-like {
+ display:grid;justify-items:center;margin:clamp(.75rem,2vw,1.2rem) 0 0;
 }
-main.page-thoughts .thought-corner-like .thought-like-button {
- display:flex;min-width:44px;width:auto;min-height:44px;align-items:center;justify-content:center;gap:5px;
- padding:0 .25rem;border:0;border-radius:0;background:transparent;color:#b7a8c2;
+main.page-thoughts .thought-centered-like .thought-like-button {
+ display:flex;flex-direction:column;min-width:44px;width:auto;min-height:48px;height:auto;
+ align-items:center;justify-content:center;gap:3px;padding:.25rem;border:0;border-radius:0;
+ background:transparent;color:#b7a8c2;
 }
-main.page-thoughts .thought-corner-like .thought-like-button:hover,
-main.page-thoughts .thought-corner-like .thought-like-button[aria-pressed=true] {
+main.page-thoughts .thought-centered-like .thought-like-button:hover,
+main.page-thoughts .thought-centered-like .thought-like-button[aria-pressed=true] {
  background:transparent;color:#efbded;
 }
-.thought-corner-like .thought-like-button svg {width:28px;height:28px;fill:currentColor;stroke:none;}
-.thought-corner-like .thought-like-count {font-size:.83rem;font-variant-numeric:tabular-nums;}
-main.page-thoughts.reader-cover-flush:has(> .thought-corner-like) {padding-block-end:clamp(3.2rem,5vw,4rem);}
+.thought-centered-like .thought-like-button svg {width:28px;height:28px;fill:currentColor;stroke:none;}
+.thought-centered-like .thought-like-count {font-size:.83rem;font-variant-numeric:tabular-nums;}
+.page-thoughts .thought-reader-end .thought-likes {justify-items:center;}
 .page-thoughts .thought-reader-end .thought-likes:not(:has(.thought-like-status:not(:empty))) {display:none;}
