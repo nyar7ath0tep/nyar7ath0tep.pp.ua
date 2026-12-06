@@ -696,3 +696,24 @@ main.page-thoughts.reader-cover-flush:has(> .thought-reader) > .card-language-sw
 main.page-thoughts.reader-cover-flush .reader-masthead.has-cover .reader-masthead-text {
     padding-block-start: max(clamp(1rem, 4vw, 3rem), calc(clamp(10px, 2vw, 24px) + 3.5rem));
 }
+
+/* MAGNVM HOUSE opens the site menu; RSS and share sit at the other edge. */
+.house-header .house-toggle {
+    display: inline-flex;
+    gap: clamp(5px, 1.5vw, 12px);
+    width: auto; min-height: 44px; height: auto;
+    margin-left: 0; padding: 0;
+    background: transparent; border-color: transparent;
+    font: inherit; font-size: clamp(.69rem, 2.7vw, .9rem);
+    font-weight: 700; letter-spacing: .055em;
+    white-space: nowrap;
+}
+html:not(.nav-ready) .house-header .house-toggle { display: none; }
+.house-toggle .logo { flex: none; }
+.house-toggle .logo img { width: clamp(30px, 10vw, 46px); height: auto; }
+.house-header .menu { inset-inline-start: 0; inset-inline-end: auto; max-inline-size: 100%; }
+.house-actions { display: flex; align-items: center; gap: clamp(4px, 1.6vw, 9px); margin-inline-start: auto; }
+.house-header .header-socials { inset-inline-start: auto; inset-inline-end: 0; }
+.house-header #header-follow > a { display: block; min-block-size: 0; padding-block: 7px; }
+.follow-copy { width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff0f; color: inherit; font: inherit; cursor: pointer; }
+#header-follow > input { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }

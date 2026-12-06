@@ -3,17 +3,18 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const { lang, home, head, after, relativeNav, active } = Astro.props;
+const versionHeaderAssets = value => value?.replace(/(\/assets\/(?:js\/navigation\.js|css\/style\.css))(?:\?[^"'\s<]*)?/g, '$1?v=house-header1');
 ---
 <!DOCTYPE html>
 <html lang={lang}>
-<head><script is:inline src="/assets/js/site7-interface.js"></script>{head && <Fragment set:html={head} />}<style is:inline>main>.card-language-switcher{flex-wrap:wrap;max-inline-size:calc(100% - 1rem)}main>.card-language-switcher>a{flex:0 0 auto}@media(max-width:350px){main>.card-language-switcher{gap:2px}main>.card-language-switcher>a{padding-inline:4px}}</style><slot name="head" /></head>
+<head><script is:inline src="/assets/js/site7-interface.js"></script>{head && <Fragment set:html={versionHeaderAssets(head)} />}<style is:inline>main>.card-language-switcher{flex-wrap:wrap;max-inline-size:calc(100% - 1rem)}main>.card-language-switcher>a{flex:0 0 auto}@media(max-width:350px){main>.card-language-switcher{gap:2px}main>.card-language-switcher>a{padding-inline:4px}}</style><slot name="head" /></head>
 <body>
   <div class="site-shell">
     <SiteHeader {lang} {home} {relativeNav} {active} />
     <slot />
     <SiteFooter {home} />
   </div>
-  {after && <Fragment set:html={after} />}
+  {after && <Fragment set:html={versionHeaderAssets(after)} />}
 <script is:inline src="/api/site-content/languages.js?v=7" defer></script>
 </body>
 </html>

@@ -11,12 +11,34 @@ const cardInterface = {
   const toggle = document.getElementById("nav-toggle");
   const nav = document.getElementById("main-navigation");
   if (!toggle || !nav) return;
+  const header = toggle.closest('.site-shell > .site-header');
+  const oldLogo = header?.querySelector(':scope > a.logo');
+  if (oldLogo) {
+    const home = oldLogo.href;
+    const mark = document.createElement('span');
+    mark.className = 'logo';
+    mark.setAttribute('aria-hidden','true');
+    const image = oldLogo.querySelector('img');
+    if (image) { image.alt = ''; mark.append(image); }
+    const name = document.createElement('span');
+    name.textContent = 'MAGNVM HOUSE';
+    toggle.replaceChildren(mark, name);
+    toggle.classList.add('house-toggle');
+    toggle.setAttribute('aria-label', 'MAGNVM HOUSE: '+cardInterface.openMenu);
+    const card = document.createElement('a');
+    card.dataset.cardNav = '';
+    card.href = home;
+    card.textContent = ({uk:'Візитка',ru:'Визитка',en:'Business card',es:'Tarjeta de presentación',de:'Visitenkarte',fr:'Carte de visite',it:'Biglietto da visita'})[cardLanguage] || 'Business card';
+    nav.prepend(card);
+    header.classList.add('house-header');
+    oldLogo.remove();
+  }
   document.documentElement.classList.add("nav-ready");
   const compact = matchMedia("(max-width: 900px)");
   const setOpen = (open, returnFocus = false) => {
     nav.classList.toggle("is-open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? (cardInterface?.closeMenu ?? 'Закрити меню') : (cardInterface?.openMenu ?? 'Відкрити меню'));
+    toggle.setAttribute("aria-label", (header?.classList.contains("house-header") ? "MAGNVM HOUSE: " : "") + (open ? (cardInterface?.closeMenu ?? 'Закрити меню') : (cardInterface?.openMenu ?? 'Відкрити меню')));
     if (returnFocus) toggle.focus();
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
@@ -159,9 +181,8 @@ const cardInterface = {
 
 ;(() => {
   const header = document.querySelector('.site-shell > .site-header');
-  const logo = header?.querySelector(':scope > .logo');
   const menuButton = header?.querySelector(':scope > #nav-toggle');
-  if (!logo || !menuButton || header.querySelector('.share-toggle')) return;
+  if (!menuButton || header.querySelector('.share-toggle')) return;
 
   const labels = {
     uk: ['Поділитися', 'Скопіювати посилання', 'Посилання скопійовано', 'Посилання для копіювання'],
@@ -202,8 +223,72 @@ const cardInterface = {
   status.setAttribute('role', 'status');
   status.style.margin = '0';
   panel.append(copy, input, status);
-  header.prepend(button, panel);
-  header.classList.add('has-social-picker');
+  if (header.classList.contains('house-header')) {
+    const actions = document.createElement('div');
+    actions.className = 'house-actions';
+    const [followLabel, followHelp, followOpen] = ({
+      uk:['Підписатися','Додайте RSS-стрічку «Думок» до свого читача, щоб бачити нові публікації.','Відкрити RSS'],
+      ru:['Подписаться','Добавьте RSS-ленту «Думок» в свою читалку, чтобы видеть новые публикации.','Открыть RSS'],
+      en:['Subscribe','Add the Thoughts RSS feed to your reader for new posts.','Open RSS'],
+      es:['Suscribirse','Añade la fuente RSS a tu lector para ver nuevas publicaciones.','Abrir RSS'],
+      de:['Abonnieren','Füge den RSS-Feed deinem Reader hinzu, um neue Beiträge zu sehen.','RSS öffnen'],
+      fr:['S’abonner','Ajoutez le flux RSS à votre lecteur pour voir les nouvelles publications.','Ouvrir le flux RSS'],
+      it:['Iscriviti','Aggiungi il feed RSS al tuo lettore per vedere i nuovi articoli.','Apri RSS']
+    })[cardLanguage] || ['Subscribe','Add the RSS feed to your reader.','Open RSS'];
+    const follow = document.createElement('button');
+    follow.type = 'button';
+    follow.title = followLabel;
+    follow.className = 'social-toggle follow-toggle';
+    follow.setAttribute('aria-label',followLabel);
+    follow.setAttribute('aria-controls','header-follow');
+    follow.setAttribute('aria-expanded','false');
+    follow.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="5.5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg>';
+    const followPanel = document.createElement('section');
+    followPanel.id = 'header-follow';
+    followPanel.className = 'header-socials';
+    followPanel.setAttribute('aria-label',followLabel);
+    followPanel.hidden = true;
+    const intro = document.createElement('p');
+    intro.textContent = followHelp;
+    const feed = document.createElement('a');
+    feed.href = '/api/site-content/rss.xml';
+    feed.textContent = followOpen;
+    const feedCopy = document.createElement('button');
+    feedCopy.type = 'button';
+    feedCopy.className = 'follow-copy';
+    feedCopy.textContent = copyLabel;
+    const feedUrl = document.createElement('input');
+    feedUrl.readOnly = true;
+    feedUrl.value = feed.href;
+    feedUrl.setAttribute('aria-label',urlLabel);
+    feedUrl.addEventListener('focus',()=>feedUrl.select());
+    const feedback = document.createElement('p');
+    feedback.setAttribute('role','status');
+    followPanel.append(intro,feed,feedCopy,feedUrl,feedback);
+    const followOpenState = (open, focusBack=false) => {
+      followPanel.hidden = !open;
+      follow.setAttribute('aria-expanded',String(open));
+      feedback.textContent = '';
+      if(open)feedCopy.focus();
+      else if(focusBack)follow.focus();
+    };
+    follow.addEventListener('click',()=>followOpenState(followPanel.hidden,!followPanel.hidden));
+    feedCopy.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(feed.href);feedback.textContent=copiedLabel;}
+      catch{feedUrl.focus();}
+    });
+    document.addEventListener('click',e=>{
+      if(!followPanel.hidden&&!follow.contains(e.target)&&!followPanel.contains(e.target))followOpenState(false);
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!followPanel.hidden)followOpenState(false,followPanel.contains(document.activeElement));
+    });
+    actions.append(follow,button);
+    header.append(actions,followPanel,panel);
+  } else {
+    header.prepend(button, panel);
+    header.classList.add('has-social-picker');
+  }
 
   function address() {
     const url = new URL(location.href);
