@@ -123,7 +123,7 @@
   async function mount(){
     const reader=document.querySelector('.thought-reader');
     if(!reader||reader.dataset.likesMounted==='1')return;
-    const main=reader.closest('main.page-thoughts'),prose=reader.querySelector('.reader-prose');
+    const main=reader.closest('main.page-thoughts'),prose=reader.querySelector(':scope > .reader-prose:not(.thought-reader-end)');
     const slug=location.pathname.match(/^\/thoughts\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/)?.[1];
     if(!main||!prose||(!reader.dataset.thoughtId&&!slug))return;
     reader.dataset.likesMounted='1';
@@ -138,7 +138,9 @@
     button.setAttribute('aria-pressed','false');count.hidden=true;button.append(count);
     status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
     saveStatus.setAttribute('role','status');saveStatus.setAttribute('aria-atomic','true');
-    row.append(button,save);wrap.append(row,status,saveStatus);main.append(wrap);
+    let end=reader.querySelector(':scope > .thought-reader-end');
+    if(!end){end=el('footer','reader-prose thought-reader-end');reader.append(end);}
+    row.append(button,save);wrap.append(row,status,saveStatus);end.append(wrap);
     bindBookmark(save,saveStatus,{title,url});
     void relatedThought(reader,main,slug);
     let endpoint,current,busy=false,loading;
