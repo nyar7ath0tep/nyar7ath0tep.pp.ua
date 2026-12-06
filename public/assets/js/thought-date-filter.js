@@ -101,3 +101,7 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+// The Ukrainian pilot also mounts on server-rendered Thought permalink pages.
+if (document.documentElement.lang === 'uk' && /^\/thoughts(?:\/|$)/.test(location.pathname)) {
+ import('/assets/js/thought-manifestations.js?v=1').catch(() => {});
+}
