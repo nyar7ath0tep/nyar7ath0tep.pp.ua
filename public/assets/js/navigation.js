@@ -20,9 +20,7 @@ const cardInterface = {
     mark.setAttribute('aria-hidden','true');
     const image = oldLogo.querySelector('img');
     if (image) { image.alt = ''; mark.append(image); }
-    const name = document.createElement('span');
-    name.textContent = 'MAGNVM HOUSE';
-    toggle.replaceChildren(mark, name);
+    toggle.replaceChildren(mark);
     toggle.classList.add('house-toggle');
     toggle.setAttribute('aria-label', 'MAGNVM HOUSE: '+cardInterface.openMenu);
     const card = document.createElement('a');

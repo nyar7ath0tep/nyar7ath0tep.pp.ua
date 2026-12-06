@@ -700,13 +700,10 @@ main.page-thoughts.reader-cover-flush .reader-masthead.has-cover .reader-masthea
 /* MAGNVM HOUSE opens the site menu; RSS and share sit at the other edge. */
 .house-header .house-toggle {
     display: inline-flex;
-    gap: clamp(5px, 1.5vw, 12px);
-    width: auto; min-height: 44px; height: auto;
+    align-items: center; justify-content: center;
+    min-width: 44px; width: auto; min-height: 44px; height: auto;
     margin-left: 0; padding: 0;
     background: transparent; border-color: transparent;
-    font: inherit; font-size: clamp(.69rem, 2.7vw, .9rem);
-    font-weight: 700; letter-spacing: .055em;
-    white-space: nowrap;
 }
 html:not(.nav-ready) .house-header .house-toggle { display: none; }
 .house-toggle .logo { flex: none; }
