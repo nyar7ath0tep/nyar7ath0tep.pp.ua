@@ -1,4 +1,4 @@
-/* The heart ends the article; share and tags sit outside its frame. */
+/* Reader reactions and bookmarks. Tags stay outside the article frame. */
 main.page-thoughts:has(> .thought-likes){padding-block-end:clamp(.7rem,2vw,1.15rem)}
 main.page-thoughts:has(> .thought-likes) > .thought-reader{padding-block-end:0}
 main.page-thoughts > .thought-likes{
@@ -13,7 +13,7 @@ main.page-thoughts .thought-action{
 }
 main.page-thoughts .thought-action:hover{background:#c7a5ff12;text-decoration:none}
 main.page-thoughts .thought-action:focus-visible{outline-offset:1px}
-main.page-thoughts .thought-action[aria-pressed=true]{color:#f0aac8;background:#c7a5ff16}
+main.page-thoughts .thought-action[aria-pressed=true]{color:var(--accent);background:#c7a5ff16}
 main.page-thoughts .thought-action[aria-busy=true]{cursor:wait}
 .thought-action svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
 .thought-like-button[aria-pressed=true] svg{fill:currentColor}
@@ -46,3 +46,20 @@ main.page-thoughts .thought-action[aria-busy=true]{cursor:wait}
 .thought-reader-footer .reader-tagline a{
  color:#d6c2df;border-color:#584464;padding:.22rem .46rem;font:500 .82rem/1.5 system-ui,sans-serif
 }
+
+main.page-thoughts > .thought-likes {
+ align-items:flex-start; padding-inline:clamp(.7rem,3vw,2rem); gap:.1rem;
+}
+.thought-article-controls {display:flex;align-items:center;gap:.4rem}
+main.page-thoughts .thought-article-controls .thought-action {display:flex;align-items:center;justify-content:center;gap:5px;width:auto;min-width:44px;padding:0 .5rem}
+main.page-thoughts .thought-article-controls .thought-action svg {width:22px;height:22px}
+main.page-thoughts .thought-article-controls .thought-like-count {font-size:.83rem;font-variant-numeric:tabular-nums}
+main.page-thoughts .thought-article-controls .thought-save-button[aria-pressed=true] {color:var(--accent)}
+.thought-save-button[aria-pressed=true] svg {fill:currentColor}
+.thought-like-status a {color:var(--accent)}
+.thought-related {margin:.65rem clamp(.7rem,3vw,2rem) 0;padding:.7rem 0;border-top:1px solid var(--line)}
+.thought-related > span {display:block;color:var(--muted);font-size:.78rem;margin-bottom:.2rem}
+.thought-related a,.thought-saved-list a {color:var(--accent);overflow-wrap:anywhere}
+.thought-saved-list {margin:.55rem 0 1rem;border-bottom:1px solid var(--line);padding:.3rem .35rem .55rem}
+.thought-saved-list summary {color:var(--accent);cursor:pointer;min-height:34px}
+.thought-saved-list li {margin:.35rem 0}
