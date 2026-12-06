@@ -1,3 +1,5 @@
+/* Match the inset used by the other public section pages. */
+main.activity-page{padding:clamp(22px,5vw,54px) clamp(14px,4vw,52px);width:100%;margin:0;min-width:0}
 .activity-page .activity-frame{min-inline-size:0;max-inline-size:56rem;margin-inline:auto}
 .activity-heading{margin-block:0 1.5rem}
 .activity-heading h1{margin:.35rem 0 .55rem}
