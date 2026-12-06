@@ -714,3 +714,16 @@ html:not(.nav-ready) .house-header .house-toggle { display: none; }
 .house-header #header-follow > a { display: block; min-block-size: 0; padding-block: 7px; }
 .follow-copy { width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff0f; color: inherit; font: inherit; cursor: pointer; }
 #header-follow > input { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+
+.house-actions > .social-toggle,
+.house-actions > .social-toggle:hover,
+.house-actions > .social-toggle[aria-expanded="true"] {
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+}
+.house-actions > .social-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 6px;
+}
