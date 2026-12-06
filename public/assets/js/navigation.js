@@ -161,176 +161,96 @@ const cardInterface = {
   const header = document.querySelector('.site-shell > .site-header');
   const logo = header?.querySelector(':scope > .logo');
   const menuButton = header?.querySelector(':scope > #nav-toggle');
-  if (!logo || !menuButton) return;
+  if (!logo || !menuButton || header.querySelector('.share-toggle')) return;
+
+  const labels = {
+    uk: ['Поділитися', 'Скопіювати посилання', 'Посилання скопійовано', 'Посилання для копіювання'],
+    ru: ['Поделиться', 'Скопировать ссылку', 'Ссылка скопирована', 'Ссылка для копирования'],
+    en: ['Share', 'Copy link', 'Link copied', 'Link to copy'],
+    es: ['Compartir', 'Copiar enlace', 'Enlace copiado', 'Enlace para copiar'],
+    de: ['Teilen', 'Link kopieren', 'Link kopiert', 'Link zum Kopieren'],
+    fr: ['Partager', 'Copier le lien', 'Lien copié', 'Lien à copier'],
+    it: ['Condividi', 'Copia il link', 'Link copiato', 'Link da copiare'],
+  };
+  const [shareLabel, copyLabel, copiedLabel, urlLabel] =
+    labels[document.documentElement.lang.split('-')[0]] || labels.uk;
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'social-toggle';
-  button.setAttribute('aria-label', cardInterface?.socials ?? 'Соціальні мережі');
-  button.setAttribute('aria-controls', 'header-socials');
+  button.className = 'social-toggle share-toggle';
+  button.title = shareLabel;
+  button.setAttribute('aria-label', shareLabel);
+  button.setAttribute('aria-controls', 'header-share');
   button.setAttribute('aria-expanded', 'false');
   button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>';
-  const panel = document.createElement('nav');
-  panel.id = 'header-socials';
+
+  const panel = document.createElement('section');
+  panel.id = 'header-share';
   panel.className = 'header-socials';
-  panel.setAttribute('aria-label', cardInterface?.profiles ?? 'Соцмережі, публікації та канали');
+  panel.setAttribute('aria-label', shareLabel);
   panel.hidden = true;
-  const content = document.createElement('div');
-  const platformMarks = {
-    facebook: 'f', instagram: 'IG', threads: '@', x: '𝕏', tiktok: '♪', youtube: '▶',
-    pinterest: 'P', tumblr: 't', medium: 'M', substack: 'S', blogger: 'B', github: 'GH',
-    telegram: '➤', viber: 'Vi', whatsapp: 'WA',
-  };
-  const publishing = new Set(['medium', 'substack', 'blogger', 'github']);
-  const initial = [
-    [
-      "Medium",
-      "https://nyar7ath0tep.medium.com/"
-    ],
-    [
-      "Substack",
-      "https://nyar7ath0tep.substack.com/"
-    ],
-    [
-      "Blogger",
-      "https://nyar7ath0tep.blogspot.com/"
-    ],
-    [
-      "GitHub",
-      "https://github.com/nyar7ath0tep/"
-    ],
-    [
-      "Facebook",
-      "https://www.facebook.com/nyar7ath0tep/"
-    ],
-    [
-      "Instagram",
-      "https://www.instagram.com/nyar7ath0tep/"
-    ],
-    [
-      "Threads",
-      "https://www.threads.com/@nyar7ath0tep"
-    ],
-    [
-      "X",
-      "https://x.com/nyar7ath0tep"
-    ],
-    [
-      "TikTok",
-      "https://tiktok.com/@nyar7ath0tep"
-    ],
-    [
-      "YouTube",
-      "https://www.youtube.com/@nyar7ath0tep"
-    ],
-    [
-      "Pinterest",
-      "https://www.pinterest.com/nyar7ath0tep/"
-    ],
-    [
-      "Tumblr",
-      "https://www.tumblr.com/nyar7ath0tep"
-    ],
-    ["Telegram","https://t.me/nyar7ath0tep"],
-    ["Viber","https://nyar7ath0tep.online/viber"],
-    ["WhatsApp","https://nyar7ath0tep.online/whatsapp"]
-  ];
-  const channelNames = new Set(['telegram', 'viber', 'whatsapp']);
-  const rssLink = "/api/site-content/rss.xml";
-  const rssIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="19" r="2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  function render(profiles) {
-    const seen = new Set();
-    const groups = [
-      { title: cardInterface?.socialGroup ?? 'Соцмережі', links: [] },
-      { title: cardInterface?.publishing ?? 'Публікації та проєкти', links: [] },
-      { title: cardInterface?.channels ?? 'Канали', links: [] },
-    ];
-    for (const [label, href, platform = label] of [...profiles, [cardInterface?.rss ?? 'RSS: Думки', rssLink, 'rss']]) {
-      if (typeof label !== 'string' || !label.trim() || typeof href !== 'string') continue;
-      const isRss = href === rssLink && platform === 'rss';
-      let url;
-      try { url = isRss ? new URL(href, location.origin) : new URL(href); } catch { continue; }
-      if ((!isRss && url.protocol !== 'https:') || url.username || url.password || seen.has(url.href)) continue;
-      seen.add(url.href);
-      const link = document.createElement('a');
-      link.href = isRss ? rssLink : url.href;
-      const labelKey = label.trim().toLowerCase();
-      const key = channelNames.has(labelKey) ? labelKey : String(platform || label).trim().toLowerCase();
-      const mark = document.createElement('span');
-      mark.className = 'header-social-mark';
-      mark.setAttribute('aria-hidden', 'true');
-      if (isRss) mark.innerHTML = rssIcon;
-      else mark.textContent = Object.hasOwn(platformMarks, key) ? platformMarks[key] : [...label.trim().toUpperCase()][0];
-      const name = document.createElement('span');
-      name.textContent = label;
-      const arrow = document.createElement('span');
-      arrow.className = 'header-social-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '↗';
-      link.append(mark, name, arrow);
-      const li = document.createElement('li');
-      li.append(link);
-      const groupIndex = isRss || channelNames.has(key) ? 2 : publishing.has(key) ? 1 : 0;
-      groups[groupIndex].links.push(li);
-    }
-    const sections = groups.filter((group) => group.links.length).map((group) => {
-      const section = document.createElement('section');
-      const title = document.createElement('h2');
-      title.textContent = group.title;
-      const list = document.createElement('ul');
-      list.append(...group.links);
-      section.append(title, list);
-      return section;
-    });
-    content.replaceChildren(...sections);
-  }
-  render(initial);
-  panel.append(content);
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.textContent = copyLabel;
+  copy.style.cssText = 'width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer';
+  const input = document.createElement('input');
+  input.readOnly = true;
+  input.setAttribute('aria-label', urlLabel);
+  input.style.cssText = 'display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit';
+  input.addEventListener('focus', () => input.select());
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  status.style.margin = '0';
+  panel.append(copy, input, status);
   header.prepend(button, panel);
   header.classList.add('has-social-picker');
 
-  function setOpen(open) {
+  function address() {
+    const url = new URL(location.href);
+    url.username = '';
+    url.password = '';
+    for (const key of [...url.searchParams.keys()]) {
+      if (/^(utm_.+|fbclid|gclid|access_token|id_token|token|code)$/i.test(key)) url.searchParams.delete(key);
+    }
+    if (/access_token=|id_token=/i.test(url.hash)) url.hash = '';
+    return url.href;
+  }
+  function setOpen(open, restoreFocus = false) {
     panel.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
+    status.textContent = '';
+    if (open) {
+      input.value = address();
+      copy.focus();
+    } else if (restoreFocus) button.focus();
   }
-  let request;
-  function refreshProfiles() {
-    if (request || location.protocol !== 'https:') return;
-    request = fetch('/api/site-content/home-socials', {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(3500),
-    }).then((response) => response.ok ? response.json() : null)
-      .then((data) => {
-        if (data?.mode !== 'managed' || !Array.isArray(data.items)) return;
-        const rows = data.items
-          .filter(Boolean)
-          .map((item) => [item.title, item.link, item.body]);
-        const replace = () => render(rows);
-        // Never replace the link a keyboard user is currently on.
-        if (!panel.contains(document.activeElement)) replace();
-        else {
-          const refreshAfterFocus = () => queueMicrotask(() => {
-            if (panel.contains(document.activeElement)) return;
-            panel.removeEventListener('focusout', refreshAfterFocus);
-            replace();
-          });
-          panel.addEventListener('focusout', refreshAfterFocus);
-        }
-      }).catch(() => { request = null; });
-  }
-  button.addEventListener('click', () => {
-    const open = panel.hidden;
-    setOpen(open);
-    if (open) refreshProfiles();
+  button.addEventListener('click', async () => {
+    if (!panel.hidden) return setOpen(false, true);
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: document.title, url: address() });
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    setOpen(true);
+  });
+  copy.addEventListener('click', async () => {
+    input.value = address();
+    try {
+      await navigator.clipboard.writeText(input.value);
+      status.textContent = copiedLabel;
+    } catch {
+      input.focus();
+      input.select();
+    }
   });
   document.addEventListener('click', (event) => {
-    if (!panel.contains(event.target) && !button.contains(event.target)) setOpen(false);
+    if (!panel.hidden && !panel.contains(event.target) && !button.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !panel.hidden) {
-      setOpen(false);
-      button.focus();
-    }
+    if (event.key === 'Escape' && !panel.hidden) setOpen(false, panel.contains(document.activeElement));
   });
 })();
 
