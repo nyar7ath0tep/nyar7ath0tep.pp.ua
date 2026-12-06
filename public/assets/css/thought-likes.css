@@ -85,7 +85,8 @@ main.page-thoughts .thought-centered-like .thought-like-button:hover,
 main.page-thoughts .thought-centered-like .thought-like-button[aria-pressed=true] {
  background:transparent;color:#efbded;
 }
-.thought-centered-like .thought-like-button svg {width:28px;height:28px;fill:currentColor;stroke:none;}
+.thought-centered-like .thought-like-button svg {width:28px;height:28px;fill:none;stroke:currentColor;}
+.thought-centered-like .thought-like-button[aria-pressed="true"] svg {fill:currentColor;}
 .thought-centered-like .thought-like-count {font-size:.83rem;font-variant-numeric:tabular-nums;}
 .page-thoughts .thought-reader-end .thought-likes {justify-items:center;}
 .page-thoughts .thought-reader-end .thought-likes:not(:has(.thought-like-status:not(:empty))) {display:none;}

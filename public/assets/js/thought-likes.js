@@ -2,12 +2,12 @@
   'use strict';
   const language=document.documentElement.lang;
   const i18n={
-    uk:['Подобається','Прибрати вподобання','Не вдалося зберегти вподобання. Спробуйте ще раз.','Щоб поставити вподобання, дозвольте cookie для цього сайту.','Вподобання збережено.','Вподобання прибрано.'],
-    ru:['Нравится','Убрать отметку «Нравится»','Не удалось сохранить лайк. Попробуйте ещё раз.','Чтобы поставить лайк, разрешите cookie для этого сайта.','Лайк поставлен.','Лайк снят.'],
-    en:['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.','Liked.','Like removed.'],
-  }[language] || ['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.','Liked.','Like removed.'].map(t=>window.site7Interface?.[language]?.[t]??t);
+    uk:['Подобається','Прибрати вподобання','Не вдалося зберегти вподобання. Спробуйте ще раз.','Щоб поставити вподобання, дозвольте cookie для цього сайту.'],
+    ru:['Нравится','Убрать отметку «Нравится»','Не удалось сохранить лайк. Попробуйте ещё раз.','Чтобы поставить лайк, разрешите cookie для этого сайта.'],
+    en:['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.'],
+  }[language] || ['Like','Remove like','Could not save your like. Try again.','Enable cookies for this site to leave a like.'].map(t=>window.site7Interface?.[language]?.[t]??t);
   if(i18n.length===0)return;
-  const [like,unlike,retry,cookies,likedNotice,unlikedNotice]=i18n;
+  const [like,unlike,retry,cookies]=i18n;
   const countFormat=new Intl.NumberFormat(language);
   const el=(tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;return n;};
   const paths={
@@ -89,12 +89,12 @@
         try{
           let result=await submit();
           if(result.status===409&&result.data?.error==='cookie_required'&&wanted)result=await submit();
-          if(result.status===200&&valid(result.data)){current=result.data;update();status.textContent=current.liked?likedNotice:unlikedNotice;}
+          if(result.status===200&&valid(result.data)){current=result.data;update();}
           else status.textContent=result.data?.error==='cookie_required'?cookies:retry;
         }catch{
           // The request may have succeeded before a network failure. Recheck before retrying.
           await loadState();
-          status.textContent=current.liked===wanted?(wanted?likedNotice:unlikedNotice):retry;
+          if(current.liked!==wanted)status.textContent=retry;
         }
       }finally{busy=false;button.removeAttribute('aria-busy');}
     });
